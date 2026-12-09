@@ -1,0 +1,82 @@
+; =================================================================================================
+; Wildlands-DLSS  -  DLSS Super Resolution for Ghost Recon Wildlands (DX11).
+;
+; Only keys worth changing are here. Everything that had sat at one value for months is now a
+; constant in the source, so it can no longer be broken by editing this file.
+; =================================================================================================
+
+[DLSS]
+
+; 0 = off: the mod loads, hooks nothing, the game renders natively. An A/B reference.
+Enabled=1
+
+; 1 = upscale. 0 = DLAA: render at full resolution and use DLSS purely as an antialiaser -
+; costs frames, gives the best image this mod can produce.
+Upscaling=1
+
+; NGX preset - the biggest quality/cost lever in the mod.
+;   11 = K (default, recommended)   6 = F: faster, softer, deprecated by NVIDIA
+;   10 = J: K with more flicker     12/13 = L/M: sharper on paper, too slow on Ampere
+Preset=11
+
+; RCAS sharpening over the DLSS output, 0-100. 0 skips the pass.
+; DLSS's own InSharpness has done nothing since 2.5.1; this is a real pass.
+SharpnessPercent=0
+
+; NVIDIA Reflex.  0 = off   1 = on   2 = on + boost
+; Injected Reflex costs about 4% of frame rate by NVIDIA's own figure - a trade, not a free win.
+ReflexMode=0
+
+
+[Debug]
+
+; 0 = quiet (default), 1 = normal, 2 = verbose. Writes beside the exe.
+LogLevel=0
+
+; Discard DLSS's accumulated history on the frame a scene change happens - a fast travel, a
+; loading screen ending, an area transition. Without it DLSS blends the new scene against
+; leftover memory of the old one for a frame or two, which looks like a brief ghost or smear.
+;
+; 1 = on (default)   0 = off
+;
+; Set this to 0 if you ever see a momentary softening during very fast camera movement: that
+; would be the detector firing when it should not, and turning it off costs you only the
+; transition ghost this fixes.
+DlssResetOnCut=1
+
+; Adaptive exposure, always on: DLSS sees the picture normalised to its brightness, so lights and
+; shadows stop smearing in dark scenes (a car's glow and shadow trailing behind it at night).
+; 0 = recovery hatch: the 1.1.1 behaviour. Presets L and M never use it.
+AdaptiveExposure=1
+
+; WL-023 input fixes, both measured from 12-09 input captures. 1 = on (default). 0 = recovery hatch.
+;   JitterScaleFix   DLSS is told the jitter the game's projection really applied (below 100% the old
+;                    value was twice too large: checker/sizzle at 50%)
+;   MoverMotionFix   moving things (vehicles, characters, wind-blown grass) get motion vectors without
+;                    the jitter the game's own TAA adds (they shimmered a quarter pixel every frame)
+; At LogLevel=2 both are live checkboxes in the overlay (not saved).
+JitterScaleFix=1
+MoverMotionFix=1
+
+; WL-024: the adaptive exposure may not lift the frame's brightest 2% above 1.0 (daylight skies
+; streaked with preset K after the camera stopped). 1 = on (default), 0 = the WLD-008 exposure.
+ExposureCap=1
+
+
+; =================================================================================================
+; MOVED INTO THE CODE 2026-09-06 - no longer ini keys, no longer read from this file. Each had been
+; at the listed value for months; the value is now the constant in the source.
+;
+;   UseMotionVectors=1       MipBiasAuto=1           MipBiasHundredths=-100
+;   ReflexSleepPlacement=2   LogIntervalFrames=600   DumpShaders=0
+;   DumpCBuffers=0           MotionClamp=1           ScanScaling=0
+;   SubscribeAllDrawRoutes=0 JitterTransform=0
+;
+; DlssResetOnCut came BACK out of this list on 2026-09-07: it was hardcoded while the detector
+; behind it was inert, so it could not have been anything but its default. The detector is armed
+; now, so the key is real again and is above.
+;
+; MotionClamp and JitterTransform belong to this game's motion-vector decode, which is settled -
+; the shipped values are the ones that made the vectors correct. ScanScaling and the Dump* pair
+; were bring-up tools.
+; =================================================================================================

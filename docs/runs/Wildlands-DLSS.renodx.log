@@ -1,0 +1,469 @@
+[22:33:27.862] === Wildlands-DLSS build WL-008 (Aug 20 2026 22:28:24) ===
+[22:33:27.862] host: GRW.exe in E:\Games\Tom Clancy's Ghost Recon Wildlands
+[22:33:27.862] host: ReShade add-on API 20
+[22:33:27.862] config: Enabled=1 Upscaling=1 Preset=11 (K - DLSS 4.0 Transformer) Sharpness=0% MotionVectors=1 Reflex=2 ReflexSleepPlacement=2 LogLevel=2 LogIntervalFrames=120 DumpShaders=0 DumpCBuffers=0 MotionClamp=1 ScanScaling=0 SubscribeAllDrawRoutes=0 JitterTransform=0 (shipping (NGX gets -cb5[12].xy)) (ini present)
+[22:33:27.862] overlay: "Wildlands DLSS" registered - press Home in game
+[22:33:27.862] device[0] init: api=D3D11 vendor=0x10DE device=0x2204 "NVIDIA GeForce RTX 3090" ptr=000000000FE57238
+[22:33:27.862] handler reached: init_command_list (first fire)
+[22:33:39.679] device[1] init: api=D3D11 vendor=0x10DE device=0x2204 "NVIDIA GeForce RTX 3090" ptr=00000000763232E8
+[22:33:39.682] handler reached: destroy_resource (first fire)
+[22:33:39.730] shader: matched TAA hash=0xB7909055 handle=0x76EF35B8 (pixel shader #105)
+[22:33:39.754] shader: matched fullscreen-copy hash=0x4671BB12 handle=0x92CFC778 (pixel shader #384)
+[22:33:39.755] shader: matched upscale-blit hash=0xC07F32E0 handle=0x92CFA6B8 (pixel shader #400)
+[22:33:39.777] shader: the tonemap 0x0B34EFD7 is the one the recon knows - the TAA colour's alpha still carries the per-pixel velocity flag mv_compose branches on
+[22:33:39.908] handler reached: execute_secondary_command_list (first fire)
+[22:33:46.907] swapchain init: 1920x1080 R16G16B16A16_FLOAT (10) buffers=1 colorspace=2 hwnd=0000000000600912 device=00000000763232E8
+[22:33:46.907] swapchain: FP16 back buffer -> the presentation chain is HDR
+[22:33:47.733] dlss: NGX initialised, SuperSampling_Available=1, feature path=E:\Games\Tom Clancy's Ghost Recon Wildlands
+[22:33:47.733] dlss: NGX ready
+[22:33:47.733] reflex: available (with latency stats) - entry points resolved from the driver's nvapi64.dll
+[22:33:47.733] reflex: NvAPI_D3D_Sleep at 00007FFE7870EB30 in nvapi64.dll | prologue 33 D2 E9 39 5D FD FF CC
+[22:33:47.733] reflex: NvAPI_D3D_SetSleepMode at 00007FFE7870DE10 in nvapi64.dll | prologue 48 89 5C 24 20 55 56 41
+[22:33:47.733] reflex: other Present/Reflex-aware modules loaded: RTSSHooks64.dll, NvCamera64.dll
+[22:33:47.733] reflex: sleep placement 2 = after present (no lock held)
+[22:33:47.750] reflex: low latency on + boost
+[22:33:47.949] swapchain resize: 3440x1440 R16G16B16A16_FLOAT (10) buffers=1 colorspace=2 hwnd=0000000000600912 device=00000000763232E8
+[22:33:47.949] swapchain: FP16 back buffer -> the presentation chain is HDR
+[22:33:48.309] copy: source is NOT a TAA output, 3440x1440 -> target 3440x1440 | no scaling - recon only
+[22:33:48.312] handler reached: flush_ready on the immediate context (first fire)
+[22:33:48.313] taa: first draw seen - describing what the game has bound
+[22:33:48.313] taa:   context is IMMEDIATE (evaluate runs inline)
+[22:33:48.313] taa:   t0 = 3440x1440 fmt=24  colour (+alpha = velocity flag)
+[22:33:48.313] taa:   t1 = 3440x1440 fmt=24  prev colour
+[22:33:48.313] taa:   t2 = 3440x1440 fmt=19  DEPTH (reversed-Z)
+[22:33:48.313] taa:   t3 = 3440x1440 fmt=24  history
+[22:33:48.313] taa:   t4 = 3440x1440 fmt=24  prev pre-TAA colour
+[22:33:48.313] taa:   t5 = 3440x1440 fmt=34  MOTION (dynamic objects only)
+[22:33:48.313] taa:   RTV0 = 3440x1440 fmt=24  (the shader writes both identically)
+[22:33:48.313] taa:   RTV1 = 3440x1440 fmt=24  (the shader writes both identically)
+[22:33:48.313] taa:   b1 = 3008 bytes  engine globals (cb1[160].x = U scale)  (recon expected 3008)
+[22:33:48.313] taa:   b5 = 320 bytes  TemporalAA (sizes, JITTER, reprojection matrix)  (recon expected 320)
+[22:33:48.313] jitter: watching TAA cbuffer #1 (0xC0A1EEE0, ByteWidth=320)
+[22:33:48.314] capture: motion-vector compose shader ready (MotionClamp=1)
+[22:33:48.314] capture: zero motion texture ready 3440x1440 (Phase 3 step 1: no motion vectors)
+[22:33:48.314] capture: snapshot slot ready 3440x1440 colour=24 depth=R32_FLOAT (written by the compose pass)
+[22:33:48.314] samplers: mip LOD bias -> -0.999 (optimal) | render 3440 / display 3440, optimal -0.999
+[22:33:48.314] capture: motion slot ready 3440x1440 packed=34 -> R16G16_FLOAT
+[22:33:48.314] capture: compose pass uses the GAME's sampler from s10 - filter=0x00 address=3/3
+[22:33:48.314] dlss: first compose dispatch at the draw (3440x1440) - motion (handed to NGX) + R32_FLOAT depth from a 19-format source
+[22:33:48.314] capture: TAA output #1 is a new target (3440x1440) - 1 distinct known
+[22:33:48.376] dlss: feature created - DLAA 3440x1440 preset K - DLSS 4.0 Transformer (flags 0xA)
+[22:33:48.376] dlss: jitter transform -> 0 (shipping (NGX gets -cb5[12].xy)) - DLSS history reset
+[22:33:48.376] dlss: subrect 3440x1440 @0,0 | colour 3440x1440/24 depth 3440x1440/41 motion 3440x1440/34
+[22:33:48.380] dlss: first evaluate returned a result (3440x1440, jitter 0.0000/0.0000)
+[22:33:48.380] dlss: first delivery into the game's TAA targets (3440x1440, both render targets)
+[22:33:48.532] handler reached: execute_command_list (first fire)
+[22:33:48.547] jitter: the game writes the TAA cbuffer via UpdateSubresource
+[22:33:48.882] the TAA colour is format 10, not the 24 this game's recon measured. Something has upgraded the colour chain - an HDR add-on is the usual cause. DLSS is now being told its input is LINEAR/HDR, which is correct ONLY if that upgrade also made the values linear. If the picture's contrast looks flat, this line is why.
+[22:33:48.883] capture: snapshot slot ready 3440x1440 colour=10 depth=R32_FLOAT (written by the compose pass)
+[22:33:48.883] capture: motion slot ready 3440x1440 packed=34 -> R16G16_FLOAT
+[22:33:48.927] dlss: feature created - DLAA 3440x1440 preset K - DLSS 4.0 Transformer HDR (flags 0xB)
+[22:33:48.927] dlss: subrect 3440x1440 @0,0 | colour 3440x1440/10 depth 3440x1440/41 motion 3440x1440/34
+[22:33:48.934] capture: snapshot slot ready 3440x1440 colour=10 depth=R32_FLOAT (written by the compose pass)
+[22:33:48.934] capture: motion slot ready 3440x1440 packed=34 -> R16G16_FLOAT
+[22:33:48.940] capture: snapshot slot ready 3440x1440 colour=10 depth=R32_FLOAT (written by the compose pass)
+[22:33:48.940] capture: motion slot ready 3440x1440 packed=34 -> R16G16_FLOAT
+[22:33:50.712] --- DLAA 3440x1440 preset K - DLSS 4.0 Transformer HDR
+[22:33:50.712]   captured=11 evaluated=11 delivered=11 | motion dispatched=11 decoded=11 | dropped aged=0 full=0 | pending=0
+[22:33:50.712]   TAA via draw=11 | indexed and indirect NOT SUBSCRIBED (SubscribeAllDrawRoutes=0) - those routes are not being watched, which is not the same as measuring zero on them
+[22:33:50.712]   upscale-blit via draw=0 | indexed and indirect NOT SUBSCRIBED
+[22:33:50.712]   TAA draws=0.09/frame skipped=11 | composite draws=2.98/frame (of which upscale-blit 0.00) known=0 unknown=358 larger=0 redirected=0 | upscale delivered=0
+[22:33:50.712]   upscale: mode=off (DLAA at render res) | blit inspected=0 matched=0 redirected=0 | evaluate ok=0 failed=0 | no-entry=0
+[22:33:50.712]   chain: tonemap 0x0B34EFD7 found - alpha is the game's own | TAA colour fmt=10 (UPGRADED - an HDR add-on is the usual cause)
+[22:33:50.712]   jitter own=10 fallback=1 unresolved=1 | TAA cbuffers=1/2048 reclaimed=0 | cb writes=120 size-rejected=34340 (map=0 update=120 updcmd=0 fprint-rejected=0)
+[22:33:50.712]   jitter value: last -0.2500 / -0.2500 px | largest this interval 0.2500 px
+[22:33:50.712]   jitter seq (last 10 frames, oldest first): +0.25/+0.25 -0.25/-0.25 +0.25/+0.25 -0.25/-0.25 +0.25/+0.25 -0.25/-0.25 +0.25/+0.25 -0.25/-0.25 +0.25/+0.25 -0.25/-0.25
+[22:33:50.712]   jitter prevBias: -0.250 / -0.250 px vs this frame's jitter -0.250 / -0.250 px   <-- as expected: cb5[12].zw is the same jitter in UV, so our MVs are clean
+[22:33:50.712]   jitter transform: 0 (shipping (NGX gets -cb5[12].xy)) | game stored -0.2500 / -0.2500, NGX got +0.2500 / +0.2500   <== CHANGED THIS INTERVAL, not comparable
+[22:33:50.712]   events/frame: draws=63 maps=47 unmaps=47 | samplers bias=-0.999 substituted=27/frame known=15 clones=13 failures=0 devices=1
+[22:33:50.712]   frame time: mean 18.13 ms worst 95.95 ms over 120 frames | ngx eval: mean 1.06 ms worst 3.46 ms over 11 calls
+[22:33:50.712]   reflex on+boost placement=2  <== MODE CHANGED THIS INTERVAL, not comparable | sleep calls 1.00/frame mean 0.03 ms worst 0.94 ms | events during it 0/frame
+[22:33:50.712]   present window: mean 0.43 ms worst 12.87 ms over 120 presents
+[22:33:50.712]   reflex latency: unavailable - the driver filled none of its 64 frame reports
+[22:33:52.713] --- DLAA 3440x1440 preset K - DLSS 4.0 Transformer HDR
+[22:33:52.713]   captured=0 evaluated=0 delivered=0 | motion dispatched=0 decoded=0 | dropped aged=0 full=0 | pending=0
+[22:33:52.713]   TAA via draw=0 | indexed and indirect NOT SUBSCRIBED (SubscribeAllDrawRoutes=0) - those routes are not being watched, which is not the same as measuring zero on them
+[22:33:52.713]   upscale-blit via draw=0 | indexed and indirect NOT SUBSCRIBED
+[22:33:52.713]   TAA draws=0.00/frame skipped=0 | composite draws=3.00/frame (of which upscale-blit 0.00) known=0 unknown=360 larger=0 redirected=0 | upscale delivered=0
+[22:33:52.713]   upscale: mode=off (DLAA at render res) | blit inspected=0 matched=0 redirected=0 | evaluate ok=0 failed=0 | no-entry=0
+[22:33:52.713]   chain: tonemap 0x0B34EFD7 found - alpha is the game's own | TAA colour fmt=10 (UPGRADED - an HDR add-on is the usual cause)
+[22:33:52.713]   jitter own=0 fallback=0 unresolved=0 | TAA cbuffers=1/2048 reclaimed=0 | cb writes=120 size-rejected=48030 (map=0 update=120 updcmd=0 fprint-rejected=0)
+[22:33:52.713]   jitter value: last -0.2500 / -0.2500 px | largest this interval 0.0000 px
+[22:33:52.713]   jitter seq (last 10 frames, oldest first): +0.25/+0.25 -0.25/-0.25 +0.25/+0.25 -0.25/-0.25 +0.25/+0.25 -0.25/-0.25 +0.25/+0.25 -0.25/-0.25 +0.25/+0.25 -0.25/-0.25
+[22:33:52.713]   jitter prevBias: -0.250 / -0.250 px vs this frame's jitter -0.250 / -0.250 px   <-- as expected: cb5[12].zw is the same jitter in UV, so our MVs are clean
+[22:33:52.713]   jitter transform: 0 (shipping (NGX gets -cb5[12].xy)) | game stored -0.2500 / -0.2500, NGX got +0.2500 / +0.2500
+[22:33:52.713]   events/frame: draws=77 maps=62 unmaps=62 | samplers bias=-0.999 substituted=33/frame known=15 clones=13 failures=0 devices=1
+[22:33:52.713]   frame time: mean 16.67 ms worst 16.86 ms over 120 frames | ngx eval: mean 0.00 ms worst 0.00 ms over 0 calls
+[22:33:52.713]   reflex on+boost placement=2 | sleep calls 1.00/frame mean 0.00 ms worst 0.04 ms | events during it 0/frame
+[22:33:52.713]   present window: mean 0.14 ms worst 0.29 ms over 120 presents
+[22:33:52.713]   reflex latency: unavailable - the driver filled none of its 64 frame reports
+[22:33:54.889] --- DLAA 3440x1440 preset K - DLSS 4.0 Transformer HDR
+[22:33:54.889]   captured=0 evaluated=0 delivered=0 | motion dispatched=0 decoded=0 | dropped aged=0 full=0 | pending=0
+[22:33:54.889]   TAA via draw=0 | indexed and indirect NOT SUBSCRIBED (SubscribeAllDrawRoutes=0) - those routes are not being watched, which is not the same as measuring zero on them
+[22:33:54.889]   upscale-blit via draw=0 | indexed and indirect NOT SUBSCRIBED
+[22:33:54.889]   TAA draws=0.00/frame skipped=0 | composite draws=3.00/frame (of which upscale-blit 0.00) known=0 unknown=360 larger=0 redirected=0 | upscale delivered=0
+[22:33:54.889]   upscale: mode=off (DLAA at render res) | blit inspected=0 matched=0 redirected=0 | evaluate ok=0 failed=0 | no-entry=0
+[22:33:54.889]   chain: tonemap 0x0B34EFD7 found - alpha is the game's own | TAA colour fmt=10 (UPGRADED - an HDR add-on is the usual cause)
+[22:33:54.889]   jitter own=0 fallback=0 unresolved=0 | TAA cbuffers=1/2048 reclaimed=0 | cb writes=120 size-rejected=48499 (map=0 update=120 updcmd=0 fprint-rejected=0)
+[22:33:54.889]   jitter value: last -0.2500 / -0.2500 px | largest this interval 0.0000 px
+[22:33:54.889]   jitter seq (last 10 frames, oldest first): +0.25/+0.25 -0.25/-0.25 +0.25/+0.25 -0.25/-0.25 +0.25/+0.25 -0.25/-0.25 +0.25/+0.25 -0.25/-0.25 +0.25/+0.25 -0.25/-0.25
+[22:33:54.889]   jitter prevBias: -0.250 / -0.250 px vs this frame's jitter -0.250 / -0.250 px   <-- as expected: cb5[12].zw is the same jitter in UV, so our MVs are clean
+[22:33:54.889]   jitter transform: 0 (shipping (NGX gets -cb5[12].xy)) | game stored -0.2500 / -0.2500, NGX got +0.2500 / +0.2500
+[22:33:54.889]   events/frame: draws=88 maps=65 unmaps=65 | samplers bias=-0.999 substituted=42/frame known=18 clones=16 failures=0 devices=1
+[22:33:54.889]   frame time: mean 18.14 ms worst 143.39 ms over 120 frames | ngx eval: mean 0.00 ms worst 0.00 ms over 0 calls
+[22:33:54.889]   reflex on+boost placement=2 | sleep calls 1.00/frame mean 0.00 ms worst 0.00 ms | events during it 0/frame
+[22:33:54.889]   present window: mean 0.45 ms worst 29.54 ms over 120 presents
+[22:33:54.889]   reflex latency: unavailable - the driver filled none of its 64 frame reports
+[22:33:56.899] --- DLAA 3440x1440 preset K - DLSS 4.0 Transformer HDR
+[22:33:56.899]   captured=0 evaluated=0 delivered=0 | motion dispatched=0 decoded=0 | dropped aged=0 full=0 | pending=0
+[22:33:56.899]   TAA via draw=0 | indexed and indirect NOT SUBSCRIBED (SubscribeAllDrawRoutes=0) - those routes are not being watched, which is not the same as measuring zero on them
+[22:33:56.899]   upscale-blit via draw=0 | indexed and indirect NOT SUBSCRIBED
+[22:33:56.899]   TAA draws=0.00/frame skipped=0 | composite draws=3.00/frame (of which upscale-blit 0.00) known=0 unknown=360 larger=0 redirected=0 | upscale delivered=0
+[22:33:56.899]   upscale: mode=off (DLAA at render res) | blit inspected=0 matched=0 redirected=0 | evaluate ok=0 failed=0 | no-entry=0
+[22:33:56.899]   chain: tonemap 0x0B34EFD7 found - alpha is the game's own | TAA colour fmt=10 (UPGRADED - an HDR add-on is the usual cause)
+[22:33:56.899]   jitter own=0 fallback=0 unresolved=0 | TAA cbuffers=1/2048 reclaimed=0 | cb writes=120 size-rejected=80692 (map=0 update=120 updcmd=0 fprint-rejected=0)
+[22:33:56.899]   jitter value: last -0.2500 / -0.2500 px | largest this interval 0.0000 px
+[22:33:56.899]   jitter seq (last 10 frames, oldest first): +0.25/+0.25 -0.25/-0.25 +0.25/+0.25 -0.25/-0.25 +0.25/+0.25 -0.25/-0.25 +0.25/+0.25 -0.25/-0.25 +0.25/+0.25 -0.25/-0.25
+[22:33:56.899]   jitter prevBias: -0.250 / -0.250 px vs this frame's jitter -0.250 / -0.250 px   <-- as expected: cb5[12].zw is the same jitter in UV, so our MVs are clean
+[22:33:56.899]   jitter transform: 0 (shipping (NGX gets -cb5[12].xy)) | game stored -0.2500 / -0.2500, NGX got +0.2500 / +0.2500
+[22:33:56.899]   events/frame: draws=98 maps=67 unmaps=67 | samplers bias=-0.999 substituted=50/frame known=18 clones=16 failures=0 devices=1
+[22:33:56.899]   frame time: mean 16.75 ms worst 27.16 ms over 120 frames | ngx eval: mean 0.00 ms worst 0.00 ms over 0 calls
+[22:33:56.899]   reflex on+boost placement=2 | sleep calls 1.00/frame mean 0.00 ms worst 0.04 ms | events during it 0/frame
+[22:33:56.899]   present window: mean 0.13 ms worst 0.31 ms over 120 presents
+[22:33:56.899]   reflex latency: unavailable - the driver filled none of its 64 frame reports
+[22:33:58.899] --- DLAA 3440x1440 preset K - DLSS 4.0 Transformer HDR
+[22:33:58.899]   captured=0 evaluated=0 delivered=0 | motion dispatched=0 decoded=0 | dropped aged=0 full=0 | pending=0
+[22:33:58.899]   TAA via draw=0 | indexed and indirect NOT SUBSCRIBED (SubscribeAllDrawRoutes=0) - those routes are not being watched, which is not the same as measuring zero on them
+[22:33:58.899]   upscale-blit via draw=0 | indexed and indirect NOT SUBSCRIBED
+[22:33:58.899]   TAA draws=0.00/frame skipped=0 | composite draws=3.00/frame (of which upscale-blit 0.00) known=0 unknown=360 larger=0 redirected=0 | upscale delivered=0
+[22:33:58.899]   upscale: mode=off (DLAA at render res) | blit inspected=0 matched=0 redirected=0 | evaluate ok=0 failed=0 | no-entry=0
+[22:33:58.899]   chain: tonemap 0x0B34EFD7 found - alpha is the game's own | TAA colour fmt=10 (UPGRADED - an HDR add-on is the usual cause)
+[22:33:58.899]   jitter own=0 fallback=0 unresolved=0 | TAA cbuffers=1/2048 reclaimed=0 | cb writes=120 size-rejected=89616 (map=0 update=120 updcmd=0 fprint-rejected=0)
+[22:33:58.899]   jitter value: last -0.2500 / -0.2500 px | largest this interval 0.0000 px
+[22:33:58.899]   jitter seq (last 10 frames, oldest first): +0.25/+0.25 -0.25/-0.25 +0.25/+0.25 -0.25/-0.25 +0.25/+0.25 -0.25/-0.25 +0.25/+0.25 -0.25/-0.25 +0.25/+0.25 -0.25/-0.25
+[22:33:58.899]   jitter prevBias: -0.250 / -0.250 px vs this frame's jitter -0.250 / -0.250 px   <-- as expected: cb5[12].zw is the same jitter in UV, so our MVs are clean
+[22:33:58.899]   jitter transform: 0 (shipping (NGX gets -cb5[12].xy)) | game stored -0.2500 / -0.2500, NGX got +0.2500 / +0.2500
+[22:33:58.899]   events/frame: draws=89 maps=88 unmaps=88 | samplers bias=-0.999 substituted=42/frame known=18 clones=16 failures=0 devices=1
+[22:33:58.899]   frame time: mean 16.67 ms worst 16.90 ms over 120 frames | ngx eval: mean 0.00 ms worst 0.00 ms over 0 calls
+[22:33:58.899]   reflex on+boost placement=2 | sleep calls 1.00/frame mean 0.00 ms worst 0.04 ms | events during it 0/frame
+[22:33:58.899]   present window: mean 0.14 ms worst 0.31 ms over 120 presents
+[22:33:58.899]   reflex latency: unavailable - the driver filled none of its 64 frame reports
+[22:34:00.626] jitter: watching TAA cbuffer #2 (0x91E6A3A0, ByteWidth=320)
+[22:34:00.626] jitter: a 320-byte write was REJECTED by the fingerprint. size=(0.0,0.0) inv=(0.000000,0.000000) jitter=(0.0000,0.0000) - expected size x inv == 1 and |jitter| < 2
+[22:34:00.664] jitter: watching TAA cbuffer #3 (0x91E6A0E0, ByteWidth=320)
+[22:34:01.023] --- DLAA 3440x1440 preset K - DLSS 4.0 Transformer HDR
+[22:34:01.023]   captured=5 evaluated=5 delivered=5 | motion dispatched=5 decoded=5 | dropped aged=0 full=0 | pending=0
+[22:34:01.023]   TAA via draw=5 | indexed and indirect NOT SUBSCRIBED (SubscribeAllDrawRoutes=0) - those routes are not being watched, which is not the same as measuring zero on them
+[22:34:01.023]   upscale-blit via draw=0 | indexed and indirect NOT SUBSCRIBED
+[22:34:01.023]   TAA draws=0.04/frame skipped=5 | composite draws=2.96/frame (of which upscale-blit 0.00) known=0 unknown=355 larger=0 redirected=0 | upscale delivered=0
+[22:34:01.023]   upscale: mode=off (DLAA at render res) | blit inspected=0 matched=0 redirected=0 | evaluate ok=0 failed=0 | no-entry=0
+[22:34:01.023]   chain: tonemap 0x0B34EFD7 found - alpha is the game's own | TAA colour fmt=10 (UPGRADED - an HDR add-on is the usual cause)
+[22:34:01.023]   jitter own=5 fallback=0 unresolved=0 | TAA cbuffers=3/2048 reclaimed=0 | cb writes=120 size-rejected=113162 (map=0 update=120 updcmd=0 fprint-rejected=22)
+[22:34:01.023]   jitter value: last +0.2500 / +0.2500 px | largest this interval 0.2500 px
+[22:34:01.023]   jitter seq (last 15 frames, oldest first): +0.25/+0.25 -0.25/-0.25 +0.25/+0.25 -0.25/-0.25 +0.25/+0.25 -0.25/-0.25 +0.25/+0.25 -0.25/-0.25 +0.25/+0.25 -0.25/-0.25 +0.25/+0.25 -0.25/-0.25 +0.25/+0.25 -0.25/-0.25 +0.25/+0.25
+[22:34:01.023]   jitter prevBias: +0.250 / +0.250 px vs this frame's jitter +0.250 / +0.250 px   <-- as expected: cb5[12].zw is the same jitter in UV, so our MVs are clean
+[22:34:01.023]   jitter transform: 0 (shipping (NGX gets -cb5[12].xy)) | game stored +0.2500 / +0.2500, NGX got -0.2500 / -0.2500
+[22:34:01.023]   events/frame: draws=92 maps=96 unmaps=96 | samplers bias=-0.999 substituted=46/frame known=23 clones=17 failures=0 devices=1
+[22:34:01.023]   frame time: mean 17.69 ms worst 62.97 ms over 120 frames | ngx eval: mean 2.60 ms worst 6.17 ms over 5 calls
+[22:34:01.023]   reflex on+boost placement=2 | sleep calls 1.00/frame mean 0.00 ms worst 0.06 ms | events during it 0/frame
+[22:34:01.023]   present window: mean 0.15 ms worst 0.72 ms over 120 presents
+[22:34:01.023]   reflex latency: unavailable - the driver filled none of its 64 frame reports
+[22:34:03.022] --- DLAA 3440x1440 preset K - DLSS 4.0 Transformer HDR
+[22:34:03.022]   captured=0 evaluated=0 delivered=0 | motion dispatched=0 decoded=0 | dropped aged=0 full=0 | pending=0
+[22:34:03.022]   TAA via draw=0 | indexed and indirect NOT SUBSCRIBED (SubscribeAllDrawRoutes=0) - those routes are not being watched, which is not the same as measuring zero on them
+[22:34:03.022]   upscale-blit via draw=0 | indexed and indirect NOT SUBSCRIBED
+[22:34:03.022]   TAA draws=0.00/frame skipped=0 | composite draws=3.00/frame (of which upscale-blit 0.00) known=0 unknown=360 larger=0 redirected=0 | upscale delivered=0
+[22:34:03.022]   upscale: mode=off (DLAA at render res) | blit inspected=0 matched=0 redirected=0 | evaluate ok=0 failed=0 | no-entry=0
+[22:34:03.022]   chain: tonemap 0x0B34EFD7 found - alpha is the game's own | TAA colour fmt=10 (UPGRADED - an HDR add-on is the usual cause)
+[22:34:03.022]   jitter own=0 fallback=0 unresolved=0 | TAA cbuffers=3/2048 reclaimed=0 | cb writes=120 size-rejected=356245 (map=0 update=120 updcmd=0 fprint-rejected=120)
+[22:34:03.022]   jitter value: last +0.2500 / +0.2500 px | largest this interval 0.0000 px
+[22:34:03.022]   jitter seq (last 15 frames, oldest first): +0.25/+0.25 -0.25/-0.25 +0.25/+0.25 -0.25/-0.25 +0.25/+0.25 -0.25/-0.25 +0.25/+0.25 -0.25/-0.25 +0.25/+0.25 -0.25/-0.25 +0.25/+0.25 -0.25/-0.25 +0.25/+0.25 -0.25/-0.25 +0.25/+0.25
+[22:34:03.022]   jitter prevBias: +0.250 / +0.250 px vs this frame's jitter +0.250 / +0.250 px   <-- as expected: cb5[12].zw is the same jitter in UV, so our MVs are clean
+[22:34:03.022]   jitter transform: 0 (shipping (NGX gets -cb5[12].xy)) | game stored +0.2500 / +0.2500, NGX got -0.2500 / -0.2500
+[22:34:03.023]   events/frame: draws=113 maps=117 unmaps=117 | samplers bias=-0.999 substituted=67/frame known=23 clones=17 failures=0 devices=1
+[22:34:03.023]   frame time: mean 16.67 ms worst 16.77 ms over 120 frames | ngx eval: mean 0.00 ms worst 0.00 ms over 0 calls
+[22:34:03.023]   reflex on+boost placement=2 | sleep calls 1.00/frame mean 0.00 ms worst 0.00 ms | events during it 0/frame
+[22:34:03.023]   present window: mean 0.28 ms worst 1.72 ms over 120 presents
+[22:34:03.023]   reflex latency: unavailable - the driver filled none of its 64 frame reports
+[22:34:05.023] --- DLAA 3440x1440 preset K - DLSS 4.0 Transformer HDR
+[22:34:05.023]   captured=0 evaluated=0 delivered=0 | motion dispatched=0 decoded=0 | dropped aged=0 full=0 | pending=0
+[22:34:05.023]   TAA via draw=0 | indexed and indirect NOT SUBSCRIBED (SubscribeAllDrawRoutes=0) - those routes are not being watched, which is not the same as measuring zero on them
+[22:34:05.023]   upscale-blit via draw=0 | indexed and indirect NOT SUBSCRIBED
+[22:34:05.023]   TAA draws=0.00/frame skipped=0 | composite draws=3.00/frame (of which upscale-blit 0.00) known=0 unknown=360 larger=0 redirected=0 | upscale delivered=0
+[22:34:05.023]   upscale: mode=off (DLAA at render res) | blit inspected=0 matched=0 redirected=0 | evaluate ok=0 failed=0 | no-entry=0
+[22:34:05.023]   chain: tonemap 0x0B34EFD7 found - alpha is the game's own | TAA colour fmt=10 (UPGRADED - an HDR add-on is the usual cause)
+[22:34:05.023]   jitter own=0 fallback=0 unresolved=0 | TAA cbuffers=3/2048 reclaimed=0 | cb writes=120 size-rejected=544816 (map=0 update=120 updcmd=0 fprint-rejected=120)
+[22:34:05.023]   jitter value: last +0.2500 / +0.2500 px | largest this interval 0.0000 px
+[22:34:05.023]   jitter seq (last 15 frames, oldest first): +0.25/+0.25 -0.25/-0.25 +0.25/+0.25 -0.25/-0.25 +0.25/+0.25 -0.25/-0.25 +0.25/+0.25 -0.25/-0.25 +0.25/+0.25 -0.25/-0.25 +0.25/+0.25 -0.25/-0.25 +0.25/+0.25 -0.25/-0.25 +0.25/+0.25
+[22:34:05.023]   jitter prevBias: +0.250 / +0.250 px vs this frame's jitter +0.250 / +0.250 px   <-- as expected: cb5[12].zw is the same jitter in UV, so our MVs are clean
+[22:34:05.023]   jitter transform: 0 (shipping (NGX gets -cb5[12].xy)) | game stored +0.2500 / +0.2500, NGX got -0.2500 / -0.2500
+[22:34:05.023]   events/frame: draws=231 maps=111 unmaps=111 | samplers bias=-0.999 substituted=71/frame known=23 clones=17 failures=0 devices=1
+[22:34:05.023]   frame time: mean 16.67 ms worst 16.71 ms over 120 frames | ngx eval: mean 0.00 ms worst 0.00 ms over 0 calls
+[22:34:05.023]   reflex on+boost placement=2 | sleep calls 1.00/frame mean 0.00 ms worst 0.00 ms | events during it 0/frame
+[22:34:05.023]   present window: mean 0.28 ms worst 0.42 ms over 120 presents
+[22:34:05.023]   reflex latency: unavailable - the driver filled none of its 64 frame reports
+[22:34:06.209] jitter: watching TAA cbuffer #4 (0x2570362E0, ByteWidth=320)
+[22:34:06.209] jitter: watching TAA cbuffer #5 (0x257035260, ByteWidth=320)
+[22:34:07.223] --- DLAA 3440x1440 preset K - DLSS 4.0 Transformer HDR
+[22:34:07.223]   captured=0 evaluated=0 delivered=0 | motion dispatched=0 decoded=0 | dropped aged=0 full=0 | pending=0
+[22:34:07.223]   TAA via draw=0 | indexed and indirect NOT SUBSCRIBED (SubscribeAllDrawRoutes=0) - those routes are not being watched, which is not the same as measuring zero on them
+[22:34:07.223]   upscale-blit via draw=0 | indexed and indirect NOT SUBSCRIBED
+[22:34:07.223]   TAA draws=0.00/frame skipped=0 | composite draws=3.00/frame (of which upscale-blit 0.00) known=0 unknown=360 larger=0 redirected=0 | upscale delivered=0
+[22:34:07.223]   upscale: mode=off (DLAA at render res) | blit inspected=0 matched=0 redirected=0 | evaluate ok=0 failed=0 | no-entry=0
+[22:34:07.223]   chain: tonemap 0x0B34EFD7 found - alpha is the game's own | TAA colour fmt=10 (UPGRADED - an HDR add-on is the usual cause)
+[22:34:07.223]   jitter own=0 fallback=0 unresolved=0 | TAA cbuffers=5/2048 reclaimed=0 | cb writes=120 size-rejected=615137 (map=0 update=120 updcmd=0 fprint-rejected=24093)
+[22:34:07.223]   jitter value: last +0.2500 / +0.2500 px | largest this interval 0.0000 px
+[22:34:07.223]   jitter seq (last 15 frames, oldest first): +0.25/+0.25 -0.25/-0.25 +0.25/+0.25 -0.25/-0.25 +0.25/+0.25 -0.25/-0.25 +0.25/+0.25 -0.25/-0.25 +0.25/+0.25 -0.25/-0.25 +0.25/+0.25 -0.25/-0.25 +0.25/+0.25 -0.25/-0.25 +0.25/+0.25
+[22:34:07.223]   jitter prevBias: +0.250 / +0.250 px vs this frame's jitter +0.250 / +0.250 px   <-- as expected: cb5[12].zw is the same jitter in UV, so our MVs are clean
+[22:34:07.223]   jitter transform: 0 (shipping (NGX gets -cb5[12].xy)) | game stored +0.2500 / +0.2500, NGX got -0.2500 / -0.2500
+[22:34:07.223]   events/frame: draws=760 maps=254 unmaps=254 | samplers bias=-0.999 substituted=73/frame known=23 clones=18 failures=0 devices=1
+[22:34:07.223]   frame time: mean 18.34 ms worst 35.34 ms over 120 frames | ngx eval: mean 0.00 ms worst 0.00 ms over 0 calls
+[22:34:07.223]   reflex on+boost placement=2 | sleep calls 1.00/frame mean 1.74 ms worst 21.90 ms | events during it 0/frame
+[22:34:07.223]   present window: mean 0.42 ms worst 6.14 ms over 120 presents
+[22:34:07.223]   reflex latency: unavailable - the driver filled none of its 64 frame reports
+[22:34:09.231] --- DLAA 3440x1440 preset K - DLSS 4.0 Transformer HDR
+[22:34:09.231]   captured=0 evaluated=0 delivered=0 | motion dispatched=0 decoded=0 | dropped aged=0 full=0 | pending=0
+[22:34:09.231]   TAA via draw=0 | indexed and indirect NOT SUBSCRIBED (SubscribeAllDrawRoutes=0) - those routes are not being watched, which is not the same as measuring zero on them
+[22:34:09.231]   upscale-blit via draw=0 | indexed and indirect NOT SUBSCRIBED
+[22:34:09.231]   TAA draws=0.00/frame skipped=0 | composite draws=3.00/frame (of which upscale-blit 0.00) known=0 unknown=360 larger=0 redirected=0 | upscale delivered=0
+[22:34:09.231]   upscale: mode=off (DLAA at render res) | blit inspected=0 matched=0 redirected=0 | evaluate ok=0 failed=0 | no-entry=0
+[22:34:09.231]   chain: tonemap 0x0B34EFD7 found - alpha is the game's own | TAA colour fmt=10 (UPGRADED - an HDR add-on is the usual cause)
+[22:34:09.231]   jitter own=0 fallback=0 unresolved=0 | TAA cbuffers=5/2048 reclaimed=0 | cb writes=120 size-rejected=585363 (map=0 update=120 updcmd=0 fprint-rejected=120)
+[22:34:09.231]   jitter value: last +0.2500 / +0.2500 px | largest this interval 0.0000 px
+[22:34:09.231]   jitter seq (last 15 frames, oldest first): +0.25/+0.25 -0.25/-0.25 +0.25/+0.25 -0.25/-0.25 +0.25/+0.25 -0.25/-0.25 +0.25/+0.25 -0.25/-0.25 +0.25/+0.25 -0.25/-0.25 +0.25/+0.25 -0.25/-0.25 +0.25/+0.25 -0.25/-0.25 +0.25/+0.25
+[22:34:09.231]   jitter prevBias: +0.250 / +0.250 px vs this frame's jitter +0.250 / +0.250 px   <-- as expected: cb5[12].zw is the same jitter in UV, so our MVs are clean
+[22:34:09.231]   jitter transform: 0 (shipping (NGX gets -cb5[12].xy)) | game stored +0.2500 / +0.2500, NGX got -0.2500 / -0.2500
+[22:34:09.231]   events/frame: draws=1844 maps=214 unmaps=214 | samplers bias=-0.999 substituted=77/frame known=23 clones=18 failures=0 devices=1
+[22:34:09.231]   frame time: mean 16.73 ms worst 25.83 ms over 120 frames | ngx eval: mean 0.00 ms worst 0.00 ms over 0 calls
+[22:34:09.231]   reflex on+boost placement=2 | sleep calls 1.00/frame mean 0.04 ms worst 4.80 ms | events during it 0/frame
+[22:34:09.231]   present window: mean 0.29 ms worst 3.89 ms over 120 presents
+[22:34:09.231]   reflex latency: unavailable - the driver filled none of its 64 frame reports
+[22:34:11.228] --- DLAA 3440x1440 preset K - DLSS 4.0 Transformer HDR
+[22:34:11.228]   captured=0 evaluated=0 delivered=0 | motion dispatched=0 decoded=0 | dropped aged=0 full=0 | pending=0
+[22:34:11.228]   TAA via draw=0 | indexed and indirect NOT SUBSCRIBED (SubscribeAllDrawRoutes=0) - those routes are not being watched, which is not the same as measuring zero on them
+[22:34:11.228]   upscale-blit via draw=0 | indexed and indirect NOT SUBSCRIBED
+[22:34:11.228]   TAA draws=0.00/frame skipped=0 | composite draws=3.00/frame (of which upscale-blit 0.00) known=0 unknown=360 larger=0 redirected=0 | upscale delivered=0
+[22:34:11.228]   upscale: mode=off (DLAA at render res) | blit inspected=0 matched=0 redirected=0 | evaluate ok=0 failed=0 | no-entry=0
+[22:34:11.228]   chain: tonemap 0x0B34EFD7 found - alpha is the game's own | TAA colour fmt=10 (UPGRADED - an HDR add-on is the usual cause)
+[22:34:11.228]   jitter own=0 fallback=0 unresolved=0 | TAA cbuffers=5/2048 reclaimed=0 | cb writes=120 size-rejected=901940 (map=0 update=120 updcmd=0 fprint-rejected=120)
+[22:34:11.228]   jitter value: last +0.2500 / +0.2500 px | largest this interval 0.0000 px
+[22:34:11.228]   jitter seq (last 15 frames, oldest first): +0.25/+0.25 -0.25/-0.25 +0.25/+0.25 -0.25/-0.25 +0.25/+0.25 -0.25/-0.25 +0.25/+0.25 -0.25/-0.25 +0.25/+0.25 -0.25/-0.25 +0.25/+0.25 -0.25/-0.25 +0.25/+0.25 -0.25/-0.25 +0.25/+0.25
+[22:34:11.228]   jitter prevBias: +0.250 / +0.250 px vs this frame's jitter +0.250 / +0.250 px   <-- as expected: cb5[12].zw is the same jitter in UV, so our MVs are clean
+[22:34:11.228]   jitter transform: 0 (shipping (NGX gets -cb5[12].xy)) | game stored +0.2500 / +0.2500, NGX got -0.2500 / -0.2500
+[22:34:11.228]   events/frame: draws=2257 maps=208 unmaps=208 | samplers bias=-0.999 substituted=76/frame known=23 clones=18 failures=0 devices=1
+[22:34:11.228]   frame time: mean 16.64 ms worst 16.76 ms over 120 frames | ngx eval: mean 0.00 ms worst 0.00 ms over 0 calls
+[22:34:11.228]   reflex on+boost placement=2 | sleep calls 1.00/frame mean 1.91 ms worst 8.94 ms | events during it 0/frame
+[22:34:11.228]   present window: mean 0.23 ms worst 1.29 ms over 120 presents
+[22:34:11.228]   reflex latency: unavailable - the driver filled none of its 64 frame reports
+[22:34:13.228] --- DLAA 3440x1440 preset K - DLSS 4.0 Transformer HDR
+[22:34:13.228]   captured=0 evaluated=0 delivered=0 | motion dispatched=0 decoded=0 | dropped aged=0 full=0 | pending=0
+[22:34:13.228]   TAA via draw=0 | indexed and indirect NOT SUBSCRIBED (SubscribeAllDrawRoutes=0) - those routes are not being watched, which is not the same as measuring zero on them
+[22:34:13.228]   upscale-blit via draw=0 | indexed and indirect NOT SUBSCRIBED
+[22:34:13.228]   TAA draws=0.00/frame skipped=0 | composite draws=3.00/frame (of which upscale-blit 0.00) known=0 unknown=360 larger=0 redirected=0 | upscale delivered=0
+[22:34:13.228]   upscale: mode=off (DLAA at render res) | blit inspected=0 matched=0 redirected=0 | evaluate ok=0 failed=0 | no-entry=0
+[22:34:13.228]   chain: tonemap 0x0B34EFD7 found - alpha is the game's own | TAA colour fmt=10 (UPGRADED - an HDR add-on is the usual cause)
+[22:34:13.228]   jitter own=0 fallback=0 unresolved=0 | TAA cbuffers=5/2048 reclaimed=0 | cb writes=120 size-rejected=931641 (map=0 update=120 updcmd=0 fprint-rejected=120)
+[22:34:13.228]   jitter value: last +0.2500 / +0.2500 px | largest this interval 0.0000 px
+[22:34:13.228]   jitter seq (last 15 frames, oldest first): +0.25/+0.25 -0.25/-0.25 +0.25/+0.25 -0.25/-0.25 +0.25/+0.25 -0.25/-0.25 +0.25/+0.25 -0.25/-0.25 +0.25/+0.25 -0.25/-0.25 +0.25/+0.25 -0.25/-0.25 +0.25/+0.25 -0.25/-0.25 +0.25/+0.25
+[22:34:13.228]   jitter prevBias: +0.250 / +0.250 px vs this frame's jitter +0.250 / +0.250 px   <-- as expected: cb5[12].zw is the same jitter in UV, so our MVs are clean
+[22:34:13.228]   jitter transform: 0 (shipping (NGX gets -cb5[12].xy)) | game stored +0.2500 / +0.2500, NGX got -0.2500 / -0.2500
+[22:34:13.228]   events/frame: draws=2301 maps=208 unmaps=208 | samplers bias=-0.999 substituted=76/frame known=23 clones=18 failures=0 devices=1
+[22:34:13.228]   frame time: mean 16.67 ms worst 16.69 ms over 120 frames | ngx eval: mean 0.00 ms worst 0.00 ms over 0 calls
+[22:34:13.228]   reflex on+boost placement=2 | sleep calls 1.00/frame mean 0.00 ms worst 0.00 ms | events during it 0/frame
+[22:34:13.228]   present window: mean 0.22 ms worst 0.33 ms over 120 presents
+[22:34:13.228]   reflex latency: unavailable - the driver filled none of its 64 frame reports
+[22:34:15.390] --- DLAA 3440x1440 preset K - DLSS 4.0 Transformer HDR
+[22:34:15.390]   captured=34 evaluated=34 delivered=34 | motion dispatched=34 decoded=34 | dropped aged=0 full=0 | pending=0
+[22:34:15.390]   TAA via draw=34 | indexed and indirect NOT SUBSCRIBED (SubscribeAllDrawRoutes=0) - those routes are not being watched, which is not the same as measuring zero on them
+[22:34:15.390]   upscale-blit via draw=0 | indexed and indirect NOT SUBSCRIBED
+[22:34:15.390]   TAA draws=0.28/frame skipped=34 | composite draws=2.72/frame (of which upscale-blit 0.00) known=0 unknown=326 larger=0 redirected=0 | upscale delivered=0
+[22:34:15.390]   upscale: mode=off (DLAA at render res) | blit inspected=0 matched=0 redirected=0 | evaluate ok=0 failed=0 | no-entry=0
+[22:34:15.390]   chain: tonemap 0x0B34EFD7 found - alpha is the game's own | TAA colour fmt=10 (UPGRADED - an HDR add-on is the usual cause)
+[22:34:15.390]   jitter own=34 fallback=0 unresolved=0 | TAA cbuffers=5/2048 reclaimed=0 | cb writes=120 size-rejected=888875 (map=0 update=120 updcmd=0 fprint-rejected=5789)
+[22:34:15.390]   jitter value: last -0.2500 / -0.2500 px | largest this interval 0.2500 px
+[22:34:15.390]   jitter seq (last 16 frames, oldest first): +0.25/+0.25 -0.25/-0.25 +0.25/+0.25 -0.25/-0.25 +0.25/+0.25 -0.25/-0.25 +0.25/+0.25 -0.25/-0.25 +0.25/+0.25 -0.25/-0.25 +0.25/+0.25 -0.25/-0.25 +0.25/+0.25 -0.25/-0.25 +0.25/+0.25 -0.25/-0.25
+[22:34:15.390]   jitter prevBias: -0.250 / -0.250 px vs this frame's jitter -0.250 / -0.250 px   <-- as expected: cb5[12].zw is the same jitter in UV, so our MVs are clean
+[22:34:15.390]   jitter transform: 0 (shipping (NGX gets -cb5[12].xy)) | game stored -0.2500 / -0.2500, NGX got +0.2500 / +0.2500
+[22:34:15.390]   events/frame: draws=2132 maps=238 unmaps=238 | samplers bias=-0.999 substituted=77/frame known=23 clones=18 failures=0 devices=1
+[22:34:15.390]   frame time: mean 18.02 ms worst 58.49 ms over 120 frames | ngx eval: mean 3.68 ms worst 15.10 ms over 34 calls
+[22:34:15.390]   reflex on+boost placement=2 | sleep calls 1.00/frame mean 1.40 ms worst 18.45 ms | events during it 0/frame
+[22:34:15.390]   present window: mean 0.23 ms worst 0.40 ms over 120 presents
+[22:34:15.390]   reflex latency: unavailable - the driver filled none of its 64 frame reports
+[22:34:15.835] overlay: optimal LOD bias -> 0
+[22:34:15.841] samplers: mip LOD bias -> -1.000 (MANUAL) | render 3440 / display 3440, optimal -0.999
+[22:34:16.931] samplers: mip LOD bias -> -1.010 (MANUAL) | render 3440 / display 3440, optimal -0.999
+[22:34:16.949] samplers: mip LOD bias -> -1.040 (MANUAL) | render 3440 / display 3440, optimal -0.999
+[22:34:16.966] samplers: mip LOD bias -> -1.080 (MANUAL) | render 3440 / display 3440, optimal -0.999
+[22:34:16.983] samplers: mip LOD bias -> -1.150 (MANUAL) | render 3440 / display 3440, optimal -0.999
+[22:34:16.999] samplers: mip LOD bias -> -1.200 (MANUAL) | render 3440 / display 3440, optimal -0.999
+[22:34:17.016] samplers: mip LOD bias -> -1.280 (MANUAL) | render 3440 / display 3440, optimal -0.999
+[22:34:17.032] samplers: mip LOD bias -> -1.370 (MANUAL) | render 3440 / display 3440, optimal -0.999
+[22:34:17.049] samplers: mip LOD bias -> -1.470 (MANUAL) | render 3440 / display 3440, optimal -0.999
+[22:34:17.066] samplers: mip LOD bias -> -1.550 (MANUAL) | render 3440 / display 3440, optimal -0.999
+[22:34:17.083] samplers: mip LOD bias -> -1.620 (MANUAL) | render 3440 / display 3440, optimal -0.999
+[22:34:17.099] samplers: mip LOD bias -> -1.680 (MANUAL) | render 3440 / display 3440, optimal -0.999
+[22:34:17.118] samplers: mip LOD bias -> -1.770 (MANUAL) | render 3440 / display 3440, optimal -0.999
+[22:34:17.133] samplers: mip LOD bias -> -1.880 (MANUAL) | render 3440 / display 3440, optimal -0.999
+[22:34:17.150] samplers: mip LOD bias -> -1.990 (MANUAL) | render 3440 / display 3440, optimal -0.999
+[22:34:17.167] samplers: mip LOD bias -> -2.070 (MANUAL) | render 3440 / display 3440, optimal -0.999
+[22:34:17.184] samplers: mip LOD bias -> -2.110 (MANUAL) | render 3440 / display 3440, optimal -0.999
+[22:34:17.218] samplers: mip LOD bias -> -2.120 (MANUAL) | render 3440 / display 3440, optimal -0.999
+[22:34:17.355] samplers: mip LOD bias -> -2.110 (MANUAL) | render 3440 / display 3440, optimal -0.999
+[22:34:17.373] samplers: mip LOD bias -> -2.070 (MANUAL) | render 3440 / display 3440, optimal -0.999
+[22:34:17.389] samplers: mip LOD bias -> -2.010 (MANUAL) | render 3440 / display 3440, optimal -0.999
+[22:34:17.406] samplers: mip LOD bias -> -1.930 (MANUAL) | render 3440 / display 3440, optimal -0.999
+[22:34:17.412] --- DLAA 3440x1440 preset K - DLSS 4.0 Transformer HDR
+[22:34:17.412]   captured=120 evaluated=120 delivered=120 | motion dispatched=120 decoded=120 | dropped aged=0 full=0 | pending=0
+[22:34:17.412]   TAA via draw=120 | indexed and indirect NOT SUBSCRIBED (SubscribeAllDrawRoutes=0) - those routes are not being watched, which is not the same as measuring zero on them
+[22:34:17.412]   upscale-blit via draw=0 | indexed and indirect NOT SUBSCRIBED
+[22:34:17.412]   TAA draws=1.00/frame skipped=120 | composite draws=2.00/frame (of which upscale-blit 0.00) known=0 unknown=240 larger=0 redirected=0 | upscale delivered=0
+[22:34:17.412]   upscale: mode=off (DLAA at render res) | blit inspected=0 matched=0 redirected=0 | evaluate ok=0 failed=0 | no-entry=0
+[22:34:17.412]   chain: tonemap 0x0B34EFD7 found - alpha is the game's own | TAA colour fmt=10 (UPGRADED - an HDR add-on is the usual cause)
+[22:34:17.412]   jitter own=120 fallback=0 unresolved=0 | TAA cbuffers=5/2048 reclaimed=0 | cb writes=120 size-rejected=665914 (map=0 update=120 updcmd=0 fprint-rejected=2987)
+[22:34:17.412]   jitter value: last -0.2500 / -0.2500 px | largest this interval 0.2500 px
+[22:34:17.412]   jitter seq (last 16 frames, oldest first): +0.25/+0.25 -0.25/-0.25 +0.25/+0.25 -0.25/-0.25 +0.25/+0.25 -0.25/-0.25 +0.25/+0.25 -0.25/-0.25 +0.25/+0.25 -0.25/-0.25 +0.25/+0.25 -0.25/-0.25 +0.25/+0.25 -0.25/-0.25 +0.25/+0.25 -0.25/-0.25
+[22:34:17.412]   jitter prevBias: -0.250 / -0.250 px vs this frame's jitter -0.250 / -0.250 px   <-- as expected: cb5[12].zw is the same jitter in UV, so our MVs are clean
+[22:34:17.412]   jitter transform: 0 (shipping (NGX gets -cb5[12].xy)) | game stored -0.2500 / -0.2500, NGX got +0.2500 / +0.2500
+[22:34:17.412]   events/frame: draws=1869 maps=239 unmaps=239 | samplers bias=-1.930 substituted=76/frame known=23 clones=18 failures=0 devices=1
+[22:34:17.412]   frame time: mean 16.85 ms worst 74.27 ms over 120 frames | ngx eval: mean 3.28 ms worst 4.73 ms over 120 calls
+[22:34:17.412]   reflex on+boost placement=2 | sleep calls 1.00/frame mean 5.12 ms worst 6.95 ms | events during it 0/frame
+[22:34:17.412]   present window: mean 0.74 ms worst 61.03 ms over 120 presents
+[22:34:17.412]   reflex latency: unavailable - the driver filled none of its 64 frame reports
+[22:34:17.422] samplers: mip LOD bias -> -1.810 (MANUAL) | render 3440 / display 3440, optimal -0.999
+[22:34:17.439] samplers: mip LOD bias -> -1.700 (MANUAL) | render 3440 / display 3440, optimal -0.999
+[22:34:17.456] samplers: mip LOD bias -> -1.590 (MANUAL) | render 3440 / display 3440, optimal -0.999
+[22:34:17.474] samplers: mip LOD bias -> -1.500 (MANUAL) | render 3440 / display 3440, optimal -0.999
+[22:34:17.491] samplers: mip LOD bias -> -1.420 (MANUAL) | render 3440 / display 3440, optimal -0.999
+[22:34:17.508] samplers: mip LOD bias -> -1.310 (MANUAL) | render 3440 / display 3440, optimal -0.999
+[22:34:17.525] samplers: mip LOD bias -> -1.220 (MANUAL) | render 3440 / display 3440, optimal -0.999
+[22:34:17.541] samplers: mip LOD bias -> -1.150 (MANUAL) | render 3440 / display 3440, optimal -0.999
+[22:34:17.558] samplers: mip LOD bias -> -1.130 (MANUAL) | render 3440 / display 3440, optimal -0.999
+[22:34:17.575] samplers: mip LOD bias -> -1.110 (MANUAL) | render 3440 / display 3440, optimal -0.999
+[22:34:17.593] samplers: mip LOD bias -> -1.090 (MANUAL) | render 3440 / display 3440, optimal -0.999
+[22:34:17.610] samplers: mip LOD bias -> -0.950 (MANUAL) | render 3440 / display 3440, optimal -0.999
+[22:34:17.628] samplers: mip LOD bias -> -0.550 (MANUAL) | render 3440 / display 3440, optimal -0.999
+[22:34:17.645] samplers: mip LOD bias -> -0.130 (MANUAL) | render 3440 / display 3440, optimal -0.999
+[22:34:17.661] samplers: mip LOD bias -> +0.000 (MANUAL) | render 3440 / display 3440, optimal -0.999
+[22:34:18.078] overlay: LOD bias -> +0.00
+[22:34:18.637] overlay: optimal LOD bias -> 1
+[22:34:18.643] samplers: mip LOD bias -> -0.999 (optimal) | render 3440 / display 3440, optimal -0.999
+[22:34:19.333] jitter: watching TAA cbuffer #6 (0x76DACA20, ByteWidth=320)
+[22:34:19.576] --- DLAA 3440x1440 preset K - DLSS 4.0 Transformer HDR
+[22:34:19.576]   captured=120 evaluated=120 delivered=120 | motion dispatched=120 decoded=120 | dropped aged=0 full=0 | pending=0
+[22:34:19.576]   TAA via draw=120 | indexed and indirect NOT SUBSCRIBED (SubscribeAllDrawRoutes=0) - those routes are not being watched, which is not the same as measuring zero on them
+[22:34:19.576]   upscale-blit via draw=0 | indexed and indirect NOT SUBSCRIBED
+[22:34:19.576]   TAA draws=1.00/frame skipped=120 | composite draws=2.00/frame (of which upscale-blit 0.00) known=0 unknown=240 larger=0 redirected=0 | upscale delivered=0
+[22:34:19.576]   upscale: mode=off (DLAA at render res) | blit inspected=0 matched=0 redirected=0 | evaluate ok=0 failed=0 | no-entry=0
+[22:34:19.576]   chain: tonemap 0x0B34EFD7 found - alpha is the game's own | TAA colour fmt=10 (UPGRADED - an HDR add-on is the usual cause)
+[22:34:19.576]   jitter own=120 fallback=0 unresolved=0 | TAA cbuffers=6/2048 reclaimed=0 | cb writes=120 size-rejected=732916 (map=0 update=120 updcmd=0 fprint-rejected=1230)
+[22:34:19.576]   jitter value: last -0.2500 / -0.2500 px | largest this interval 0.2500 px
+[22:34:19.576]   jitter seq (last 16 frames, oldest first): +0.25/+0.25 -0.25/-0.25 +0.25/+0.25 -0.25/-0.25 +0.25/+0.25 -0.25/-0.25 +0.25/+0.25 -0.25/-0.25 +0.25/+0.25 -0.25/-0.25 +0.25/+0.25 -0.25/-0.25 +0.25/+0.25 -0.25/-0.25 +0.25/+0.25 -0.25/-0.25
+[22:34:19.576]   jitter prevBias: -0.250 / -0.250 px vs this frame's jitter -0.250 / -0.250 px   <-- as expected: cb5[12].zw is the same jitter in UV, so our MVs are clean
+[22:34:19.576]   jitter transform: 0 (shipping (NGX gets -cb5[12].xy)) | game stored -0.2500 / -0.2500, NGX got +0.2500 / +0.2500
+[22:34:19.576]   events/frame: draws=1979 maps=259 unmaps=259 | samplers bias=-0.999 substituted=43/frame known=23 clones=18 failures=0 devices=1
+[22:34:19.576]   frame time: mean 18.04 ms worst 70.20 ms over 120 frames | ngx eval: mean 3.24 ms worst 4.77 ms over 120 calls
+[22:34:19.576]   reflex on+boost placement=2 | sleep calls 1.00/frame mean 6.07 ms worst 8.55 ms | events during it 0/frame
+[22:34:19.576]   present window: mean 1.24 ms worst 58.76 ms over 120 presents
+[22:34:19.576]   reflex latency: unavailable - the driver filled none of its 64 frame reports
+[22:34:21.703] --- DLAA 3440x1440 preset K - DLSS 4.0 Transformer HDR
+[22:34:21.704]   captured=120 evaluated=120 delivered=120 | motion dispatched=120 decoded=120 | dropped aged=0 full=0 | pending=0
+[22:34:21.704]   TAA via draw=120 | indexed and indirect NOT SUBSCRIBED (SubscribeAllDrawRoutes=0) - those routes are not being watched, which is not the same as measuring zero on them
+[22:34:21.704]   upscale-blit via draw=0 | indexed and indirect NOT SUBSCRIBED
+[22:34:21.704]   TAA draws=1.00/frame skipped=120 | composite draws=2.00/frame (of which upscale-blit 0.00) known=0 unknown=240 larger=0 redirected=0 | upscale delivered=0
+[22:34:21.704]   upscale: mode=off (DLAA at render res) | blit inspected=0 matched=0 redirected=0 | evaluate ok=0 failed=0 | no-entry=0
+[22:34:21.704]   chain: tonemap 0x0B34EFD7 found - alpha is the game's own | TAA colour fmt=10 (UPGRADED - an HDR add-on is the usual cause)
+[22:34:21.704]   jitter own=120 fallback=0 unresolved=0 | TAA cbuffers=6/2048 reclaimed=0 | cb writes=120 size-rejected=1023919 (map=0 update=120 updcmd=0 fprint-rejected=135)
+[22:34:21.704]   jitter value: last -0.2500 / -0.2500 px | largest this interval 0.2500 px
+[22:34:21.704]   jitter seq (last 16 frames, oldest first): +0.25/+0.25 -0.25/-0.25 +0.25/+0.25 -0.25/-0.25 +0.25/+0.25 -0.25/-0.25 +0.25/+0.25 -0.25/-0.25 +0.25/+0.25 -0.25/-0.25 +0.25/+0.25 -0.25/-0.25 +0.25/+0.25 -0.25/-0.25 +0.25/+0.25 -0.25/-0.25
+[22:34:21.704]   jitter prevBias: -0.250 / -0.250 px vs this frame's jitter -0.250 / -0.250 px   <-- as expected: cb5[12].zw is the same jitter in UV, so our MVs are clean
+[22:34:21.704]   jitter transform: 0 (shipping (NGX gets -cb5[12].xy)) | game stored -0.2500 / -0.2500, NGX got +0.2500 / +0.2500
+[22:34:21.704]   events/frame: draws=2348 maps=240 unmaps=240 | samplers bias=-0.999 substituted=76/frame known=23 clones=18 failures=0 devices=1
+[22:34:21.704]   frame time: mean 17.72 ms worst 22.04 ms over 120 frames | ngx eval: mean 5.71 ms worst 9.24 ms over 120 calls
+[22:34:21.704]   reflex on+boost placement=2 | sleep calls 1.00/frame mean 4.42 ms worst 6.95 ms | events during it 0/frame
+[22:34:21.704]   present window: mean 0.22 ms worst 0.28 ms over 120 presents
+[22:34:21.704]   reflex latency: unavailable - the driver filled none of its 64 frame reports
+[22:34:23.815] --- DLAA 3440x1440 preset K - DLSS 4.0 Transformer HDR
+[22:34:23.815]   captured=120 evaluated=120 delivered=120 | motion dispatched=120 decoded=120 | dropped aged=0 full=0 | pending=0
+[22:34:23.815]   TAA via draw=120 | indexed and indirect NOT SUBSCRIBED (SubscribeAllDrawRoutes=0) - those routes are not being watched, which is not the same as measuring zero on them
+[22:34:23.815]   upscale-blit via draw=0 | indexed and indirect NOT SUBSCRIBED
+[22:34:23.815]   TAA draws=1.00/frame skipped=120 | composite draws=2.00/frame (of which upscale-blit 0.00) known=0 unknown=240 larger=0 redirected=0 | upscale delivered=0
+[22:34:23.815]   upscale: mode=off (DLAA at render res) | blit inspected=0 matched=0 redirected=0 | evaluate ok=0 failed=0 | no-entry=0
+[22:34:23.815]   chain: tonemap 0x0B34EFD7 found - alpha is the game's own | TAA colour fmt=10 (UPGRADED - an HDR add-on is the usual cause)
+[22:34:23.815]   jitter own=120 fallback=0 unresolved=0 | TAA cbuffers=6/2048 reclaimed=0 | cb writes=120 size-rejected=984252 (map=0 update=120 updcmd=0 fprint-rejected=136)
+[22:34:23.815]   jitter value: last -0.2500 / -0.2500 px | largest this interval 0.2500 px
+[22:34:23.815]   jitter seq (last 16 frames, oldest first): +0.25/+0.25 -0.25/-0.25 +0.25/+0.25 -0.25/-0.25 +0.25/+0.25 -0.25/-0.25 +0.25/+0.25 -0.25/-0.25 +0.25/+0.25 -0.25/-0.25 +0.25/+0.25 -0.25/-0.25 +0.25/+0.25 -0.25/-0.25 +0.25/+0.25 -0.25/-0.25
+[22:34:23.815]   jitter prevBias: -0.250 / -0.250 px vs this frame's jitter -0.250 / -0.250 px   <-- as expected: cb5[12].zw is the same jitter in UV, so our MVs are clean
+[22:34:23.815]   jitter transform: 0 (shipping (NGX gets -cb5[12].xy)) | game stored -0.2500 / -0.2500, NGX got +0.2500 / +0.2500
+[22:34:23.815]   events/frame: draws=2330 maps=232 unmaps=232 | samplers bias=-0.999 substituted=76/frame known=23 clones=18 failures=0 devices=1
+[22:34:23.815]   frame time: mean 17.60 ms worst 22.21 ms over 120 frames | ngx eval: mean 6.49 ms worst 11.49 ms over 120 calls
+[22:34:23.815]   reflex on+boost placement=2 | sleep calls 1.00/frame mean 3.67 ms worst 5.15 ms | events during it 0/frame
+[22:34:23.815]   present window: mean 0.22 ms worst 0.32 ms over 120 presents
+[22:34:23.815]   reflex latency: unavailable - the driver filled none of its 64 frame reports
+[22:34:25.889] --- DLAA 3440x1440 preset K - DLSS 4.0 Transformer HDR
+[22:34:25.889]   captured=120 evaluated=120 delivered=120 | motion dispatched=120 decoded=120 | dropped aged=0 full=0 | pending=0
+[22:34:25.889]   TAA via draw=120 | indexed and indirect NOT SUBSCRIBED (SubscribeAllDrawRoutes=0) - those routes are not being watched, which is not the same as measuring zero on them
+[22:34:25.889]   upscale-blit via draw=0 | indexed and indirect NOT SUBSCRIBED
+[22:34:25.889]   TAA draws=1.00/frame skipped=120 | composite draws=2.00/frame (of which upscale-blit 0.00) known=0 unknown=240 larger=0 redirected=0 | upscale delivered=0
+[22:34:25.889]   upscale: mode=off (DLAA at render res) | blit inspected=0 matched=0 redirected=0 | evaluate ok=0 failed=0 | no-entry=0
+[22:34:25.889]   chain: tonemap 0x0B34EFD7 found - alpha is the game's own | TAA colour fmt=10 (UPGRADED - an HDR add-on is the usual cause)
+[22:34:25.889]   jitter own=120 fallback=0 unresolved=0 | TAA cbuffers=6/2048 reclaimed=0 | cb writes=120 size-rejected=767580 (map=0 update=120 updcmd=0 fprint-rejected=135)
+[22:34:25.889]   jitter value: last -0.2500 / -0.2500 px | largest this interval 0.2500 px
+[22:34:25.889]   jitter seq (last 16 frames, oldest first): +0.25/+0.25 -0.25/-0.25 +0.25/+0.25 -0.25/-0.25 +0.25/+0.25 -0.25/-0.25 +0.25/+0.25 -0.25/-0.25 +0.25/+0.25 -0.25/-0.25 +0.25/+0.25 -0.25/-0.25 +0.25/+0.25 -0.25/-0.25 +0.25/+0.25 -0.25/-0.25
+[22:34:25.889]   jitter prevBias: -0.250 / -0.250 px vs this frame's jitter -0.250 / -0.250 px   <-- as expected: cb5[12].zw is the same jitter in UV, so our MVs are clean
+[22:34:25.889]   jitter transform: 0 (shipping (NGX gets -cb5[12].xy)) | game stored -0.2500 / -0.2500, NGX got +0.2500 / +0.2500
+[22:34:25.889]   events/frame: draws=2053 maps=259 unmaps=259 | samplers bias=-0.999 substituted=76/frame known=23 clones=18 failures=0 devices=1
+[22:34:25.889]   frame time: mean 17.29 ms worst 24.48 ms over 120 frames | ngx eval: mean 6.65 ms worst 11.52 ms over 120 calls
+[22:34:25.889]   reflex on+boost placement=2 | sleep calls 1.00/frame mean 2.82 ms worst 4.99 ms | events during it 0/frame
+[22:34:25.889]   present window: mean 0.15 ms worst 0.22 ms over 120 presents
+[22:34:25.889]   reflex latency: unavailable - the driver filled none of its 64 frame reports
+[22:34:27.837] --- DLAA 3440x1440 preset K - DLSS 4.0 Transformer HDR
+[22:34:27.837]   captured=120 evaluated=120 delivered=120 | motion dispatched=120 decoded=120 | dropped aged=0 full=0 | pending=0
+[22:34:27.837]   TAA via draw=120 | indexed and indirect NOT SUBSCRIBED (SubscribeAllDrawRoutes=0) - those routes are not being watched, which is not the same as measuring zero on them
+[22:34:27.837]   upscale-blit via draw=0 | indexed and indirect NOT SUBSCRIBED
+[22:34:27.837]   TAA draws=1.00/frame skipped=120 | composite draws=2.00/frame (of which upscale-blit 0.00) known=0 unknown=240 larger=0 redirected=0 | upscale delivered=0
+[22:34:27.837]   upscale: mode=off (DLAA at render res) | blit inspected=0 matched=0 redirected=0 | evaluate ok=0 failed=0 | no-entry=0
+[22:34:27.837]   chain: tonemap 0x0B34EFD7 found - alpha is the game's own | TAA colour fmt=10 (UPGRADED - an HDR add-on is the usual cause)
+[22:34:27.837]   jitter own=120 fallback=0 unresolved=0 | TAA cbuffers=6/2048 reclaimed=0 | cb writes=120 size-rejected=642908 (map=0 update=120 updcmd=0 fprint-rejected=136)
+[22:34:27.837]   jitter value: last -0.2500 / -0.2500 px | largest this interval 0.2500 px
+[22:34:27.837]   jitter seq (last 16 frames, oldest first): +0.25/+0.25 -0.25/-0.25 +0.25/+0.25 -0.25/-0.25 +0.25/+0.25 -0.25/-0.25 +0.25/+0.25 -0.25/-0.25 +0.25/+0.25 -0.25/-0.25 +0.25/+0.25 -0.25/-0.25 +0.25/+0.25 -0.25/-0.25 +0.25/+0.25 -0.25/-0.25
+[22:34:27.837]   jitter prevBias: -0.250 / -0.250 px vs this frame's jitter -0.250 / -0.250 px   <-- as expected: cb5[12].zw is the same jitter in UV, so our MVs are clean
+[22:34:27.837]   jitter transform: 0 (shipping (NGX gets -cb5[12].xy)) | game stored -0.2500 / -0.2500, NGX got +0.2500 / +0.2500
+[22:34:27.837]   events/frame: draws=2242 maps=255 unmaps=255 | samplers bias=-0.999 substituted=77/frame known=23 clones=18 failures=0 devices=1
+[22:34:27.837]   frame time: mean 16.24 ms worst 20.25 ms over 120 frames | ngx eval: mean 6.12 ms worst 7.58 ms over 120 calls
+[22:34:27.837]   reflex on+boost placement=2 | sleep calls 1.00/frame mean 2.77 ms worst 5.01 ms | events during it 0/frame
+[22:34:27.837]   present window: mean 0.15 ms worst 0.27 ms over 120 presents
+[22:34:27.837]   reflex latency: unavailable - the driver filled none of its 64 frame reports
+[22:34:29.775] --- DLAA 3440x1440 preset K - DLSS 4.0 Transformer HDR
+[22:34:29.775]   captured=86 evaluated=86 delivered=86 | motion dispatched=86 decoded=86 | dropped aged=0 full=0 | pending=0
+[22:34:29.775]   TAA via draw=86 | indexed and indirect NOT SUBSCRIBED (SubscribeAllDrawRoutes=0) - those routes are not being watched, which is not the same as measuring zero on them
+[22:34:29.775]   upscale-blit via draw=0 | indexed and indirect NOT SUBSCRIBED
+[22:34:29.775]   TAA draws=0.72/frame skipped=86 | composite draws=2.28/frame (of which upscale-blit 0.00) known=0 unknown=274 larger=0 redirected=0 | upscale delivered=0
+[22:34:29.775]   upscale: mode=off (DLAA at render res) | blit inspected=0 matched=0 redirected=0 | evaluate ok=0 failed=0 | no-entry=0
+[22:34:29.775]   chain: tonemap 0x0B34EFD7 found - alpha is the game's own | TAA colour fmt=10 (UPGRADED - an HDR add-on is the usual cause)
+[22:34:29.775]   jitter own=86 fallback=0 unresolved=0 | TAA cbuffers=6/2048 reclaimed=0 | cb writes=120 size-rejected=471597 (map=0 update=120 updcmd=0 fprint-rejected=98)
+[22:34:29.775]   jitter value: last -0.2500 / -0.2500 px | largest this interval 0.2500 px
+[22:34:29.775]   jitter seq (last 16 frames, oldest first): +0.25/+0.25 -0.25/-0.25 +0.25/+0.25 -0.25/-0.25 +0.25/+0.25 -0.25/-0.25 +0.25/+0.25 -0.25/-0.25 +0.25/+0.25 -0.25/-0.25 +0.25/+0.25 -0.25/-0.25 +0.25/+0.25 -0.25/-0.25 +0.25/+0.25 -0.25/-0.25
+[22:34:29.775]   jitter prevBias: -0.250 / -0.250 px vs this frame's jitter -0.250 / -0.250 px   <-- as expected: cb5[12].zw is the same jitter in UV, so our MVs are clean
+[22:34:29.775]   jitter transform: 0 (shipping (NGX gets -cb5[12].xy)) | game stored -0.2500 / -0.2500, NGX got +0.2500 / +0.2500
+[22:34:29.775]   events/frame: draws=1707 maps=190 unmaps=190 | samplers bias=-0.999 substituted=64/frame known=23 clones=18 failures=0 devices=1
+[22:34:29.775]   frame time: mean 16.14 ms worst 18.98 ms over 120 frames | ngx eval: mean 6.26 ms worst 7.46 ms over 86 calls
+[22:34:29.775]   reflex on+boost placement=2 | sleep calls 1.00/frame mean 2.38 ms worst 6.06 ms | events during it 0/frame
+[22:34:29.775]   present window: mean 0.14 ms worst 0.25 ms over 120 presents
+[22:34:29.775]   reflex latency: unavailable - the driver filled none of its 64 frame reports
+[22:34:31.775] --- DLAA 3440x1440 preset K - DLSS 4.0 Transformer HDR
+[22:34:31.775]   captured=0 evaluated=0 delivered=0 | motion dispatched=0 decoded=0 | dropped aged=0 full=0 | pending=0
+[22:34:31.775]   TAA via draw=0 | indexed and indirect NOT SUBSCRIBED (SubscribeAllDrawRoutes=0) - those routes are not being watched, which is not the same as measuring zero on them
+[22:34:31.775]   upscale-blit via draw=0 | indexed and indirect NOT SUBSCRIBED
+[22:34:31.775]   TAA draws=0.00/frame skipped=0 | composite draws=3.00/frame (of which upscale-blit 0.00) known=0 unknown=360 larger=0 redirected=0 | upscale delivered=0
+[22:34:31.775]   upscale: mode=off (DLAA at render res) | blit inspected=0 matched=0 redirected=0 | evaluate ok=0 failed=0 | no-entry=0
+[22:34:31.775]   chain: tonemap 0x0B34EFD7 found - alpha is the game's own | TAA colour fmt=10 (UPGRADED - an HDR add-on is the usual cause)
+[22:34:31.775]   jitter own=0 fallback=0 unresolved=0 | TAA cbuffers=6/2048 reclaimed=0 | cb writes=120 size-rejected=43453 (map=0 update=120 updcmd=0 fprint-rejected=5)
+[22:34:31.775]   jitter value: last -0.2500 / -0.2500 px | largest this interval 0.0000 px
+[22:34:31.775]   jitter seq (last 16 frames, oldest first): +0.25/+0.25 -0.25/-0.25 +0.25/+0.25 -0.25/-0.25 +0.25/+0.25 -0.25/-0.25 +0.25/+0.25 -0.25/-0.25 +0.25/+0.25 -0.25/-0.25 +0.25/+0.25 -0.25/-0.25 +0.25/+0.25 -0.25/-0.25 +0.25/+0.25 -0.25/-0.25
+[22:34:31.775]   jitter prevBias: -0.250 / -0.250 px vs this frame's jitter -0.250 / -0.250 px   <-- as expected: cb5[12].zw is the same jitter in UV, so our MVs are clean
+[22:34:31.775]   jitter transform: 0 (shipping (NGX gets -cb5[12].xy)) | game stored -0.2500 / -0.2500, NGX got +0.2500 / +0.2500
+[22:34:31.775]   events/frame: draws=75 maps=67 unmaps=67 | samplers bias=-0.999 substituted=31/frame known=23 clones=18 failures=0 devices=1
+[22:34:31.775]   frame time: mean 16.67 ms worst 16.71 ms over 120 frames | ngx eval: mean 0.00 ms worst 0.00 ms over 0 calls
+[22:34:31.775]   reflex on+boost placement=2 | sleep calls 1.00/frame mean 0.00 ms worst 0.00 ms | events during it 0/frame
+[22:34:31.775]   present window: mean 0.13 ms worst 0.20 ms over 120 presents
+[22:34:31.775]   reflex latency: unavailable - the driver filled none of its 64 frame reports

@@ -1,0 +1,67 @@
+# Build output. Note 'build/' is NOT ignored - it holds the vcxproj. Outputs go to bin/ and obj/.
+bin/
+obj/
+*.user
+*.vcxproj.filters.bak
+*.obj
+*.pdb
+*.ilk
+*.exp
+*.lib
+*.idb
+.vs/
+
+# Compiled shaders.
+# `.cso` covers our own build output AND the game's bytecode that [Debug] DumpShaders writes.
+# `.asm` covers the fxc /dumpbin listings taken from those - a disassembly is a derived form of
+# Ubisoft's shader and committing one would be redistributing it (docs/LEGAL.md §2). The FACTS
+# read out of it - field names, offsets, the decode constants - belong in docs/ and in
+# src/shaders/mv_decode.hlsl, and are there.
+*.cso
+*.asm
+
+# Local-only: logs, dumps, captures
+*.log
+
+# ...except the archived run logs. These are the EVIDENCE behind every number in
+# docs/ROADMAP.md, which cites them by name; the game folder is not a place to keep evidence
+# and a session that ends deletes them from there. ~2 MB of text that compresses to almost
+# nothing, against numbers nobody could re-derive without another six test runs.
+!docs/runs/*.log
+*.dmp
+*.txt.bak
+
+# Vendored SDKs are referenced by absolute path from CLAUDE.md, not copied here.
+# EXCEPTION: the ReShade add-on SDK is committed — it is header-only, ~500 KB, and pinning the
+# exact upstream release (v6.8.0) is what makes builds reproducible and provenance auditable.
+external/*/
+!external/.gitkeep
+!external/reshade/
+!external/reshade/**
+!external/imgui/
+!external/imgui/**
+
+# The ReShade fork source is a gitignored clone pinned to a tag; our changes live in
+# reshade-fork/ as patches (architecture §1a, invariant 4).
+external/reshade-src/
+
+# Staged release archive: the binaries are build outputs and vendor redistributables.
+# They are assembled by hand into dist/release/ and must never enter the repo - the DLSS
+# runtime alone is 59 MB and git keeps it forever.
+dist/release/*.dll
+dist/release/*.addon64
+
+# The upload archive. It is a container for the two files above, so committing it would put
+# the DLSS runtime into the repo through the back door - and 33 MB of it per release. Built
+# on demand from dist/release/, whose exact contents PACKAGE-MANIFEST.txt records by hash.
+dist/*.zip
+
+# Staging copy of the source tree published to GitHub. Regenerated, not authored -
+# every file in it is a copy of one tracked above.
+GitHub release/
+
+# Recon working set: the game's own DXBC blobs extracted from shadercontainer_engine_win64_f.dll
+# and their fxc disassembly. Ubisoft's bytecode and a derived form of it - read locally for
+# interoperability, never redistributed. The FACTS taken from them live in docs/ and in
+# src/shaders/mv_compose.hlsl. Regenerate with tools/extract-shaders.py.
+recon/

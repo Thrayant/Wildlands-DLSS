@@ -1,0 +1,474 @@
+Nexus Mods page - paste-ready BBCode
+===================================
+Structured fields are listed at the bottom. Everything above the line is the Description body.
+
+!! Updated for 1.2.0 (build WL-025). Performance figures are measured on this game, on one RTX 3090 at
+!! 3440x1440, and labelled as such. The 1.2.0 image fixes were found and tested on the DXVK twin of
+!! this mod (same game code, Vulkan DLSS); see the checklist at the bottom before uploading.
+
+
+-------------------------------------------------------------------------------------------------
+DESCRIPTION
+-------------------------------------------------------------------------------------------------
+
+[size=5]DLSS for Ghost Recon Wildlands[/size]
+
+Replaces the game's temporal anti-aliasing with [b]NVIDIA DLSS[/b]. Sharper, steadier, and without
+the softness the game's own TAA leaves on everything at distance.
+
+Turn the game's own [b]Resolution Scale[/b] down and DLSS reconstructs the frame back to your full
+display resolution instead of the game's plain stretch - so it is a [b]frame rate[/b] mod as well as
+an image quality one. Measured on this game at 3440x1440: [b]32% faster at 50% Resolution Scale[/b]
+than DLAA at native.
+
+Adds [b]NVIDIA Reflex[/b] as well, and an optional sharpening pass that touches the game world only
+and never the HUD.
+
+[b]Requires an NVIDIA RTX graphics card.[/b] Everything else you need is in the download, including
+NVIDIA's DLSS runtime.
+
+[b]Single-player only.[/b] Do not run this, or any other mod, in the game's online modes.
+
+
+[size=4]What you get[/size]
+
+[list]
+[*][b]DLAA[/b] - DLSS at full resolution, purely for image quality
+[*][b]DLSS upscaling[/b] - drive it from the game's own Resolution Scale slider. DLSS replaces the
+game's own stretch and reconstructs to display resolution
+[*][b]Sharpening[/b] - an optional AMD FidelityFX RCAS pass, applied to the game world only, never
+to the HUD or menus
+[*][b]Automatic texture LOD bias[/b] - set by NVIDIA's own formula
+[*][b]NVIDIA Reflex[/b] - optional (see the honest note further down)
+[*][b]Seven DLSS presets[/b], switchable in-game with no restart
+[/list]
+
+[b]New in 1.2.0:[/b] no streaky daylight skies with preset K, less smear behind vehicles at night,
+less edge smear when panning on J and K, DLSS told the game's true sample positions below 100%
+Resolution Scale, steadier motion data for vehicles, characters and grass, and the LOD bias setting
+is remembered. Full list in the Changelog tab.
+
+
+[size=4]Installation[/size]
+
+Copy all six files next to [b]GRW.exe[/b]:
+
+[code]
+dxgi.dll
+Wildlands-DLSS.addon64
+Wildlands-DLSS.ini
+ReShade.ini
+ReShadePreset.ini
+nvngx_dlss.dll
+[/code]
+
+Start the game and press [b]HOME[/b] for the settings panel.
+
+To uninstall, delete those files. Nothing else is touched and nothing is written to the game's own
+settings.
+
+[b]Already have ReShade?[/b] Either replace its dxgi.dll with this one, or keep yours and copy only
+Wildlands-DLSS.addon64 and Wildlands-DLSS.ini.
+
+[b]Already have a newer nvngx_dlss.dll you prefer?[/b] Keep it. The mod uses whichever copy sits
+next to the game.
+
+
+[size=4]Upscaling, and what it is worth here[/size]
+
+The game already has a [b]Resolution Scale[/b] in its own video options. Below 100% it renders the
+whole frame smaller and then stretches it to your display - a plain bilinear stretch, which is why
+it looks soft. This mod replaces that stretch with DLSS.
+
+You do not configure this in the mod. Set the game's Resolution Scale and the mod follows it.
+
+[b]Measured on this game[/b], RTX 3090, 3440x1440, DLSS preset K:
+
+[code]
+DLAA (100%, no upscaling)      16.6 ms    60 fps
+50% Resolution Scale           12.6 ms    79 fps      <-- 32% faster
+[/code]
+
+That 32% is [i]conservative[/i]: the 50% figures were recorded in a busier part of the world than the
+DLAA ones (8 420 draw calls a frame against 5 882) and still came out ahead.
+
+[b]Why upscaling helps so much here[/b] - DLSS's own cost is set by the resolution it [i]outputs[/i],
+not the one it is fed. It measured 3.63-3.70 ms in every mode. Dropping the Resolution Scale buys
+back all of the game's own rendering and costs DLSS nothing extra. It is also why DLAA is expensive:
+it pays that same 3.7 ms while asking the game to render four times the pixels.
+
+[b]What it will not do[/b] - see the honest note on reconstruction below. Lower Resolution Scale on
+this game buys frame rate and a much better-looking stretch than the game's own. It does not recover
+detail the way DLSS does in games built around it, and no mod can change that.
+
+
+[size=4]Setting it up[/size]
+
+[b]In the game's own video options:[/b]
+
+[list]
+[*][b]Anti-aliasing - leave it ON.[/b] That is the pass the mod takes over. Turned off there is
+nothing for DLSS to replace and the mod will quietly do nothing. If there is more than one option,
+use the highest.
+[*][b]Sharpen[/b] - the game has its own sharpening slider and it stacks with the mod's. If the
+picture looks gritty, turn one of them down.
+[/list]
+
+[b]In the mod's panel (HOME):[/b]
+
+[list]
+[*][b]Preset[/b] - which DLSS model to use:
+[list]
+[*][b]K[/b] - DLSS 4.0 Transformer. The default, the sharpest, and cheap.
+[*][b]J[/b] - DLSS 4.0 Transformer.
+[*][b]L, M[/b] - DLSS 4.5 Transformer. Newer, and no ghost behind moving vehicles. On an RTX 3090 at
+50% Resolution Scale, M costs about twice what K does and L a little more; cheap on RTX 40 and 50
+series.
+[*][b]E, F[/b] - DLSS 3.7 CNN. Older, cheaper, softer, and also no ghost behind vehicles. The
+Sharpness slider puts the softness back.
+[/list]
+[*][b]Sharpness[/b] - off by default. 20-30% suits most scenes.
+[*][b]Optimal LOD bias[/b] - leave it ticked. Untick to set texture sharpness by hand; your choice is
+remembered.
+[*][b]Reflex[/b] - see below.
+[/list]
+
+
+[size=4]The honest notes[/size]
+
+[b]DLAA costs frame rate, and cannot not.[/b] At 100% Resolution Scale you are asking for DLSS on
+top of everything the game was already doing - measured at 3.7 ms a frame, and on DirectX 11 the DLSS
+call has to wait for the graphics card every frame, which is a property of the API rather than
+something a mod can engineer away. At 100% you are buying image quality and paying for it. Below
+100% you get both, which is the mode this mod is best in.
+
+[b]It antialiases superbly. It does not reconstruct much.[/b] DLSS recovers detail by accumulating
+samples that land in different parts of each pixel, and it needs the game to move the camera around
+inside the pixel to do it. Games built for DLSS use an eight-position pattern. [b]Wildlands uses
+two[/b] - and both of them sit on the same diagonal, so half of every pixel is never sampled at all,
+no matter how many frames go by. That is the engine's own 2x temporal AA and nothing in a mod can
+change it.
+
+1.2.0 makes sure DLSS knows exactly where those two samples land - below 100% the game moves them by
+less than its own settings say, and earlier versions passed on the wrong figure - but it cannot add
+the ones the game never takes.
+
+In practice: expect a [i]very[/i] stable, clean image, clearly better than the game's own
+TAA, and a much better stretch than the game's bilinear one. Do not expect the "50% looks like
+native" result DLSS gets in Cyberpunk or a modern Call of Duty. This is measured, not guessed - and
+it is why DLAA at 100% is a genuinely good option here rather than a consolation prize.
+
+[b]No HDR.[/b] The game has no HDR output mode, so there is nothing here to support.
+
+[b]RenoDX HDR works alongside this[/b] (since 1.1) - the "Anvil Next 2" add-on that covers this game.
+Upscaling engages and DLSS is told the right thing about the colour it gets. One thing that is not
+this mod's: with RenoDX at Resolution Scale 0.5 the picture is blown out, identically with this mod
+disabled - raise that with RenoDX. Other HDR add-ons are untested.
+
+[b]Reflex "On" does very little, and that is expected.[/b] Reflex reduces input lag by stopping
+frames queueing up ahead of your graphics card - but DLSS's DirectX 11 path already keeps that queue
+empty every frame, so there is usually nothing left for Reflex to reclaim. It costs nothing either,
+so it is included. Noticing no difference is the normal result, not a fault.
+
+[b]"On + boost" is a different feature wearing the same name[/b], and it is the one that can move
+your frame rate. It stops the card dropping its clocks during the stretches where your processor is
+the limit. How much it helps depends entirely on your card's clock settings: on one RTX 3090 it was
+worth about 10% on a heavily undervolted profile and nothing at all on a performance overclock,
+because a card already held at high clocks has nothing for it to recover.
+
+[b]Turning Reflex on can cancel a frame rate cap you set elsewhere[/b], until you restart the game.
+RivaTuner's "NVIDIA Reflex" limiter mode and the NVIDIA App's "Max Frame Rate" both work through the
+same driver setting Reflex uses, and this mod sets it to "no cap" because imposing one you did not
+ask for would be worse. If your frame rate jumps when you enable Reflex, that is what happened -
+Reflex does not make a game faster. Use RivaTuner's default (front edge sync) mode or the game's own
+FpsLimit if you want both.
+
+[b]Preset K can leave a faint ghost behind a moving vehicle in daylight[/b] - a copy of its underside
+on the road just behind it. The inputs are correct; it is how K weighs old frames. F, L and M do not
+do it: F is the cheap way out, M and L the expensive ones. K stays the default because it is the
+sharpest and cheapest of the modern models.
+
+[b]Edge smearing while panning, on presets J and K[/b] - 1.2.0 removes its main cause (the game's
+vignette was being fed to DLSS). Objects entering from off-screen can still soften for a moment;
+F, L and M are the least prone.
+
+[b]Fire, smoke and other transparent effects can trail slightly.[/b] The game provides no motion
+information for them, so no upscaler can track them correctly.
+
+
+[size=4]Your antivirus may flag dxgi.dll[/size]
+
+Windows Defender and some other scanners flag it, usually as "Trojan:Win32/Wacatac" or similar. It
+is a false positive, and you can check that yourself rather than take it on faith:
+
+[list]
+[*]The detection name ends in [b]!ml[/b] - a machine-learning guess, not a signature match.
+[*]dxgi.dll is a build of [b]ReShade[/b], an open-source tool used by millions. It loads itself into
+the game and intercepts graphics calls, which is also what a lot of malware does; heuristic scanners
+cannot tell them apart from behaviour alone.
+[*]Every ReShade build hits this, including official ones, as does almost every DLL-injecting mod.
+[/list]
+
+Upload it to VirusTotal if you want to see how many engines flag it and which. If you are not
+comfortable, do not install the mod - that is a perfectly reasonable call.
+
+To use it: add an exclusion for your Ghost Recon Wildlands folder in Windows Security, or restore
+the file from Protection History after Defender quarantines it.
+
+
+[size=4]Compatibility[/size]
+
+This is a ReShade add-on and coexists with other add-ons.
+
+The bundled [b]dxgi.dll is a modified build of ReShade 6.8.0[/b] with its interface reduced to this
+mod's panel; add-on support is fully intact. It is the [i]same file[/i] as the one in my Assassin's
+Creed DLSS mods, byte for byte - if you have them installed you do not need two copies, and if your
+antivirus has already been told to trust one, it is the same hash.
+
+
+[size=4]Credits[/size]
+
+[list]
+[*][b]NVIDIA[/b] - DLSS and Reflex
+[*][b]Patrick Mours and the ReShade project[/b] - ReShade, which hosts this add-on
+[*][b]AMD[/b] - FidelityFX RCAS, the sharpening algorithm
+[*][b]Omar Cornut[/b] - Dear ImGui, which draws the settings panel
+[/list]
+
+Full licence texts are in [b]THIRD-PARTY-LICENCES.txt[/b] in the download. Please read it.
+
+This mod is not affiliated with, endorsed by, or supported by NVIDIA, AMD, Ubisoft or the ReShade
+project. [b]Please report problems with this mod here, not to them.[/b]
+
+
+-------------------------------------------------------------------------------------------------
+STRUCTURED FIELDS
+-------------------------------------------------------------------------------------------------
+
+CATEGORY
+  Visuals and Graphics
+
+REQUIREMENTS (Nexus "Requirements" tab)
+  Nothing to list - no other Nexus mod is required. State the NVIDIA RTX requirement in the
+  description only.
+
+TAGS
+  Graphics, Performance, Utilities, Immersion
+  (Performance is now a fair tag: upscaling is measured at +32% on this game, not inherited.)
+
+PERMISSIONS - suggested, adjust to taste
+  Asset use:                     Ask permission first
+  Upload to other sites:         Not allowed
+  Modification / derivatives:    Ask permission first
+  Commercial use:                Not allowed
+
+  Note in the permissions box:
+    "This mod's own code is mine. It also includes ReShade (BSD-3-Clause), NVIDIA's DLSS runtime
+     (NVIDIA DLSS SDK licence) and implements AMD's FidelityFX RCAS (MIT). Those components carry
+     their own terms, which are reproduced in THIRD-PARTY-LICENCES.txt in the download and are not
+     mine to grant or restrict."
+
+VERSION
+  1.2.0
+
+FILE NAME
+  Wildlands-DLSS-1.2.0.zip        (sha256 in dist/PACKAGE-MANIFEST.txt and next to the zip)
+
+FILE DESCRIPTION (the short text on the Files tab)
+  DLSS 1.2.0 - fixes for daylight sky streaks, night smear behind vehicles, edge smear on J/K,
+  and what DLSS is told about the game's jitter and motion. Copy all files next to GRW.exe.
+  Updating from 1.1.1: replace all files - or keep your old Wildlands-DLSS.ini to keep your
+  panel settings; every new setting takes its default when missing.
+
+CHANGELOG for 1.2.0  --  the one being uploaded
+  Image quality, found by capturing exactly what DLSS receives in the game and replaying it
+  through DLSS offline. Wildlands-DLSS.addon64, Wildlands-DLSS.ini and README.txt changed;
+  dxgi.dll and nvngx_dlss.dll are identical to 1.1.1.
+
+  * Daylight skies no longer settle into streaks with preset K after you stop moving.
+  * Less smear behind vehicles at night (headlights, tail-lights and their shadow dragged along
+    the road). DLSS now sees night scenes scaled to their brightness.
+  * Less edge smear while panning on presets J and K: the game's vignette was being fed into
+    DLSS; it now goes back on after DLSS.
+  * Below 100% Resolution Scale, DLSS is told where the game's samples really are - the game
+    moves them by less than its own settings say (half as much at 50%).
+  * Vehicles, characters and wind-blown grass get steadier motion data at every Resolution
+    Scale (it carried a quarter-pixel wobble meant for the game's own anti-aliasing).
+  * The LOD bias setting is remembered between sessions (it reset to automatic at every launch).
+  * ReflexSleepPlacement in the ini works again (the README pointed at it; it was being ignored).
+  * Tidier settings file. Every fix above has an off switch in its [Debug] section, in case a
+    scene looks worse to you - please report it if one does.
+
+CHANGELOG for 1.1.1
+  One fix, and it is the crash. Wildlands-DLSS.addon64 changed, and nvngx_dlss.dll is now
+  genuinely DLSS 310.9.1 (the 1.1 archive still carried 310.7.0 whatever its notes said).
+  Everything else in the archive is identical to 1.1.
+
+  * THE CRASH AFTER ROUGHLY AN HOUR IS FIXED. Three people reported it: an ACCESS_VIOLATION
+    inside Wildlands-DLSS.addon64, about an hour into play, with DLSS engaged or not, sometimes
+    with stuttering shortly before. The mod reads the game's anti-aliasing constants as the game
+    writes them - that is where the sub-pixel jitter DLSS needs comes from. When the game wrote
+    only PART of that 320-byte block, the mod still read all 320 bytes from the game's memory,
+    up to 160 bytes past the end of what the game had actually put there. Nearly always harmless;
+    about once an hour that memory was the last thing in its region and the read fell off the
+    edge. It now reads exactly what the game wrote and never more, and a bad pointer from the
+    game can no longer bring the mod down either - the read is guarded and simply skipped.
+
+    Thanks to the reporter who pulled the faulting instruction and registers out of a crash log
+    and pointed at the exact copy. That report went straight into the fix.
+
+  * Crash reports are more useful. If the mod ever does fault again, Wildlands-DLSS.crash.log now
+    carries the registers, the instruction bytes and a stack walk, and names the handler that was
+    running on the thread that faulted rather than on whichever thread was busiest. No third-
+    party crash logger needed next time.
+
+  * With logging on (LogLevel=2) the jitter line carries three new counters - short, partial and
+    faults - which are what would have named this crash from a log. faults should always read 0.
+
+CHANGELOG for 1.1
+  [If nothing has been uploaded to Nexus yet, ship ONE version instead of four: fold 1.1.1, 1.1
+   and 1.0.1 into the 1.0 section and call the file Wildlands-DLSS-1.0.zip. All of it is additive
+   and nothing in the earlier sections is superseded except where noted below.]
+
+  This release is mostly about running alongside an HDR mod, plus one fix that applies to
+  everyone. Only Wildlands-DLSS.addon64 and Wildlands-DLSS.ini changed; the rest of the archive
+  is identical.
+
+  * WORKS WITH THE RenoDX HDR MOD NOW. If you use the RenoDX HDR add-on for this game, three
+    separate things were going wrong and all three are fixed:
+
+      - Upscaling silently did nothing. At any Resolution Scale below 100% the mod fell back to
+        DLAA - it still antialiased, so it looked like it was working, but you got none of the
+        performance. It now upscales normally.
+
+      - DLSS was being told the wrong thing about your colours. With HDR active the picture is
+        stored differently, and the mod was describing it to DLSS incorrectly, so the upscaler
+        was working from a wrong idea of what it was looking at.
+
+      - The finished frame could fail to reach the screen. DLSS ran, the mod reported success,
+        and the game's own frame was displayed anyway. Nothing anywhere said so.
+
+    Note, because it will save you a bug report: with RenoDX at Resolution Scale 0.5 the picture
+    is blown out - washed highlights, not real HDR. That is not this mod. It happens identically
+    with this mod disabled, so it is something to raise with RenoDX. Everything above is fixed
+    regardless of it.
+
+  * SCENE CHANGES NO LONGER SMEAR - and this one is for everybody, HDR or not. DLSS builds each
+    frame partly out of the frames before it, and it has a switch meaning "throw that away, the
+    scene just changed". The mod never used it. So for a frame or two after a fast travel, a
+    loading screen ending, or a menu closing into gameplay, DLSS was blending the new scene
+    against leftover memory of the old one - a brief ghost or smear that reads as the upscaler
+    misbehaving.
+
+    THIS SUPERSEDES THE NOTE IN 1.0.1 saying the detection half was shipped but not switched on.
+    It is on now. The earlier approach could not have worked on this game, and the detector was
+    rebuilt around what the game actually provides.
+
+    If you ever see a momentary softening during very fast camera movement, that is this firing
+    when it should not. Turn it off in Wildlands-DLSS.ini:
+
+        [Debug]
+        DlssResetOnCut=0
+
+    You lose only the transition fix; nothing else changes.
+
+  * The settings file is much shorter. A dozen options that had sat at one value for months are
+    now fixed in the code where they cannot be broken by editing. Nothing you could usefully
+    change has been removed, and your existing Wildlands-DLSS.ini still works - unknown keys are
+    ignored. If you had edited any of the removed options away from their defaults, copy the new
+    file over yours.
+
+  Also in this release: motion vectors are no longer produced for geometry that was behind the
+  camera on the previous frame, which could generate absurd values during fast camera movement.
+
+CHANGELOG for 1.0.1
+  Two motion-vector fixes. Both are things the mod was getting wrong the whole time; neither is a
+  regression from the previous version, and neither changes any setting you already have.
+
+  * Scene changes no longer smear. [SUPERSEDED BY 1.1 - the detection half was not switched on in
+    this version. See the 1.1 section above.]
+
+  * Extreme motion vectors during fast camera movement are now rejected. The camera-reprojection
+    path could produce absurd values for sky and distant pixels when you whip the camera around -
+    measured at over 100 million pixels of motion on one line of the screen. DLSS was being handed
+    those. Two guards now catch them, and a pixel with no valid previous position is reported as
+    "do not reproject" instead of as a wrong number.
+
+  Only Wildlands-DLSS.addon64 changed. Everything else in the archive is identical to 1.0.
+
+CHANGELOG for 1.0
+  Initial release. DLAA and DLSS upscaling driven by the game's own Resolution Scale, RCAS
+  sharpening, automatic texture LOD bias, NVIDIA Reflex, seven DLSS presets. Bundles DLSS 310.9.1.
+
+
+-------------------------------------------------------------------------------------------------
+BEFORE YOU UPLOAD  (1.2.0)
+-------------------------------------------------------------------------------------------------
+
+0. !! RUN THE VANILLA BUILD ONCE. Every change since 1.1.1 was tested in the game on the DXVK twin
+   (WLD-004..WLD-009), which shares the game-side code but uses NGX's Vulkan path. This build uses
+   NGX D3D11 and has not run in the game since 1.1.1. Ten minutes: load in, 100% and 50% Resolution
+   Scale, day and night, open the panel, change preset / sharpness / LOD bias, restart once to see
+   them remembered. Claude swaps the game folder to the vanilla stack and back on your word.
+
+1. !! Confirm the 1.2.0 headline on the DXVK build first (WLD-009 is in the game folder): pan, stop,
+   wait 5 s in daylight at 50% - no streak rows in the sky. It was reproduced and fixed offline from
+   your capture, not yet seen fixed in the game.
+
+2. dxgi.dll unchanged and byte-identical to the Assassin's Creed mods' (37665c98...) - the packager
+   checks the hash. nvngx_dlss.dll unchanged (DLSS 310.9.1).
+
+3. The archive is dist/Wildlands-DLSS-1.2.0.zip, built from dist/release by tools/package.py; its
+   eight files and their hashes are in PACKAGE-MANIFEST.txt. Do not add logs or .rollback files.
+
+4. Screenshots are still the page's weakest part (the 1.1.1 checklist below says which pairs sell
+   it). A daylight sky after a stop, K at 50%, 1.1.1 vs 1.2.0, would show the headline fix.
+
+5. Set the Nexus version to 1.2.0, paste the 1.2.0 changelog into the Changelog tab, replace the
+   Description with the text above, upload the zip as the new Main File and archive 1.1.1.
+
+-------------------------------------------------------------------------------------------------
+BEFORE YOU UPLOAD  (1.1.1, kept for the history)
+-------------------------------------------------------------------------------------------------
+
+0. [DONE] Six sessions run. WL-009 is the shipping build. Phase 4 (upscaling) confirmed in run 5 at
+   three resolutions; run 6 closed the last open item. docs/ROADMAP.md carries every result.
+
+1. [DONE] The upscaling claim is settled and is now in the description. The game DOES expose a
+   Resolution Scale, run 5 measured 50% at 32% faster than DLAA in a busier scene, and the
+   description quotes that figure with its caveat. The reconstruction-quality caveat (2-phase
+   jitter) is stated in the honest notes rather than left for players to discover.
+
+2. dxgi.dll must be BYTE-IDENTICAL to the one shipped with the Assassin's Creed mods. Whatever
+   antivirus standing that file has already earned carries over, and it must NOT be rebuilt: a
+   clearance is tied to the exact hash. VERIFIED 2026-08-19 against both sibling release copies.
+
+3. !! SCREENSHOTS - THE ONLY THING STILL OUTSTANDING. Nexus weights them heavily and this mod is
+   entirely a visual pitch. Two pairs are worth having:
+     (a) IMAGE QUALITY - same scene, mod off and on, 100% Resolution Scale, at 100% zoom, somewhere
+         with fine repeating detail: chain-link fence, distant power lines, corrugated roofing,
+         foliage at range. Wildlands' own TAA is soft at distance and that is the comparison that
+         sells it. Avoid motion for stills.
+     (b) UPSCALING - the same scene at 50% Resolution Scale, mod off and on. The mod-off half is the
+         game's bilinear stretch, which is the actual competitor and looks poor. This is the
+         stronger pair of the two and the one that justifies the Performance tag.
+   Do not screenshot a fresh load: DLSS needs a few frames of history. Stand still for a second.
+
+4. Check the archive contains exactly these six files plus the two text files. Zip up dist/release/
+   as-is. Sizes and hashes recorded at packaging time - see PACKAGE-MANIFEST.txt in this folder,
+   which is generated from the actual payload rather than typed by hand.
+
+   Do NOT ship: Wildlands-DLSS.log, ReShade.log, or any *.cso. If any of those appear after a test
+   launch, the ini switches got turned back on - check LogLevel, DumpShaders and ReShade's Logging.
+
+5. [DECIDED] nvngx_dlss.dll SHIPS in the archive. Both sibling mods ship it in their release
+   payloads and have done since release; docs/LEGAL.md section 3 lists the obligations that come
+   with it and they are met by THIRD-PARTY-LICENCES.txt. Dropping it would cost the "everything you
+   need is in the download" line for no benefit.
+
+6. State the EasyAntiCheat position in the description and in the sticky post: single-player only,
+   the mod does not touch EAC, remove it before going online. Nexus comment threads will ask.
+
+7. Do NOT claim a frame-rate benefit for the interception change (SubscribeAllDrawRoutes). Run 6
+   measured it at 0.022 ms a frame - nothing - on a GPU-bound scene. It is a correctness and
+   tidiness change and the page says nothing about it, deliberately.

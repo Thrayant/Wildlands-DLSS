@@ -1,0 +1,36 @@
+PACKAGE MANIFEST - dist/release/
+================================================================================
+
+Generated 2026-12-09 from the actual payload. Regenerate after ANY change to dist/release/.
+Build in the add-on: WL-025   (read out of the binary below, not out of build_info.h)
+
+file                                 bytes  sha256
+--------------------------------------------------------------------------------
+dxgi.dll                         5 583 360  37665c983427c88d8ab207dddfab798c52933157bf1585d96a14363419bc0ab4
+Wildlands-DLSS.addon64             425 984  47625494265f17c4c6d808eb56a81b43da21f53a5dbe2ec24fe05b9eb5787af1
+Wildlands-DLSS.ini                   2 807  6a222795c36f6525d71e02c9ad54e29cd97a62d71729cb5b743a632cf31520e8
+ReShade.ini                          1 724  ccee737c2f51c9008f07b80f0cd484338a268df6eba2a592c6ed2f4cf752bd0d
+ReShadePreset.ini                      325  30cb25e1ebcbf8a856c07930fca3571e7df0c0ad53105aff4389d145074628c6
+nvngx_dlss.dll                  58 956 912  3975567b8943c53acce397f2b72380092f84f162d00b0d2c7d08a1025c563983
+README.txt                          12 603  fd82d4625b2c3537ca6ea9d844438a424ce2cab372e19dab891cbf7aab272d5e
+THIRD-PARTY-LICENCES.txt             6 942  c92ea5bfc969ad54660a1965b0443392e042bc9863b564f619e0ea0b11d46f5a
+--------------------------------------------------------------------------------
+TOTAL (uncompressed)            64 990 657
+
+Payload is exactly the 8 expected files. Nothing extra, nothing missing.
+
+NOTES
+-----
+dxgi.dll             MUST NOT BE REBUILT. Byte-identical to the AC Origins and AC Odyssey
+                     release copies - verified 2026-08-21, all three sha256 37665c98...
+                     Antivirus clearance is tied to this exact hash.
+nvngx_dlss.dll       NVIDIA DLSS 310.9.1, "rel" build. Shipped under the DLSS SDK licence;
+                     see docs/LEGAL.md section 3 and THIRD-PARTY-LICENCES.txt.
+Wildlands-DLSS.ini   1.2.0 (WL-025): [DLSS] = the panel's settings (Enabled, Preset, SharpnessPercent,
+                     OptimalLodBias, LodBiasHundredths, ReflexMode); [Debug] = recovery switches
+                     (LogLevel, Upscaling, DlssResetOnCut, AdaptiveExposure, ExposureCap,
+                     JitterScaleFix, MoverMotionFix, ReflexSleepPlacement). Shipping values: Preset=11,
+                     SharpnessPercent=0, OptimalLodBias=1, ReflexMode=0, LogLevel=0, every fix on.
+                     Earlier files are archived at docs/ini-history/.
+
+Do NOT ship: Wildlands-DLSS.log, ReShade.log, *.cso, *.rollback, *.crash.log, *.pre-rework*.ini.

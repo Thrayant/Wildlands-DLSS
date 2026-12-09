@@ -1,0 +1,1211 @@
+[04:44:15.370] === Wildlands-DLSS build WL-001 (Aug 19 2026 04:12:38) ===
+[04:44:15.370] host: GRW.exe in E:\Games\Tom Clancy's Ghost Recon Wildlands
+[04:44:15.370] host: ReShade add-on API 20
+[04:44:15.370] config: Enabled=1 Preset=11 (K - DLSS 4.0 Transformer) Sharpness=0% MotionVectors=1 Reflex=0 ReflexSleepPlacement=2 LogLevel=2 LogIntervalFrames=120 DumpShaders=0 DumpCBuffers=8 MotionClamp=1 (ini present)
+[04:44:15.370] overlay: "Wildlands DLSS" registered - press Home in game
+[04:44:15.370] device[0] init: api=D3D11 vendor=0x10DE device=0x2204 "NVIDIA GeForce RTX 3090" ptr=000000000FD2CE68
+[04:44:15.370] handler reached: init_command_list (first fire)
+[04:44:27.321] device[1] init: api=D3D11 vendor=0x10DE device=0x2204 "NVIDIA GeForce RTX 3090" ptr=00000000763054F8
+[04:44:27.324] handler reached: destroy_resource (first fire)
+[04:44:27.378] shader: matched TAA hash=0xB7909055 handle=0x76D6C638 (pixel shader #105)
+[04:44:27.397] shader: matched fullscreen-copy hash=0x4671BB12 handle=0x772B42F8 (pixel shader #384)
+[04:44:27.460] handler reached: execute_secondary_command_list (first fire)
+[04:44:34.307] swapchain init: 1920x1080 R8G8B8A8_UNORM (28) buffers=1 colorspace=1 hwnd=00000000000907F8 device=00000000763054F8
+[04:44:35.161] dlss: NGX initialised, SuperSampling_Available=1, feature path=E:\Games\Tom Clancy's Ghost Recon Wildlands
+[04:44:35.161] dlss: NGX ready
+[04:44:35.161] reflex: available (with latency stats) - entry points resolved from the driver's nvapi64.dll
+[04:44:35.161] reflex: NvAPI_D3D_Sleep at 00007FF97F42EB30 in nvapi64.dll | prologue 33 D2 E9 39 5D FD FF CC
+[04:44:35.161] reflex: NvAPI_D3D_SetSleepMode at 00007FF97F42DE10 in nvapi64.dll | prologue 48 89 5C 24 20 55 56 41
+[04:44:35.161] reflex: other Present/Reflex-aware modules loaded: RTSSHooks64.dll, NvCamera64.dll
+[04:44:35.161] reflex: sleep placement 2 = after present (no lock held)
+[04:44:35.161] reflex: low latency off
+[04:44:35.228] swapchain resize: 3440x1440 R8G8B8A8_UNORM (28) buffers=1 colorspace=1 hwnd=00000000000907F8 device=00000000763054F8
+[04:44:35.525] copy: source is NOT a TAA output, 3440x1440 -> target 3440x1440 | no scaling - not redirected
+[04:44:35.526] handler reached: flush_ready on the immediate context (first fire)
+[04:44:35.686] handler reached: execute_command_list (first fire)
+[04:44:35.703] taa: first draw seen - describing what the game has bound
+[04:44:35.703] taa:   context is IMMEDIATE (evaluate runs inline)
+[04:44:35.703] taa:   t0 = 3440x1440 fmt=24  colour (+alpha = velocity flag)
+[04:44:35.703] taa:   t1 = 3440x1440 fmt=24  prev colour
+[04:44:35.703] taa:   t2 = 3440x1440 fmt=19  DEPTH (reversed-Z)
+[04:44:35.703] taa:   t3 = 3440x1440 fmt=24  history
+[04:44:35.703] taa:   t4 = 3440x1440 fmt=24  prev pre-TAA colour
+[04:44:35.703] taa:   t5 = 3440x1440 fmt=34  MOTION (dynamic objects only)
+[04:44:35.703] taa:   RTV0 = 3440x1440 fmt=24  (the shader writes both identically)
+[04:44:35.703] taa:   RTV1 = 3440x1440 fmt=24  (the shader writes both identically)
+[04:44:35.703] taa:   b1 = 3008 bytes  engine globals (cb1[160].x = U scale)  (recon expected 3008)
+[04:44:35.703] taa:   b5 = 320 bytes  TemporalAA (sizes, JITTER, reprojection matrix)  (recon expected 320)
+[04:44:35.703] jitter: watching TAA cbuffer #1 (0x9765D220, ByteWidth=320)
+[04:44:35.703] capture: motion-vector compose shader ready (MotionClamp=1)
+[04:44:35.704] capture: zero motion texture ready 3440x1440 (Phase 3 step 1: no motion vectors)
+[04:44:35.704] capture: snapshot slot ready 3440x1440 colour=24 depth=R32_FLOAT (written by the compose pass)
+[04:44:35.704] samplers: mip LOD bias -> -0.999 (optimal) | render 3440 / display 3440, optimal -0.999
+[04:44:35.704] capture: motion slot ready 3440x1440 packed=34 -> R16G16_FLOAT
+[04:44:35.704] capture: compose pass uses the GAME's sampler from s10 - filter=0x00 address=3/3
+[04:44:35.704] dlss: first compose dispatch at the draw (3440x1440) - motion (handed to NGX) + R32_FLOAT depth from a 19-format source
+[04:44:35.704] capture: TAA output #1 is a new target (3440x1440) - 1 distinct known
+[04:44:35.780] dlss: feature created - DLAA 3440x1440 preset K - DLSS 4.0 Transformer (flags 0xA)
+[04:44:35.780] dlss: subrect 3440x1440 @0,0 | colour 3440x1440/24 depth 3440x1440/41 motion 3440x1440/34
+[04:44:35.783] dlss: first evaluate returned a result (3440x1440, jitter 0.0000/0.0000)
+[04:44:35.783] dlss: first delivery into the game's TAA targets (3440x1440, both render targets)
+[04:44:36.660] --- DLAA 3440x1440 preset K - DLSS 4.0 Transformer
+[04:44:36.660]   captured=1 evaluated=1 delivered=1 | motion dispatched=1 decoded=1 | dropped aged=0 full=0 | pending=0
+[04:44:36.660]   TAA via draw=1 indexed=0 indirect=0   <-- expect all of it in `draw`
+[04:44:36.660]   TAA draws=0.01/frame skipped=1 | composite draws=2.03/frame known=0 unknown=244 larger=0 redirected=0 | upscale delivered=0
+[04:44:36.660]   jitter own=0 fallback=1 unresolved=1 | TAA cbuffers=1/2048 reclaimed=0 | map writes=0 rejected=42
+[04:44:36.660]   events/frame: draws=13 maps=12 unmaps=12 | samplers bias=-0.999 substituted=5/frame known=11 clones=8 failures=0 devices=1
+[04:44:36.660]   frame time: mean 8.12 ms worst 100.61 ms over 120 frames | ngx eval: mean 3.30 ms worst 3.30 ms over 1 calls
+[04:44:36.660]   reflex off placement=2  <== MODE CHANGED THIS INTERVAL, not comparable | sleep calls 0.00/frame mean 0.00 ms worst 0.00 ms | events during it 0/frame
+[04:44:36.660]   present window: mean 0.45 ms worst 7.45 ms over 120 presents
+[04:44:36.660]   reflex latency: unavailable - the driver filled none of its 64 frame reports
+[04:44:37.149] --- DLAA 3440x1440 preset K - DLSS 4.0 Transformer
+[04:44:37.149]   captured=0 evaluated=0 delivered=0 | motion dispatched=0 decoded=0 | dropped aged=0 full=0 | pending=0
+[04:44:37.149]   TAA via draw=0 indexed=0 indirect=0   <-- expect all of it in `draw`
+[04:44:37.149]   TAA draws=0.00/frame skipped=0 | composite draws=2.00/frame known=0 unknown=240 larger=0 redirected=0 | upscale delivered=0
+[04:44:37.149]   jitter own=0 fallback=0 unresolved=0 | TAA cbuffers=1/2048 reclaimed=0 | map writes=0 rejected=30
+[04:44:37.149]   events/frame: draws=12 maps=12 unmaps=12 | samplers bias=-0.999 substituted=5/frame known=11 clones=8 failures=0 devices=1
+[04:44:37.149]   frame time: mean 4.08 ms worst 5.14 ms over 120 frames | ngx eval: mean 0.00 ms worst 0.00 ms over 0 calls
+[04:44:37.149]   reflex off placement=2 | sleep calls 0.00/frame mean 0.00 ms worst 0.00 ms | events during it 0/frame
+[04:44:37.149]   present window: mean 0.18 ms worst 1.08 ms over 120 presents
+[04:44:37.149]   reflex latency: unavailable - the driver filled none of its 64 frame reports
+[04:44:37.640] --- DLAA 3440x1440 preset K - DLSS 4.0 Transformer
+[04:44:37.640]   captured=0 evaluated=0 delivered=0 | motion dispatched=0 decoded=0 | dropped aged=0 full=0 | pending=0
+[04:44:37.640]   TAA via draw=0 indexed=0 indirect=0   <-- expect all of it in `draw`
+[04:44:37.640]   TAA draws=0.00/frame skipped=0 | composite draws=2.00/frame known=0 unknown=240 larger=0 redirected=0 | upscale delivered=0
+[04:44:37.640]   jitter own=0 fallback=0 unresolved=0 | TAA cbuffers=1/2048 reclaimed=0 | map writes=0 rejected=31
+[04:44:37.640]   events/frame: draws=12 maps=12 unmaps=12 | samplers bias=-0.999 substituted=5/frame known=11 clones=8 failures=0 devices=1
+[04:44:37.640]   frame time: mean 4.09 ms worst 5.19 ms over 120 frames | ngx eval: mean 0.00 ms worst 0.00 ms over 0 calls
+[04:44:37.640]   reflex off placement=2 | sleep calls 0.00/frame mean 0.00 ms worst 0.00 ms | events during it 0/frame
+[04:44:37.640]   present window: mean 0.18 ms worst 0.98 ms over 120 presents
+[04:44:37.640]   reflex latency: unavailable - the driver filled none of its 64 frame reports
+[04:44:38.015] capture: snapshot slot ready 3440x1440 colour=24 depth=R32_FLOAT (written by the compose pass)
+[04:44:38.015] capture: motion slot ready 3440x1440 packed=34 -> R16G16_FLOAT
+[04:44:38.027] capture: snapshot slot ready 3440x1440 colour=24 depth=R32_FLOAT (written by the compose pass)
+[04:44:38.027] capture: motion slot ready 3440x1440 packed=34 -> R16G16_FLOAT
+[04:44:38.187] --- DLAA 3440x1440 preset K - DLSS 4.0 Transformer
+[04:44:38.187]   captured=2 evaluated=2 delivered=2 | motion dispatched=2 decoded=2 | dropped aged=0 full=0 | pending=0
+[04:44:38.187]   TAA via draw=2 indexed=0 indirect=0   <-- expect all of it in `draw`
+[04:44:38.187]   TAA draws=0.02/frame skipped=2 | composite draws=2.02/frame known=0 unknown=242 larger=0 redirected=0 | upscale delivered=0
+[04:44:38.187]   jitter own=0 fallback=2 unresolved=2 | TAA cbuffers=1/2048 reclaimed=0 | map writes=0 rejected=40
+[04:44:38.187]   events/frame: draws=14 maps=13 unmaps=13 | samplers bias=-0.999 substituted=5/frame known=15 clones=13 failures=0 devices=1
+[04:44:38.187]   frame time: mean 4.56 ms worst 24.76 ms over 120 frames | ngx eval: mean 3.11 ms worst 5.62 ms over 2 calls
+[04:44:38.187]   reflex off placement=2 | sleep calls 0.00/frame mean 0.00 ms worst 0.00 ms | events during it 0/frame
+[04:44:38.187]   present window: mean 0.18 ms worst 2.11 ms over 120 presents
+[04:44:38.187]   reflex latency: unavailable - the driver filled none of its 64 frame reports
+[04:44:38.681] --- DLAA 3440x1440 preset K - DLSS 4.0 Transformer
+[04:44:38.681]   captured=0 evaluated=0 delivered=0 | motion dispatched=0 decoded=0 | dropped aged=0 full=0 | pending=0
+[04:44:38.681]   TAA via draw=0 indexed=0 indirect=0   <-- expect all of it in `draw`
+[04:44:38.681]   TAA draws=0.00/frame skipped=0 | composite draws=2.00/frame known=0 unknown=240 larger=0 redirected=0 | upscale delivered=0
+[04:44:38.681]   jitter own=0 fallback=0 unresolved=0 | TAA cbuffers=1/2048 reclaimed=0 | map writes=0 rejected=25
+[04:44:38.681]   events/frame: draws=13 maps=12 unmaps=12 | samplers bias=-0.999 substituted=5/frame known=15 clones=13 failures=0 devices=1
+[04:44:38.681]   frame time: mean 4.12 ms worst 5.49 ms over 120 frames | ngx eval: mean 0.00 ms worst 0.00 ms over 0 calls
+[04:44:38.681]   reflex off placement=2 | sleep calls 0.00/frame mean 0.00 ms worst 0.00 ms | events during it 0/frame
+[04:44:38.681]   present window: mean 0.20 ms worst 1.25 ms over 120 presents
+[04:44:38.681]   reflex latency: unavailable - the driver filled none of its 64 frame reports
+[04:44:39.232] --- DLAA 3440x1440 preset K - DLSS 4.0 Transformer
+[04:44:39.232]   captured=3 evaluated=3 delivered=3 | motion dispatched=3 decoded=3 | dropped aged=0 full=0 | pending=0
+[04:44:39.232]   TAA via draw=3 indexed=0 indirect=0   <-- expect all of it in `draw`
+[04:44:39.232]   TAA draws=0.03/frame skipped=3 | composite draws=2.02/frame known=0 unknown=243 larger=0 redirected=0 | upscale delivered=0
+[04:44:39.232]   jitter own=0 fallback=3 unresolved=3 | TAA cbuffers=1/2048 reclaimed=0 | map writes=0 rejected=53
+[04:44:39.232]   events/frame: draws=15 maps=13 unmaps=13 | samplers bias=-0.999 substituted=6/frame known=15 clones=13 failures=0 devices=1
+[04:44:39.232]   frame time: mean 4.59 ms worst 21.45 ms over 120 frames | ngx eval: mean 1.89 ms worst 4.82 ms over 3 calls
+[04:44:39.232]   reflex off placement=2 | sleep calls 0.00/frame mean 0.00 ms worst 0.00 ms | events during it 0/frame
+[04:44:39.232]   present window: mean 0.19 ms worst 3.47 ms over 120 presents
+[04:44:39.232]   reflex latency: unavailable - the driver filled none of its 64 frame reports
+[04:44:39.783] --- DLAA 3440x1440 preset K - DLSS 4.0 Transformer
+[04:44:39.783]   captured=3 evaluated=3 delivered=3 | motion dispatched=3 decoded=3 | dropped aged=0 full=0 | pending=0
+[04:44:39.783]   TAA via draw=3 indexed=0 indirect=0   <-- expect all of it in `draw`
+[04:44:39.783]   TAA draws=0.03/frame skipped=3 | composite draws=2.02/frame known=0 unknown=243 larger=0 redirected=0 | upscale delivered=0
+[04:44:39.783]   jitter own=0 fallback=3 unresolved=3 | TAA cbuffers=1/2048 reclaimed=0 | map writes=0 rejected=66
+[04:44:39.783]   events/frame: draws=15 maps=13 unmaps=13 | samplers bias=-0.999 substituted=6/frame known=15 clones=13 failures=0 devices=1
+[04:44:39.783]   frame time: mean 4.59 ms worst 20.92 ms over 120 frames | ngx eval: mean 1.81 ms worst 4.44 ms over 3 calls
+[04:44:39.783]   reflex off placement=2 | sleep calls 0.00/frame mean 0.00 ms worst 0.00 ms | events during it 0/frame
+[04:44:39.783]   present window: mean 0.18 ms worst 3.34 ms over 120 presents
+[04:44:39.783]   reflex latency: unavailable - the driver filled none of its 64 frame reports
+[04:44:41.491] --- DLAA 3440x1440 preset K - DLSS 4.0 Transformer
+[04:44:41.491]   captured=9 evaluated=9 delivered=9 | motion dispatched=9 decoded=9 | dropped aged=0 full=0 | pending=0
+[04:44:41.491]   TAA via draw=9 indexed=0 indirect=0   <-- expect all of it in `draw`
+[04:44:41.491]   TAA draws=0.07/frame skipped=9 | composite draws=2.08/frame known=0 unknown=249 larger=0 redirected=0 | upscale delivered=0
+[04:44:41.491]   jitter own=0 fallback=9 unresolved=9 | TAA cbuffers=1/2048 reclaimed=0 | map writes=0 rejected=751
+[04:44:41.492]   events/frame: draws=105 maps=40 unmaps=40 | samplers bias=-0.999 substituted=23/frame known=15 clones=13 failures=0 devices=1
+[04:44:41.492]   frame time: mean 14.23 ms worst 45.64 ms over 120 frames | ngx eval: mean 1.63 ms worst 4.35 ms over 9 calls
+[04:44:41.492]   reflex off placement=2 | sleep calls 0.00/frame mean 0.00 ms worst 0.00 ms | events during it 0/frame
+[04:44:41.492]   present window: mean 0.27 ms worst 7.39 ms over 120 presents
+[04:44:41.492]   reflex latency: unavailable - the driver filled none of its 64 frame reports
+[04:44:43.491] --- DLAA 3440x1440 preset K - DLSS 4.0 Transformer
+[04:44:43.491]   captured=0 evaluated=0 delivered=0 | motion dispatched=0 decoded=0 | dropped aged=0 full=0 | pending=0
+[04:44:43.491]   TAA via draw=0 indexed=0 indirect=0   <-- expect all of it in `draw`
+[04:44:43.491]   TAA draws=0.00/frame skipped=0 | composite draws=2.00/frame known=0 unknown=240 larger=0 redirected=0 | upscale delivered=0
+[04:44:43.491]   jitter own=0 fallback=0 unresolved=0 | TAA cbuffers=1/2048 reclaimed=0 | map writes=0 rejected=961
+[04:44:43.491]   events/frame: draws=151 maps=47 unmaps=47 | samplers bias=-0.999 substituted=27/frame known=15 clones=13 failures=0 devices=1
+[04:44:43.491]   frame time: mean 16.67 ms worst 16.67 ms over 120 frames | ngx eval: mean 0.00 ms worst 0.00 ms over 0 calls
+[04:44:43.491]   reflex off placement=2 | sleep calls 0.00/frame mean 0.00 ms worst 0.00 ms | events during it 0/frame
+[04:44:43.491]   present window: mean 0.12 ms worst 0.19 ms over 120 presents
+[04:44:43.491]   reflex latency: unavailable - the driver filled none of its 64 frame reports
+[04:44:45.492] --- DLAA 3440x1440 preset K - DLSS 4.0 Transformer
+[04:44:45.492]   captured=0 evaluated=0 delivered=0 | motion dispatched=0 decoded=0 | dropped aged=0 full=0 | pending=0
+[04:44:45.492]   TAA via draw=0 indexed=0 indirect=0   <-- expect all of it in `draw`
+[04:44:45.492]   TAA draws=0.00/frame skipped=0 | composite draws=2.00/frame known=0 unknown=240 larger=0 redirected=0 | upscale delivered=0
+[04:44:45.492]   jitter own=0 fallback=0 unresolved=0 | TAA cbuffers=1/2048 reclaimed=0 | map writes=0 rejected=1569
+[04:44:45.492]   events/frame: draws=267 maps=55 unmaps=55 | samplers bias=-0.999 substituted=31/frame known=15 clones=13 failures=0 devices=1
+[04:44:45.492]   frame time: mean 16.67 ms worst 16.67 ms over 120 frames | ngx eval: mean 0.00 ms worst 0.00 ms over 0 calls
+[04:44:45.492]   reflex off placement=2 | sleep calls 0.00/frame mean 0.00 ms worst 0.00 ms | events during it 0/frame
+[04:44:45.492]   present window: mean 0.12 ms worst 0.20 ms over 120 presents
+[04:44:45.492]   reflex latency: unavailable - the driver filled none of its 64 frame reports
+[04:44:47.645] --- DLAA 3440x1440 preset K - DLSS 4.0 Transformer
+[04:44:47.645]   captured=0 evaluated=0 delivered=0 | motion dispatched=0 decoded=0 | dropped aged=0 full=0 | pending=0
+[04:44:47.645]   TAA via draw=0 indexed=0 indirect=0   <-- expect all of it in `draw`
+[04:44:47.645]   TAA draws=0.00/frame skipped=0 | composite draws=2.00/frame known=0 unknown=240 larger=0 redirected=0 | upscale delivered=0
+[04:44:47.645]   jitter own=0 fallback=0 unresolved=0 | TAA cbuffers=1/2048 reclaimed=0 | map writes=0 rejected=2180
+[04:44:47.645]   events/frame: draws=719 maps=61 unmaps=61 | samplers bias=-0.999 substituted=36/frame known=18 clones=16 failures=0 devices=1
+[04:44:47.645]   frame time: mean 17.95 ms worst 148.47 ms over 120 frames | ngx eval: mean 0.00 ms worst 0.00 ms over 0 calls
+[04:44:47.645]   reflex off placement=2 | sleep calls 0.00/frame mean 0.00 ms worst 0.00 ms | events during it 0/frame
+[04:44:47.645]   present window: mean 0.14 ms worst 0.43 ms over 120 presents
+[04:44:47.645]   reflex latency: unavailable - the driver filled none of its 64 frame reports
+[04:44:49.691] --- DLAA 3440x1440 preset K - DLSS 4.0 Transformer
+[04:44:49.692]   captured=0 evaluated=0 delivered=0 | motion dispatched=0 decoded=0 | dropped aged=0 full=0 | pending=0
+[04:44:49.692]   TAA via draw=0 indexed=0 indirect=0   <-- expect all of it in `draw`
+[04:44:49.692]   TAA draws=0.00/frame skipped=0 | composite draws=2.00/frame known=0 unknown=240 larger=0 redirected=0 | upscale delivered=0
+[04:44:49.692]   jitter own=0 fallback=0 unresolved=0 | TAA cbuffers=1/2048 reclaimed=0 | map writes=0 rejected=2811
+[04:44:49.692]   events/frame: draws=865 maps=69 unmaps=69 | samplers bias=-0.999 substituted=50/frame known=18 clones=16 failures=0 devices=1
+[04:44:49.692]   frame time: mean 17.05 ms worst 45.68 ms over 120 frames | ngx eval: mean 0.00 ms worst 0.00 ms over 0 calls
+[04:44:49.692]   reflex off placement=2 | sleep calls 0.00/frame mean 0.00 ms worst 0.00 ms | events during it 0/frame
+[04:44:49.692]   present window: mean 0.26 ms worst 8.59 ms over 120 presents
+[04:44:49.692]   reflex latency: unavailable - the driver filled none of its 64 frame reports
+[04:44:51.703] --- DLAA 3440x1440 preset K - DLSS 4.0 Transformer
+[04:44:51.703]   captured=0 evaluated=0 delivered=0 | motion dispatched=0 decoded=0 | dropped aged=0 full=0 | pending=0
+[04:44:51.703]   TAA via draw=0 indexed=0 indirect=0   <-- expect all of it in `draw`
+[04:44:51.703]   TAA draws=0.00/frame skipped=0 | composite draws=2.00/frame known=0 unknown=240 larger=0 redirected=0 | upscale delivered=0
+[04:44:51.703]   jitter own=0 fallback=0 unresolved=0 | TAA cbuffers=1/2048 reclaimed=0 | map writes=0 rejected=3059
+[04:44:51.703]   events/frame: draws=1277 maps=78 unmaps=78 | samplers bias=-0.999 substituted=46/frame known=18 clones=16 failures=0 devices=1
+[04:44:51.703]   frame time: mean 16.77 ms worst 29.17 ms over 120 frames | ngx eval: mean 0.00 ms worst 0.00 ms over 0 calls
+[04:44:51.703]   reflex off placement=2 | sleep calls 0.00/frame mean 0.00 ms worst 0.00 ms | events during it 0/frame
+[04:44:51.703]   present window: mean 0.13 ms worst 0.25 ms over 120 presents
+[04:44:51.703]   reflex latency: unavailable - the driver filled none of its 64 frame reports
+[04:44:53.703] --- DLAA 3440x1440 preset K - DLSS 4.0 Transformer
+[04:44:53.703]   captured=0 evaluated=0 delivered=0 | motion dispatched=0 decoded=0 | dropped aged=0 full=0 | pending=0
+[04:44:53.703]   TAA via draw=0 indexed=0 indirect=0   <-- expect all of it in `draw`
+[04:44:53.703]   TAA draws=0.00/frame skipped=0 | composite draws=2.00/frame known=0 unknown=240 larger=0 redirected=0 | upscale delivered=0
+[04:44:53.703]   jitter own=0 fallback=0 unresolved=0 | TAA cbuffers=1/2048 reclaimed=0 | map writes=0 rejected=3758
+[04:44:53.703]   events/frame: draws=1426 maps=86 unmaps=86 | samplers bias=-0.999 substituted=42/frame known=18 clones=16 failures=0 devices=1
+[04:44:53.703]   frame time: mean 16.67 ms worst 16.68 ms over 120 frames | ngx eval: mean 0.00 ms worst 0.00 ms over 0 calls
+[04:44:53.703]   reflex off placement=2 | sleep calls 0.00/frame mean 0.00 ms worst 0.00 ms | events during it 0/frame
+[04:44:53.703]   present window: mean 0.13 ms worst 0.18 ms over 120 presents
+[04:44:53.703]   reflex latency: unavailable - the driver filled none of its 64 frame reports
+[04:44:54.646] jitter: watching TAA cbuffer #2 (0x970072E0, ByteWidth=320)
+[04:44:54.700] jitter: watching TAA cbuffer #3 (0x9700AF60, ByteWidth=320)
+[04:44:55.864] --- DLAA 3440x1440 preset K - DLSS 4.0 Transformer
+[04:44:55.864]   captured=4 evaluated=4 delivered=4 | motion dispatched=4 decoded=4 | dropped aged=0 full=0 | pending=0
+[04:44:55.864]   TAA via draw=4 indexed=0 indirect=0   <-- expect all of it in `draw`
+[04:44:55.864]   TAA draws=0.03/frame skipped=4 | composite draws=2.03/frame known=0 unknown=244 larger=0 redirected=0 | upscale delivered=0
+[04:44:55.864]   jitter own=0 fallback=4 unresolved=4 | TAA cbuffers=3/2048 reclaimed=0 | map writes=0 rejected=5306
+[04:44:55.864]   events/frame: draws=2727 maps=104 unmaps=104 | samplers bias=-0.999 substituted=56/frame known=23 clones=17 failures=0 devices=1
+[04:44:55.864]   frame time: mean 18.00 ms worst 71.35 ms over 120 frames | ngx eval: mean 2.59 ms worst 4.11 ms over 4 calls
+[04:44:55.864]   reflex off placement=2 | sleep calls 0.00/frame mean 0.00 ms worst 0.00 ms | events during it 0/frame
+[04:44:55.864]   present window: mean 0.14 ms worst 0.31 ms over 120 presents
+[04:44:55.864]   reflex latency: unavailable - the driver filled none of its 64 frame reports
+[04:44:57.864] --- DLAA 3440x1440 preset K - DLSS 4.0 Transformer
+[04:44:57.864]   captured=0 evaluated=0 delivered=0 | motion dispatched=0 decoded=0 | dropped aged=0 full=0 | pending=0
+[04:44:57.864]   TAA via draw=0 indexed=0 indirect=0   <-- expect all of it in `draw`
+[04:44:57.864]   TAA draws=0.00/frame skipped=0 | composite draws=2.00/frame known=0 unknown=240 larger=0 redirected=0 | upscale delivered=0
+[04:44:57.864]   jitter own=0 fallback=0 unresolved=0 | TAA cbuffers=3/2048 reclaimed=0 | map writes=0 rejected=6194
+[04:44:57.864]   events/frame: draws=4680 maps=113 unmaps=113 | samplers bias=-0.999 substituted=68/frame known=23 clones=17 failures=0 devices=1
+[04:44:57.864]   frame time: mean 16.67 ms worst 16.69 ms over 120 frames | ngx eval: mean 0.00 ms worst 0.00 ms over 0 calls
+[04:44:57.864]   reflex off placement=2 | sleep calls 0.00/frame mean 0.00 ms worst 0.00 ms | events during it 0/frame
+[04:44:57.864]   present window: mean 0.15 ms worst 0.29 ms over 120 presents
+[04:44:57.864]   reflex latency: unavailable - the driver filled none of its 64 frame reports
+[04:45:00.057] --- DLAA 3440x1440 preset K - DLSS 4.0 Transformer
+[04:45:00.057]   captured=0 evaluated=0 delivered=0 | motion dispatched=0 decoded=0 | dropped aged=0 full=0 | pending=0
+[04:45:00.057]   TAA via draw=0 indexed=0 indirect=0   <-- expect all of it in `draw`
+[04:45:00.057]   TAA draws=0.00/frame skipped=0 | composite draws=2.00/frame known=0 unknown=240 larger=0 redirected=0 | upscale delivered=0
+[04:45:00.057]   jitter own=0 fallback=0 unresolved=0 | TAA cbuffers=3/2048 reclaimed=0 | map writes=0 rejected=6665
+[04:45:00.057]   events/frame: draws=5844 maps=244 unmaps=244 | samplers bias=-0.999 substituted=72/frame known=23 clones=18 failures=0 devices=1
+[04:45:00.057]   frame time: mean 18.27 ms worst 39.00 ms over 120 frames | ngx eval: mean 0.00 ms worst 0.00 ms over 0 calls
+[04:45:00.057]   reflex off placement=2 | sleep calls 0.00/frame mean 0.00 ms worst 0.00 ms | events during it 0/frame
+[04:45:00.057]   present window: mean 0.32 ms worst 4.41 ms over 120 presents
+[04:45:00.057]   reflex latency: unavailable - the driver filled none of its 64 frame reports
+[04:45:02.082] --- DLAA 3440x1440 preset K - DLSS 4.0 Transformer
+[04:45:02.082]   captured=0 evaluated=0 delivered=0 | motion dispatched=0 decoded=0 | dropped aged=0 full=0 | pending=0
+[04:45:02.082]   TAA via draw=0 indexed=0 indirect=0   <-- expect all of it in `draw`
+[04:45:02.082]   TAA draws=0.00/frame skipped=0 | composite draws=2.00/frame known=0 unknown=240 larger=0 redirected=0 | upscale delivered=0
+[04:45:02.082]   jitter own=0 fallback=0 unresolved=0 | TAA cbuffers=3/2048 reclaimed=0 | map writes=0 rejected=6673
+[04:45:02.082]   events/frame: draws=7485 maps=222 unmaps=222 | samplers bias=-0.999 substituted=77/frame known=23 clones=18 failures=0 devices=1
+[04:45:02.082]   frame time: mean 16.88 ms worst 18.99 ms over 120 frames | ngx eval: mean 0.00 ms worst 0.00 ms over 0 calls
+[04:45:02.082]   reflex off placement=2 | sleep calls 0.00/frame mean 0.00 ms worst 0.00 ms | events during it 0/frame
+[04:45:02.082]   present window: mean 0.39 ms worst 0.90 ms over 120 presents
+[04:45:02.082]   reflex latency: unavailable - the driver filled none of its 64 frame reports
+[04:45:04.150] --- DLAA 3440x1440 preset K - DLSS 4.0 Transformer
+[04:45:04.150]   captured=0 evaluated=0 delivered=0 | motion dispatched=0 decoded=0 | dropped aged=0 full=0 | pending=0
+[04:45:04.150]   TAA via draw=0 indexed=0 indirect=0   <-- expect all of it in `draw`
+[04:45:04.150]   TAA draws=0.00/frame skipped=0 | composite draws=2.00/frame known=0 unknown=240 larger=0 redirected=0 | upscale delivered=0
+[04:45:04.150]   jitter own=0 fallback=0 unresolved=0 | TAA cbuffers=3/2048 reclaimed=0 | map writes=0 rejected=5263
+[04:45:04.150]   events/frame: draws=8325 maps=209 unmaps=209 | samplers bias=-0.999 substituted=77/frame known=23 clones=18 failures=0 devices=1
+[04:45:04.150]   frame time: mean 17.23 ms worst 26.65 ms over 120 frames | ngx eval: mean 0.00 ms worst 0.00 ms over 0 calls
+[04:45:04.150]   reflex off placement=2 | sleep calls 0.00/frame mean 0.00 ms worst 0.00 ms | events during it 0/frame
+[04:45:04.150]   present window: mean 0.40 ms worst 2.43 ms over 120 presents
+[04:45:04.150]   reflex latency: unavailable - the driver filled none of its 64 frame reports
+[04:45:06.242] --- DLAA 3440x1440 preset K - DLSS 4.0 Transformer
+[04:45:06.242]   captured=0 evaluated=0 delivered=0 | motion dispatched=0 decoded=0 | dropped aged=0 full=0 | pending=0
+[04:45:06.242]   TAA via draw=0 indexed=0 indirect=0   <-- expect all of it in `draw`
+[04:45:06.242]   TAA draws=0.00/frame skipped=0 | composite draws=2.00/frame known=0 unknown=240 larger=0 redirected=0 | upscale delivered=0
+[04:45:06.242]   jitter own=0 fallback=0 unresolved=0 | TAA cbuffers=3/2048 reclaimed=0 | map writes=0 rejected=5070
+[04:45:06.242]   events/frame: draws=8786 maps=207 unmaps=207 | samplers bias=-0.999 substituted=77/frame known=23 clones=18 failures=0 devices=1
+[04:45:06.242]   frame time: mean 17.43 ms worst 18.73 ms over 120 frames | ngx eval: mean 0.00 ms worst 0.00 ms over 0 calls
+[04:45:06.242]   reflex off placement=2 | sleep calls 0.00/frame mean 0.00 ms worst 0.00 ms | events during it 0/frame
+[04:45:06.242]   present window: mean 0.42 ms worst 1.11 ms over 120 presents
+[04:45:06.242]   reflex latency: unavailable - the driver filled none of its 64 frame reports
+[04:45:08.331] --- DLAA 3440x1440 preset K - DLSS 4.0 Transformer
+[04:45:08.331]   captured=0 evaluated=0 delivered=0 | motion dispatched=0 decoded=0 | dropped aged=0 full=0 | pending=0
+[04:45:08.331]   TAA via draw=0 indexed=0 indirect=0   <-- expect all of it in `draw`
+[04:45:08.331]   TAA draws=0.00/frame skipped=0 | composite draws=2.00/frame known=0 unknown=240 larger=0 redirected=0 | upscale delivered=0
+[04:45:08.331]   jitter own=0 fallback=0 unresolved=0 | TAA cbuffers=3/2048 reclaimed=0 | map writes=0 rejected=5072
+[04:45:08.331]   events/frame: draws=8887 maps=207 unmaps=207 | samplers bias=-0.999 substituted=77/frame known=23 clones=18 failures=0 devices=1
+[04:45:08.331]   frame time: mean 17.42 ms worst 18.78 ms over 120 frames | ngx eval: mean 0.00 ms worst 0.00 ms over 0 calls
+[04:45:08.331]   reflex off placement=2 | sleep calls 0.00/frame mean 0.00 ms worst 0.00 ms | events during it 0/frame
+[04:45:08.331]   present window: mean 0.42 ms worst 0.95 ms over 120 presents
+[04:45:08.331]   reflex latency: unavailable - the driver filled none of its 64 frame reports
+[04:45:10.684] --- DLAA 3440x1440 preset K - DLSS 4.0 Transformer
+[04:45:10.684]   captured=93 evaluated=93 delivered=93 | motion dispatched=93 decoded=93 | dropped aged=0 full=0 | pending=0
+[04:45:10.684]   TAA via draw=93 indexed=0 indirect=0   <-- expect all of it in `draw`
+[04:45:10.684]   TAA draws=0.78/frame skipped=93 | composite draws=2.77/frame known=0 unknown=333 larger=0 redirected=0 | upscale delivered=0
+[04:45:10.684]   jitter own=0 fallback=93 unresolved=93 | TAA cbuffers=3/2048 reclaimed=0 | map writes=0 rejected=7686
+[04:45:10.684]   events/frame: draws=8924 maps=246 unmaps=246 | samplers bias=-0.999 substituted=77/frame known=23 clones=18 failures=0 devices=1
+[04:45:10.684]   frame time: mean 19.61 ms worst 72.08 ms over 120 frames | ngx eval: mean 7.96 ms worst 31.08 ms over 93 calls
+[04:45:10.684]   reflex off placement=2 | sleep calls 0.00/frame mean 0.00 ms worst 0.00 ms | events during it 0/frame
+[04:45:10.684]   present window: mean 0.34 ms worst 0.92 ms over 120 presents
+[04:45:10.684]   reflex latency: unavailable - the driver filled none of its 64 frame reports
+[04:45:12.924] --- DLAA 3440x1440 preset K - DLSS 4.0 Transformer
+[04:45:12.924]   captured=120 evaluated=120 delivered=120 | motion dispatched=120 decoded=120 | dropped aged=0 full=0 | pending=0
+[04:45:12.924]   TAA via draw=120 indexed=0 indirect=0   <-- expect all of it in `draw`
+[04:45:12.924]   TAA draws=1.00/frame skipped=120 | composite draws=3.00/frame known=0 unknown=360 larger=0 redirected=0 | upscale delivered=0
+[04:45:12.924]   jitter own=0 fallback=120 unresolved=120 | TAA cbuffers=3/2048 reclaimed=0 | map writes=0 rejected=9709
+[04:45:12.924]   events/frame: draws=8934 maps=261 unmaps=261 | samplers bias=-0.999 substituted=77/frame known=23 clones=18 failures=0 devices=1
+[04:45:12.924]   frame time: mean 18.66 ms worst 20.66 ms over 120 frames | ngx eval: mean 7.44 ms worst 9.49 ms over 120 calls
+[04:45:12.924]   reflex off placement=2 | sleep calls 0.00/frame mean 0.00 ms worst 0.00 ms | events during it 0/frame
+[04:45:12.924]   present window: mean 0.34 ms worst 0.47 ms over 120 presents
+[04:45:12.924]   reflex latency: unavailable - the driver filled none of its 64 frame reports
+[04:45:15.110] --- DLAA 3440x1440 preset K - DLSS 4.0 Transformer
+[04:45:15.110]   captured=120 evaluated=120 delivered=120 | motion dispatched=120 decoded=120 | dropped aged=0 full=0 | pending=0
+[04:45:15.110]   TAA via draw=120 indexed=0 indirect=0   <-- expect all of it in `draw`
+[04:45:15.110]   TAA draws=1.00/frame skipped=120 | composite draws=3.00/frame known=0 unknown=360 larger=0 redirected=0 | upscale delivered=0
+[04:45:15.110]   jitter own=0 fallback=120 unresolved=120 | TAA cbuffers=3/2048 reclaimed=0 | map writes=0 rejected=11246
+[04:45:15.110]   events/frame: draws=7852 maps=263 unmaps=263 | samplers bias=-0.999 substituted=76/frame known=23 clones=18 failures=0 devices=1
+[04:45:15.110]   frame time: mean 18.22 ms worst 37.18 ms over 120 frames | ngx eval: mean 7.04 ms worst 10.07 ms over 120 calls
+[04:45:15.110]   reflex off placement=2 | sleep calls 0.00/frame mean 0.00 ms worst 0.00 ms | events during it 0/frame
+[04:45:15.110]   present window: mean 0.49 ms worst 3.02 ms over 120 presents
+[04:45:15.110]   reflex latency: unavailable - the driver filled none of its 64 frame reports
+[04:45:16.937] --- DLAA 3440x1440 preset K - DLSS 4.0 Transformer
+[04:45:16.937]   captured=120 evaluated=120 delivered=120 | motion dispatched=120 decoded=120 | dropped aged=0 full=0 | pending=0
+[04:45:16.937]   TAA via draw=120 indexed=0 indirect=0   <-- expect all of it in `draw`
+[04:45:16.937]   TAA draws=1.00/frame skipped=120 | composite draws=3.00/frame known=0 unknown=360 larger=0 redirected=0 | upscale delivered=0
+[04:45:16.937]   jitter own=0 fallback=120 unresolved=120 | TAA cbuffers=3/2048 reclaimed=0 | map writes=0 rejected=9213
+[04:45:16.937]   events/frame: draws=5847 maps=237 unmaps=237 | samplers bias=-0.999 substituted=76/frame known=23 clones=18 failures=0 devices=1
+[04:45:16.937]   frame time: mean 15.23 ms worst 17.07 ms over 120 frames | ngx eval: mean 5.58 ms worst 7.80 ms over 120 calls
+[04:45:16.937]   reflex off placement=2 | sleep calls 0.00/frame mean 0.00 ms worst 0.00 ms | events during it 0/frame
+[04:45:16.937]   present window: mean 0.43 ms worst 1.31 ms over 120 presents
+[04:45:16.937]   reflex latency: unavailable - the driver filled none of its 64 frame reports
+[04:45:18.713] --- DLAA 3440x1440 preset K - DLSS 4.0 Transformer
+[04:45:18.713]   captured=120 evaluated=120 delivered=120 | motion dispatched=120 decoded=120 | dropped aged=0 full=0 | pending=0
+[04:45:18.713]   TAA via draw=120 indexed=0 indirect=0   <-- expect all of it in `draw`
+[04:45:18.713]   TAA draws=1.00/frame skipped=120 | composite draws=3.00/frame known=0 unknown=360 larger=0 redirected=0 | upscale delivered=0
+[04:45:18.713]   jitter own=0 fallback=120 unresolved=120 | TAA cbuffers=3/2048 reclaimed=0 | map writes=0 rejected=10823
+[04:45:18.713]   events/frame: draws=5434 maps=228 unmaps=228 | samplers bias=-0.999 substituted=75/frame known=23 clones=18 failures=0 devices=1
+[04:45:18.713]   frame time: mean 14.80 ms worst 38.46 ms over 120 frames | ngx eval: mean 5.13 ms worst 8.93 ms over 120 calls
+[04:45:18.713]   reflex off placement=2 | sleep calls 0.00/frame mean 0.00 ms worst 0.00 ms | events during it 0/frame
+[04:45:18.713]   present window: mean 0.48 ms worst 3.31 ms over 120 presents
+[04:45:18.713]   reflex latency: unavailable - the driver filled none of its 64 frame reports
+[04:45:20.869] --- DLAA 3440x1440 preset K - DLSS 4.0 Transformer
+[04:45:20.869]   captured=120 evaluated=120 delivered=120 | motion dispatched=120 decoded=120 | dropped aged=0 full=0 | pending=0
+[04:45:20.869]   TAA via draw=120 indexed=0 indirect=0   <-- expect all of it in `draw`
+[04:45:20.869]   TAA draws=1.00/frame skipped=120 | composite draws=3.00/frame known=0 unknown=360 larger=0 redirected=0 | upscale delivered=0
+[04:45:20.869]   jitter own=0 fallback=120 unresolved=120 | TAA cbuffers=3/2048 reclaimed=0 | map writes=0 rejected=7940
+[04:45:20.869]   events/frame: draws=8313 maps=235 unmaps=235 | samplers bias=-0.999 substituted=76/frame known=23 clones=18 failures=0 devices=1
+[04:45:20.869]   frame time: mean 17.96 ms worst 53.40 ms over 120 frames | ngx eval: mean 6.71 ms worst 9.96 ms over 120 calls
+[04:45:20.869]   reflex off placement=2 | sleep calls 0.00/frame mean 0.00 ms worst 0.00 ms | events during it 0/frame
+[04:45:20.869]   present window: mean 0.44 ms worst 3.35 ms over 120 presents
+[04:45:20.869]   reflex latency: unavailable - the driver filled none of its 64 frame reports
+[04:45:23.229] --- DLAA 3440x1440 preset K - DLSS 4.0 Transformer
+[04:45:23.229]   captured=120 evaluated=120 delivered=120 | motion dispatched=120 decoded=120 | dropped aged=0 full=0 | pending=0
+[04:45:23.229]   TAA via draw=120 indexed=0 indirect=0   <-- expect all of it in `draw`
+[04:45:23.229]   TAA draws=1.00/frame skipped=120 | composite draws=3.00/frame known=0 unknown=360 larger=0 redirected=0 | upscale delivered=0
+[04:45:23.229]   jitter own=0 fallback=120 unresolved=120 | TAA cbuffers=3/2048 reclaimed=0 | map writes=0 rejected=6436
+[04:45:23.229]   events/frame: draws=9934 maps=231 unmaps=231 | samplers bias=-0.999 substituted=76/frame known=23 clones=18 failures=0 devices=1
+[04:45:23.229]   frame time: mean 19.67 ms worst 21.28 ms over 120 frames | ngx eval: mean 9.11 ms worst 10.57 ms over 120 calls
+[04:45:23.229]   reflex off placement=2 | sleep calls 0.00/frame mean 0.00 ms worst 0.00 ms | events during it 0/frame
+[04:45:23.229]   present window: mean 0.38 ms worst 1.44 ms over 120 presents
+[04:45:23.229]   reflex latency: unavailable - the driver filled none of its 64 frame reports
+[04:45:25.597] --- DLAA 3440x1440 preset K - DLSS 4.0 Transformer
+[04:45:25.597]   captured=120 evaluated=120 delivered=120 | motion dispatched=120 decoded=120 | dropped aged=0 full=0 | pending=0
+[04:45:25.597]   TAA via draw=120 indexed=0 indirect=0   <-- expect all of it in `draw`
+[04:45:25.597]   TAA draws=1.00/frame skipped=120 | composite draws=3.00/frame known=0 unknown=360 larger=0 redirected=0 | upscale delivered=0
+[04:45:25.597]   jitter own=0 fallback=120 unresolved=120 | TAA cbuffers=3/2048 reclaimed=0 | map writes=0 rejected=6338
+[04:45:25.597]   events/frame: draws=9938 maps=230 unmaps=230 | samplers bias=-0.999 substituted=76/frame known=23 clones=18 failures=0 devices=1
+[04:45:25.597]   frame time: mean 19.73 ms worst 20.29 ms over 120 frames | ngx eval: mean 9.20 ms worst 11.34 ms over 120 calls
+[04:45:25.597]   reflex off placement=2 | sleep calls 0.00/frame mean 0.00 ms worst 0.00 ms | events during it 0/frame
+[04:45:25.597]   present window: mean 0.40 ms worst 0.71 ms over 120 presents
+[04:45:25.597]   reflex latency: unavailable - the driver filled none of its 64 frame reports
+[04:45:27.967] --- DLAA 3440x1440 preset K - DLSS 4.0 Transformer
+[04:45:27.967]   captured=120 evaluated=120 delivered=120 | motion dispatched=120 decoded=120 | dropped aged=0 full=0 | pending=0
+[04:45:27.967]   TAA via draw=120 indexed=0 indirect=0   <-- expect all of it in `draw`
+[04:45:27.967]   TAA draws=1.00/frame skipped=120 | composite draws=3.00/frame known=0 unknown=360 larger=0 redirected=0 | upscale delivered=0
+[04:45:27.967]   jitter own=0 fallback=120 unresolved=120 | TAA cbuffers=3/2048 reclaimed=0 | map writes=0 rejected=6401
+[04:45:27.967]   events/frame: draws=9929 maps=230 unmaps=230 | samplers bias=-0.999 substituted=76/frame known=23 clones=18 failures=0 devices=1
+[04:45:27.967]   frame time: mean 19.75 ms worst 21.55 ms over 120 frames | ngx eval: mean 9.06 ms worst 9.90 ms over 120 calls
+[04:45:27.967]   reflex off placement=2 | sleep calls 0.00/frame mean 0.00 ms worst 0.00 ms | events during it 0/frame
+[04:45:27.967]   present window: mean 0.40 ms worst 0.64 ms over 120 presents
+[04:45:27.967]   reflex latency: unavailable - the driver filled none of its 64 frame reports
+[04:45:30.337] --- DLAA 3440x1440 preset K - DLSS 4.0 Transformer
+[04:45:30.337]   captured=120 evaluated=120 delivered=120 | motion dispatched=120 decoded=120 | dropped aged=0 full=0 | pending=0
+[04:45:30.337]   TAA via draw=120 indexed=0 indirect=0   <-- expect all of it in `draw`
+[04:45:30.337]   TAA draws=1.00/frame skipped=120 | composite draws=3.00/frame known=0 unknown=360 larger=0 redirected=0 | upscale delivered=0
+[04:45:30.337]   jitter own=0 fallback=120 unresolved=120 | TAA cbuffers=3/2048 reclaimed=0 | map writes=0 rejected=6335
+[04:45:30.337]   events/frame: draws=9944 maps=230 unmaps=230 | samplers bias=-0.999 substituted=76/frame known=23 clones=18 failures=0 devices=1
+[04:45:30.337]   frame time: mean 19.75 ms worst 26.50 ms over 120 frames | ngx eval: mean 9.16 ms worst 11.36 ms over 120 calls
+[04:45:30.337]   reflex off placement=2 | sleep calls 0.00/frame mean 0.00 ms worst 0.00 ms | events during it 0/frame
+[04:45:30.337]   present window: mean 0.40 ms worst 0.56 ms over 120 presents
+[04:45:30.337]   reflex latency: unavailable - the driver filled none of its 64 frame reports
+[04:45:32.671] --- DLAA 3440x1440 preset K - DLSS 4.0 Transformer
+[04:45:32.671]   captured=120 evaluated=120 delivered=120 | motion dispatched=120 decoded=120 | dropped aged=0 full=0 | pending=0
+[04:45:32.671]   TAA via draw=120 indexed=0 indirect=0   <-- expect all of it in `draw`
+[04:45:32.671]   TAA draws=1.00/frame skipped=120 | composite draws=3.00/frame known=0 unknown=360 larger=0 redirected=0 | upscale delivered=0
+[04:45:32.671]   jitter own=0 fallback=120 unresolved=120 | TAA cbuffers=3/2048 reclaimed=0 | map writes=0 rejected=7587
+[04:45:32.671]   events/frame: draws=9618 maps=239 unmaps=239 | samplers bias=-0.999 substituted=77/frame known=23 clones=18 failures=0 devices=1
+[04:45:32.671]   frame time: mean 19.45 ms worst 29.93 ms over 120 frames | ngx eval: mean 8.14 ms worst 10.12 ms over 120 calls
+[04:45:32.671]   reflex off placement=2 | sleep calls 0.00/frame mean 0.00 ms worst 0.00 ms | events during it 0/frame
+[04:45:32.671]   present window: mean 0.48 ms worst 12.43 ms over 120 presents
+[04:45:32.671]   reflex latency: unavailable - the driver filled none of its 64 frame reports
+[04:45:34.927] --- DLAA 3440x1440 preset K - DLSS 4.0 Transformer
+[04:45:34.927]   captured=120 evaluated=120 delivered=120 | motion dispatched=120 decoded=120 | dropped aged=0 full=0 | pending=0
+[04:45:34.927]   TAA via draw=120 indexed=0 indirect=0   <-- expect all of it in `draw`
+[04:45:34.927]   TAA draws=1.00/frame skipped=120 | composite draws=3.00/frame known=0 unknown=360 larger=0 redirected=0 | upscale delivered=0
+[04:45:34.927]   jitter own=0 fallback=120 unresolved=120 | TAA cbuffers=3/2048 reclaimed=0 | map writes=0 rejected=7851
+[04:45:34.927]   events/frame: draws=9578 maps=241 unmaps=241 | samplers bias=-0.999 substituted=77/frame known=23 clones=18 failures=0 devices=1
+[04:45:34.927]   frame time: mean 18.80 ms worst 20.84 ms over 120 frames | ngx eval: mean 6.73 ms worst 9.49 ms over 120 calls
+[04:45:34.927]   reflex off placement=2 | sleep calls 0.00/frame mean 0.00 ms worst 0.00 ms | events during it 0/frame
+[04:45:34.927]   present window: mean 0.38 ms worst 0.62 ms over 120 presents
+[04:45:34.927]   reflex latency: unavailable - the driver filled none of its 64 frame reports
+[04:45:37.235] --- DLAA 3440x1440 preset K - DLSS 4.0 Transformer
+[04:45:37.235]   captured=120 evaluated=120 delivered=120 | motion dispatched=120 decoded=120 | dropped aged=0 full=0 | pending=0
+[04:45:37.235]   TAA via draw=120 indexed=0 indirect=0   <-- expect all of it in `draw`
+[04:45:37.235]   TAA draws=1.00/frame skipped=120 | composite draws=3.00/frame known=0 unknown=360 larger=0 redirected=0 | upscale delivered=0
+[04:45:37.235]   jitter own=0 fallback=120 unresolved=120 | TAA cbuffers=3/2048 reclaimed=0 | map writes=0 rejected=11064
+[04:45:37.235]   events/frame: draws=9393 maps=260 unmaps=260 | samplers bias=-0.999 substituted=76/frame known=23 clones=18 failures=0 devices=1
+[04:45:37.235]   frame time: mean 19.23 ms worst 23.02 ms over 120 frames | ngx eval: mean 6.74 ms worst 8.97 ms over 120 calls
+[04:45:37.235]   reflex off placement=2 | sleep calls 0.00/frame mean 0.00 ms worst 0.00 ms | events during it 0/frame
+[04:45:37.235]   present window: mean 0.36 ms worst 0.56 ms over 120 presents
+[04:45:37.235]   reflex latency: unavailable - the driver filled none of its 64 frame reports
+[04:45:39.406] --- DLAA 3440x1440 preset K - DLSS 4.0 Transformer
+[04:45:39.406]   captured=120 evaluated=120 delivered=120 | motion dispatched=120 decoded=120 | dropped aged=0 full=0 | pending=0
+[04:45:39.406]   TAA via draw=120 indexed=0 indirect=0   <-- expect all of it in `draw`
+[04:45:39.406]   TAA draws=1.00/frame skipped=120 | composite draws=3.00/frame known=0 unknown=360 larger=0 redirected=0 | upscale delivered=0
+[04:45:39.406]   jitter own=0 fallback=120 unresolved=120 | TAA cbuffers=3/2048 reclaimed=0 | map writes=0 rejected=10631
+[04:45:39.406]   events/frame: draws=9007 maps=238 unmaps=238 | samplers bias=-0.999 substituted=75/frame known=23 clones=18 failures=0 devices=1
+[04:45:39.406]   frame time: mean 18.10 ms worst 19.92 ms over 120 frames | ngx eval: mean 7.62 ms worst 10.59 ms over 120 calls
+[04:45:39.406]   reflex off placement=2 | sleep calls 0.00/frame mean 0.00 ms worst 0.00 ms | events during it 0/frame
+[04:45:39.406]   present window: mean 0.43 ms worst 3.24 ms over 120 presents
+[04:45:39.406]   reflex latency: unavailable - the driver filled none of its 64 frame reports
+[04:45:41.599] --- DLAA 3440x1440 preset K - DLSS 4.0 Transformer
+[04:45:41.599]   captured=120 evaluated=120 delivered=120 | motion dispatched=120 decoded=120 | dropped aged=0 full=0 | pending=0
+[04:45:41.599]   TAA via draw=120 indexed=0 indirect=0   <-- expect all of it in `draw`
+[04:45:41.599]   TAA draws=1.00/frame skipped=120 | composite draws=3.00/frame known=0 unknown=360 larger=0 redirected=0 | upscale delivered=0
+[04:45:41.599]   jitter own=0 fallback=120 unresolved=120 | TAA cbuffers=3/2048 reclaimed=0 | map writes=0 rejected=7114
+[04:45:41.599]   events/frame: draws=9757 maps=209 unmaps=209 | samplers bias=-0.999 substituted=74/frame known=23 clones=18 failures=0 devices=1
+[04:45:41.599]   frame time: mean 18.27 ms worst 19.34 ms over 120 frames | ngx eval: mean 8.61 ms worst 10.35 ms over 120 calls
+[04:45:41.599]   reflex off placement=2 | sleep calls 0.00/frame mean 0.00 ms worst 0.00 ms | events during it 0/frame
+[04:45:41.599]   present window: mean 0.39 ms worst 0.58 ms over 120 presents
+[04:45:41.599]   reflex latency: unavailable - the driver filled none of its 64 frame reports
+[04:45:41.641] overlay: enabled -> 0
+[04:45:41.643] copy: NOT redirected - DLSS is disabled, the game's own frame stands
+[04:45:41.647] samplers: mip LOD bias -> 0 (DLSS not running; originals restored)
+[04:45:42.730] overlay: enabled -> 1
+[04:45:42.735] samplers: mip LOD bias -> -0.999 (optimal) | render 3440 / display 3440, optimal -0.999
+[04:45:43.269] overlay: enabled -> 0
+[04:45:43.275] samplers: mip LOD bias -> 0 (DLSS not running; originals restored)
+[04:45:43.673] --- DLAA 3440x1440 preset K - DLSS 4.0 Transformer
+[04:45:43.673]   captured=28 evaluated=28 delivered=28 | motion dispatched=28 decoded=28 | dropped aged=0 full=0 | pending=0
+[04:45:43.673]   TAA via draw=120 indexed=0 indirect=0   <-- expect all of it in `draw`
+[04:45:43.673]   TAA draws=1.00/frame skipped=28 | composite draws=3.00/frame known=0 unknown=84 larger=0 redirected=0 | upscale delivered=0
+[04:45:43.673]   jitter own=0 fallback=28 unresolved=120 | TAA cbuffers=3/2048 reclaimed=0 | map writes=0 rejected=6682
+[04:45:43.673]   events/frame: draws=9647 maps=206 unmaps=206 | samplers bias=+0.000 substituted=18/frame known=23 clones=18 failures=0 devices=1
+[04:45:43.673]   frame time: mean 17.28 ms worst 61.00 ms over 120 frames | ngx eval: mean 8.43 ms worst 10.24 ms over 28 calls
+[04:45:43.673]   reflex off placement=2 | sleep calls 0.00/frame mean 0.00 ms worst 0.00 ms | events during it 0/frame
+[04:45:43.673]   present window: mean 1.76 ms worst 43.59 ms over 120 presents
+[04:45:43.673]   reflex latency: unavailable - the driver filled none of its 64 frame reports
+[04:45:44.257] overlay: enabled -> 1
+[04:45:44.263] samplers: mip LOD bias -> -0.999 (optimal) | render 3440 / display 3440, optimal -0.999
+[04:45:45.323] overlay: enabled -> 0
+[04:45:45.329] samplers: mip LOD bias -> 0 (DLSS not running; originals restored)
+[04:45:45.777] --- DLAA 3440x1440 preset K - DLSS 4.0 Transformer
+[04:45:45.777]   captured=57 evaluated=57 delivered=57 | motion dispatched=57 decoded=57 | dropped aged=0 full=0 | pending=0
+[04:45:45.777]   TAA via draw=120 indexed=0 indirect=0   <-- expect all of it in `draw`
+[04:45:45.777]   TAA draws=1.00/frame skipped=57 | composite draws=3.00/frame known=0 unknown=171 larger=0 redirected=0 | upscale delivered=0
+[04:45:45.777]   jitter own=0 fallback=57 unresolved=120 | TAA cbuffers=3/2048 reclaimed=0 | map writes=0 rejected=6567
+[04:45:45.777]   events/frame: draws=9648 maps=204 unmaps=204 | samplers bias=+0.000 substituted=35/frame known=23 clones=18 failures=0 devices=1
+[04:45:45.777]   frame time: mean 17.53 ms worst 61.65 ms over 120 frames | ngx eval: mean 8.41 ms worst 12.04 ms over 57 calls
+[04:45:45.777]   reflex off placement=2 | sleep calls 0.00/frame mean 0.00 ms worst 0.00 ms | events during it 0/frame
+[04:45:45.777]   present window: mean 1.22 ms worst 43.76 ms over 120 presents
+[04:45:45.777]   reflex latency: unavailable - the driver filled none of its 64 frame reports
+[04:45:46.413] overlay: enabled -> 1
+[04:45:46.421] samplers: mip LOD bias -> -0.999 (optimal) | render 3440 / display 3440, optimal -0.999
+[04:45:47.085] overlay: enabled -> 0
+[04:45:47.091] samplers: mip LOD bias -> 0 (DLSS not running; originals restored)
+[04:45:47.646] overlay: enabled -> 1
+[04:45:47.652] samplers: mip LOD bias -> -0.999 (optimal) | render 3440 / display 3440, optimal -0.999
+[04:45:47.904] --- DLAA 3440x1440 preset K - DLSS 4.0 Transformer
+[04:45:47.904]   captured=50 evaluated=50 delivered=50 | motion dispatched=50 decoded=50 | dropped aged=0 full=0 | pending=0
+[04:45:47.904]   TAA via draw=120 indexed=0 indirect=0   <-- expect all of it in `draw`
+[04:45:47.904]   TAA draws=1.00/frame skipped=50 | composite draws=3.00/frame known=0 unknown=150 larger=0 redirected=0 | upscale delivered=0
+[04:45:47.904]   jitter own=0 fallback=50 unresolved=120 | TAA cbuffers=3/2048 reclaimed=0 | map writes=0 rejected=6551
+[04:45:47.904]   events/frame: draws=9743 maps=205 unmaps=205 | samplers bias=-0.999 substituted=31/frame known=23 clones=18 failures=0 devices=1
+[04:45:47.904]   frame time: mean 17.74 ms worst 63.53 ms over 120 frames | ngx eval: mean 8.65 ms worst 11.04 ms over 50 calls
+[04:45:47.904]   reflex off placement=2 | sleep calls 0.00/frame mean 0.00 ms worst 0.00 ms | events during it 0/frame
+[04:45:47.904]   present window: mean 1.59 ms worst 43.96 ms over 120 presents
+[04:45:47.904]   reflex latency: unavailable - the driver filled none of its 64 frame reports
+[04:45:48.201] overlay: enabled -> 0
+[04:45:48.207] samplers: mip LOD bias -> 0 (DLSS not running; originals restored)
+[04:45:49.925] --- DLAA 3440x1440 preset K - DLSS 4.0 Transformer
+[04:45:49.925]   captured=14 evaluated=14 delivered=14 | motion dispatched=14 decoded=14 | dropped aged=0 full=0 | pending=0
+[04:45:49.925]   TAA via draw=120 indexed=0 indirect=0   <-- expect all of it in `draw`
+[04:45:49.925]   TAA draws=1.00/frame skipped=14 | composite draws=3.00/frame known=0 unknown=42 larger=0 redirected=0 | upscale delivered=0
+[04:45:49.925]   jitter own=0 fallback=14 unresolved=120 | TAA cbuffers=3/2048 reclaimed=0 | map writes=0 rejected=7972
+[04:45:49.925]   events/frame: draws=9659 maps=218 unmaps=218 | samplers bias=+0.000 substituted=9/frame known=23 clones=18 failures=0 devices=1
+[04:45:49.925]   frame time: mean 16.84 ms worst 48.62 ms over 120 frames | ngx eval: mean 8.41 ms worst 9.38 ms over 14 calls
+[04:45:49.925]   reflex off placement=2 | sleep calls 0.00/frame mean 0.00 ms worst 0.00 ms | events during it 0/frame
+[04:45:49.925]   present window: mean 0.86 ms worst 41.87 ms over 120 presents
+[04:45:49.925]   reflex latency: unavailable - the driver filled none of its 64 frame reports
+[04:45:51.861] --- DLAA 3440x1440 preset K - DLSS 4.0 Transformer
+[04:45:51.861]   captured=0 evaluated=0 delivered=0 | motion dispatched=0 decoded=0 | dropped aged=0 full=0 | pending=0
+[04:45:51.861]   TAA via draw=120 indexed=0 indirect=0   <-- expect all of it in `draw`
+[04:45:51.861]   TAA draws=1.00/frame skipped=0 | composite draws=3.00/frame known=0 unknown=0 larger=0 redirected=0 | upscale delivered=0
+[04:45:51.861]   jitter own=0 fallback=0 unresolved=120 | TAA cbuffers=3/2048 reclaimed=0 | map writes=0 rejected=10317
+[04:45:51.861]   events/frame: draws=7987 maps=258 unmaps=258 | samplers bias=+0.000 substituted=0/frame known=23 clones=18 failures=0 devices=1
+[04:45:51.861]   frame time: mean 16.13 ms worst 19.04 ms over 120 frames | ngx eval: mean 0.00 ms worst 0.00 ms over 0 calls
+[04:45:51.861]   reflex off placement=2 | sleep calls 0.00/frame mean 0.00 ms worst 0.00 ms | events during it 0/frame
+[04:45:51.861]   present window: mean 0.39 ms worst 1.28 ms over 120 presents
+[04:45:51.861]   reflex latency: unavailable - the driver filled none of its 64 frame reports
+[04:45:53.446] overlay: enabled -> 1
+[04:45:53.451] samplers: mip LOD bias -> -0.999 (optimal) | render 3440 / display 3440, optimal -0.999
+[04:45:53.871] --- DLAA 3440x1440 preset K - DLSS 4.0 Transformer
+[04:45:53.871]   captured=24 evaluated=24 delivered=24 | motion dispatched=24 decoded=24 | dropped aged=0 full=0 | pending=0
+[04:45:53.871]   TAA via draw=120 indexed=0 indirect=0   <-- expect all of it in `draw`
+[04:45:53.871]   TAA draws=1.00/frame skipped=24 | composite draws=3.00/frame known=0 unknown=72 larger=0 redirected=0 | upscale delivered=0
+[04:45:53.871]   jitter own=0 fallback=24 unresolved=120 | TAA cbuffers=3/2048 reclaimed=0 | map writes=0 rejected=6727
+[04:45:53.871]   events/frame: draws=8938 maps=226 unmaps=226 | samplers bias=-0.999 substituted=15/frame known=23 clones=18 failures=0 devices=1
+[04:45:53.871]   frame time: mean 16.74 ms worst 60.14 ms over 120 frames | ngx eval: mean 8.48 ms worst 10.26 ms over 24 calls
+[04:45:53.871]   reflex off placement=2 | sleep calls 0.00/frame mean 0.00 ms worst 0.00 ms | events during it 0/frame
+[04:45:53.871]   present window: mean 0.73 ms worst 43.09 ms over 120 presents
+[04:45:53.871]   reflex latency: unavailable - the driver filled none of its 64 frame reports
+[04:45:54.075] overlay: enabled -> 0
+[04:45:54.081] samplers: mip LOD bias -> 0 (DLSS not running; originals restored)
+[04:45:54.655] overlay: enabled -> 1
+[04:45:54.660] samplers: mip LOD bias -> -0.999 (optimal) | render 3440 / display 3440, optimal -0.999
+[04:45:55.265] overlay: enabled -> 0
+[04:45:55.270] samplers: mip LOD bias -> 0 (DLSS not running; originals restored)
+[04:45:55.970] overlay: enabled -> 1
+[04:45:55.976] samplers: mip LOD bias -> -0.999 (optimal) | render 3440 / display 3440, optimal -0.999
+[04:45:56.020] --- DLAA 3440x1440 preset K - DLSS 4.0 Transformer
+[04:45:56.020]   captured=44 evaluated=44 delivered=44 | motion dispatched=44 decoded=44 | dropped aged=0 full=0 | pending=0
+[04:45:56.020]   TAA via draw=120 indexed=0 indirect=0   <-- expect all of it in `draw`
+[04:45:56.020]   TAA draws=1.00/frame skipped=44 | composite draws=3.00/frame known=0 unknown=132 larger=0 redirected=0 | upscale delivered=0
+[04:45:56.020]   jitter own=0 fallback=44 unresolved=120 | TAA cbuffers=3/2048 reclaimed=0 | map writes=0 rejected=6362
+[04:45:56.020]   events/frame: draws=8951 maps=224 unmaps=224 | samplers bias=-0.999 substituted=28/frame known=23 clones=18 failures=0 devices=1
+[04:45:56.020]   frame time: mean 17.91 ms worst 60.99 ms over 120 frames | ngx eval: mean 8.74 ms worst 11.75 ms over 44 calls
+[04:45:56.020]   reflex off placement=2 | sleep calls 0.00/frame mean 0.00 ms worst 0.00 ms | events during it 0/frame
+[04:45:56.020]   present window: mean 1.99 ms worst 43.69 ms over 120 presents
+[04:45:56.020]   reflex latency: unavailable - the driver filled none of its 64 frame reports
+[04:45:56.580] overlay: enabled -> 0
+[04:45:56.585] samplers: mip LOD bias -> 0 (DLSS not running; originals restored)
+[04:45:57.140] overlay: enabled -> 1
+[04:45:57.145] samplers: mip LOD bias -> -0.999 (optimal) | render 3440 / display 3440, optimal -0.999
+[04:45:57.883] overlay: enabled -> 0
+[04:45:57.889] samplers: mip LOD bias -> 0 (DLSS not running; originals restored)
+[04:45:58.178] --- DLAA 3440x1440 preset K - DLSS 4.0 Transformer
+[04:45:58.178]   captured=68 evaluated=68 delivered=68 | motion dispatched=68 decoded=68 | dropped aged=0 full=0 | pending=0
+[04:45:58.178]   TAA via draw=120 indexed=0 indirect=0   <-- expect all of it in `draw`
+[04:45:58.178]   TAA draws=1.00/frame skipped=68 | composite draws=3.00/frame known=0 unknown=204 larger=0 redirected=0 | upscale delivered=0
+[04:45:58.178]   jitter own=0 fallback=68 unresolved=120 | TAA cbuffers=3/2048 reclaimed=0 | map writes=0 rejected=6423
+[04:45:58.178]   events/frame: draws=8937 maps=224 unmaps=224 | samplers bias=+0.000 substituted=44/frame known=23 clones=18 failures=0 devices=1
+[04:45:58.178]   frame time: mean 17.99 ms worst 59.92 ms over 120 frames | ngx eval: mean 8.29 ms worst 10.38 ms over 68 calls
+[04:45:58.178]   reflex off placement=2 | sleep calls 0.00/frame mean 0.00 ms worst 0.00 ms | events during it 0/frame
+[04:45:58.178]   present window: mean 1.73 ms worst 43.52 ms over 120 presents
+[04:45:58.178]   reflex latency: unavailable - the driver filled none of its 64 frame reports
+[04:46:00.150] --- DLAA 3440x1440 preset K - DLSS 4.0 Transformer
+[04:46:00.150]   captured=0 evaluated=0 delivered=0 | motion dispatched=0 decoded=0 | dropped aged=0 full=0 | pending=0
+[04:46:00.150]   TAA via draw=120 indexed=0 indirect=0   <-- expect all of it in `draw`
+[04:46:00.150]   TAA draws=1.00/frame skipped=0 | composite draws=3.00/frame known=0 unknown=0 larger=0 redirected=0 | upscale delivered=0
+[04:46:00.150]   jitter own=0 fallback=0 unresolved=120 | TAA cbuffers=3/2048 reclaimed=0 | map writes=0 rejected=9848
+[04:46:00.150]   events/frame: draws=8772 maps=281 unmaps=281 | samplers bias=+0.000 substituted=0/frame known=23 clones=18 failures=0 devices=1
+[04:46:00.150]   frame time: mean 16.42 ms worst 19.37 ms over 120 frames | ngx eval: mean 0.00 ms worst 0.00 ms over 0 calls
+[04:46:00.150]   reflex off placement=2 | sleep calls 0.00/frame mean 0.00 ms worst 0.00 ms | events during it 0/frame
+[04:46:00.150]   present window: mean 0.39 ms worst 1.61 ms over 120 presents
+[04:46:00.150]   reflex latency: unavailable - the driver filled none of its 64 frame reports
+[04:46:02.056] --- DLAA 3440x1440 preset K - DLSS 4.0 Transformer
+[04:46:02.056]   captured=0 evaluated=0 delivered=0 | motion dispatched=0 decoded=0 | dropped aged=0 full=0 | pending=0
+[04:46:02.056]   TAA via draw=120 indexed=0 indirect=0   <-- expect all of it in `draw`
+[04:46:02.056]   TAA draws=1.00/frame skipped=0 | composite draws=3.00/frame known=0 unknown=0 larger=0 redirected=0 | upscale delivered=0
+[04:46:02.056]   jitter own=0 fallback=0 unresolved=120 | TAA cbuffers=3/2048 reclaimed=0 | map writes=0 rejected=10637
+[04:46:02.056]   events/frame: draws=9024 maps=293 unmaps=293 | samplers bias=+0.000 substituted=0/frame known=23 clones=18 failures=0 devices=1
+[04:46:02.056]   frame time: mean 15.89 ms worst 17.58 ms over 120 frames | ngx eval: mean 0.00 ms worst 0.00 ms over 0 calls
+[04:46:02.056]   reflex off placement=2 | sleep calls 0.00/frame mean 0.00 ms worst 0.00 ms | events during it 0/frame
+[04:46:02.056]   present window: mean 0.36 ms worst 0.69 ms over 120 presents
+[04:46:02.056]   reflex latency: unavailable - the driver filled none of its 64 frame reports
+[04:46:03.916] --- DLAA 3440x1440 preset K - DLSS 4.0 Transformer
+[04:46:03.916]   captured=0 evaluated=0 delivered=0 | motion dispatched=0 decoded=0 | dropped aged=0 full=0 | pending=0
+[04:46:03.916]   TAA via draw=120 indexed=0 indirect=0   <-- expect all of it in `draw`
+[04:46:03.916]   TAA draws=1.00/frame skipped=0 | composite draws=3.00/frame known=0 unknown=0 larger=0 redirected=0 | upscale delivered=0
+[04:46:03.916]   jitter own=0 fallback=0 unresolved=120 | TAA cbuffers=3/2048 reclaimed=0 | map writes=0 rejected=8475
+[04:46:03.916]   events/frame: draws=8919 maps=275 unmaps=275 | samplers bias=+0.000 substituted=0/frame known=23 clones=18 failures=0 devices=1
+[04:46:03.916]   frame time: mean 15.50 ms worst 17.47 ms over 120 frames | ngx eval: mean 0.00 ms worst 0.00 ms over 0 calls
+[04:46:03.916]   reflex off placement=2 | sleep calls 0.00/frame mean 0.00 ms worst 0.00 ms | events during it 0/frame
+[04:46:03.916]   present window: mean 0.33 ms worst 0.73 ms over 120 presents
+[04:46:03.916]   reflex latency: unavailable - the driver filled none of its 64 frame reports
+[04:46:05.823] --- DLAA 3440x1440 preset K - DLSS 4.0 Transformer
+[04:46:05.823]   captured=0 evaluated=0 delivered=0 | motion dispatched=0 decoded=0 | dropped aged=0 full=0 | pending=0
+[04:46:05.823]   TAA via draw=120 indexed=0 indirect=0   <-- expect all of it in `draw`
+[04:46:05.823]   TAA draws=1.00/frame skipped=0 | composite draws=3.00/frame known=0 unknown=0 larger=0 redirected=0 | upscale delivered=0
+[04:46:05.823]   jitter own=0 fallback=0 unresolved=120 | TAA cbuffers=3/2048 reclaimed=0 | map writes=0 rejected=10642
+[04:46:05.823]   events/frame: draws=9170 maps=290 unmaps=290 | samplers bias=+0.000 substituted=0/frame known=23 clones=18 failures=0 devices=1
+[04:46:05.823]   frame time: mean 15.89 ms worst 17.82 ms over 120 frames | ngx eval: mean 0.00 ms worst 0.00 ms over 0 calls
+[04:46:05.823]   reflex off placement=2 | sleep calls 0.00/frame mean 0.00 ms worst 0.00 ms | events during it 0/frame
+[04:46:05.823]   present window: mean 0.38 ms worst 1.36 ms over 120 presents
+[04:46:05.823]   reflex latency: unavailable - the driver filled none of its 64 frame reports
+[04:46:07.796] --- DLAA 3440x1440 preset K - DLSS 4.0 Transformer
+[04:46:07.796]   captured=0 evaluated=0 delivered=0 | motion dispatched=0 decoded=0 | dropped aged=0 full=0 | pending=0
+[04:46:07.796]   TAA via draw=120 indexed=0 indirect=0   <-- expect all of it in `draw`
+[04:46:07.796]   TAA draws=1.00/frame skipped=0 | composite draws=3.00/frame known=0 unknown=0 larger=0 redirected=0 | upscale delivered=0
+[04:46:07.796]   jitter own=0 fallback=0 unresolved=120 | TAA cbuffers=3/2048 reclaimed=0 | map writes=0 rejected=11767
+[04:46:07.796]   events/frame: draws=9140 maps=264 unmaps=264 | samplers bias=+0.000 substituted=0/frame known=23 clones=18 failures=0 devices=1
+[04:46:07.796]   frame time: mean 16.44 ms worst 18.60 ms over 120 frames | ngx eval: mean 0.00 ms worst 0.00 ms over 0 calls
+[04:46:07.796]   reflex off placement=2 | sleep calls 0.00/frame mean 0.00 ms worst 0.00 ms | events during it 0/frame
+[04:46:07.796]   present window: mean 0.41 ms worst 1.51 ms over 120 presents
+[04:46:07.796]   reflex latency: unavailable - the driver filled none of its 64 frame reports
+[04:46:09.729] --- DLAA 3440x1440 preset K - DLSS 4.0 Transformer
+[04:46:09.729]   captured=0 evaluated=0 delivered=0 | motion dispatched=0 decoded=0 | dropped aged=0 full=0 | pending=0
+[04:46:09.729]   TAA via draw=120 indexed=0 indirect=0   <-- expect all of it in `draw`
+[04:46:09.729]   TAA draws=1.00/frame skipped=0 | composite draws=3.00/frame known=0 unknown=0 larger=0 redirected=0 | upscale delivered=0
+[04:46:09.729]   jitter own=0 fallback=0 unresolved=120 | TAA cbuffers=3/2048 reclaimed=0 | map writes=0 rejected=11859
+[04:46:09.729]   events/frame: draws=9214 maps=253 unmaps=253 | samplers bias=+0.000 substituted=0/frame known=23 clones=18 failures=0 devices=1
+[04:46:09.729]   frame time: mean 16.11 ms worst 20.18 ms over 120 frames | ngx eval: mean 0.00 ms worst 0.00 ms over 0 calls
+[04:46:09.729]   reflex off placement=2 | sleep calls 0.00/frame mean 0.00 ms worst 0.00 ms | events during it 0/frame
+[04:46:09.729]   present window: mean 0.39 ms worst 1.13 ms over 120 presents
+[04:46:09.729]   reflex latency: unavailable - the driver filled none of its 64 frame reports
+[04:46:11.761] --- DLAA 3440x1440 preset K - DLSS 4.0 Transformer
+[04:46:11.761]   captured=0 evaluated=0 delivered=0 | motion dispatched=0 decoded=0 | dropped aged=0 full=0 | pending=0
+[04:46:11.761]   TAA via draw=120 indexed=0 indirect=0   <-- expect all of it in `draw`
+[04:46:11.761]   TAA draws=1.00/frame skipped=0 | composite draws=3.00/frame known=0 unknown=0 larger=0 redirected=0 | upscale delivered=0
+[04:46:11.761]   jitter own=0 fallback=0 unresolved=120 | TAA cbuffers=3/2048 reclaimed=0 | map writes=0 rejected=8522
+[04:46:11.761]   events/frame: draws=11293 maps=227 unmaps=227 | samplers bias=+0.000 substituted=0/frame known=23 clones=18 failures=0 devices=1
+[04:46:11.761]   frame time: mean 16.94 ms worst 18.60 ms over 120 frames | ngx eval: mean 0.00 ms worst 0.00 ms over 0 calls
+[04:46:11.761]   reflex off placement=2 | sleep calls 0.00/frame mean 0.00 ms worst 0.00 ms | events during it 0/frame
+[04:46:11.761]   present window: mean 0.40 ms worst 0.99 ms over 120 presents
+[04:46:11.761]   reflex latency: unavailable - the driver filled none of its 64 frame reports
+[04:46:12.629] overlay: enabled -> 1
+[04:46:12.635] samplers: mip LOD bias -> -0.999 (optimal) | render 3440 / display 3440, optimal -0.999
+[04:46:13.211] overlay: enabled -> 0
+[04:46:13.217] samplers: mip LOD bias -> 0 (DLSS not running; originals restored)
+[04:46:13.803] overlay: enabled -> 1
+[04:46:13.810] samplers: mip LOD bias -> -0.999 (optimal) | render 3440 / display 3440, optimal -0.999
+[04:46:13.961] --- DLAA 3440x1440 preset K - DLSS 4.0 Transformer
+[04:46:13.961]   captured=38 evaluated=38 delivered=38 | motion dispatched=38 decoded=38 | dropped aged=0 full=0 | pending=0
+[04:46:13.961]   TAA via draw=120 indexed=0 indirect=0   <-- expect all of it in `draw`
+[04:46:13.961]   TAA draws=1.00/frame skipped=38 | composite draws=3.00/frame known=0 unknown=114 larger=0 redirected=0 | upscale delivered=0
+[04:46:13.961]   jitter own=0 fallback=38 unresolved=120 | TAA cbuffers=3/2048 reclaimed=0 | map writes=0 rejected=7882
+[04:46:13.961]   events/frame: draws=11352 maps=220 unmaps=220 | samplers bias=-0.999 substituted=23/frame known=23 clones=18 failures=0 devices=1
+[04:46:13.961]   frame time: mean 18.34 ms worst 63.07 ms over 120 frames | ngx eval: mean 9.42 ms worst 12.27 ms over 38 calls
+[04:46:13.961]   reflex off placement=2 | sleep calls 0.00/frame mean 0.00 ms worst 0.00 ms | events during it 0/frame
+[04:46:13.961]   present window: mean 1.72 ms worst 43.68 ms over 120 presents
+[04:46:13.961]   reflex latency: unavailable - the driver filled none of its 64 frame reports
+[04:46:14.388] overlay: enabled -> 0
+[04:46:14.395] samplers: mip LOD bias -> 0 (DLSS not running; originals restored)
+[04:46:14.894] overlay: enabled -> 1
+[04:46:14.901] samplers: mip LOD bias -> -0.999 (optimal) | render 3440 / display 3440, optimal -0.999
+[04:46:15.443] overlay: enabled -> 0
+[04:46:15.449] samplers: mip LOD bias -> 0 (DLSS not running; originals restored)
+[04:46:15.900] overlay: enabled -> 1
+[04:46:15.906] samplers: mip LOD bias -> -0.999 (optimal) | render 3440 / display 3440, optimal -0.999
+[04:46:16.271] --- DLAA 3440x1440 preset K - DLSS 4.0 Transformer
+[04:46:16.271]   captured=67 evaluated=67 delivered=67 | motion dispatched=67 decoded=67 | dropped aged=0 full=0 | pending=0
+[04:46:16.271]   TAA via draw=120 indexed=0 indirect=0   <-- expect all of it in `draw`
+[04:46:16.271]   TAA draws=1.00/frame skipped=67 | composite draws=3.00/frame known=0 unknown=201 larger=0 redirected=0 | upscale delivered=0
+[04:46:16.271]   jitter own=0 fallback=67 unresolved=120 | TAA cbuffers=3/2048 reclaimed=0 | map writes=0 rejected=6734
+[04:46:16.271]   events/frame: draws=11683 maps=213 unmaps=213 | samplers bias=-0.999 substituted=42/frame known=23 clones=18 failures=0 devices=1
+[04:46:16.271]   frame time: mean 19.24 ms worst 61.08 ms over 120 frames | ngx eval: mean 9.76 ms worst 15.98 ms over 67 calls
+[04:46:16.271]   reflex off placement=2 | sleep calls 0.00/frame mean 0.00 ms worst 0.00 ms | events during it 0/frame
+[04:46:16.271]   present window: mean 2.16 ms worst 42.85 ms over 120 presents
+[04:46:16.271]   reflex latency: unavailable - the driver filled none of its 64 frame reports
+[04:46:16.507] overlay: enabled -> 0
+[04:46:16.512] samplers: mip LOD bias -> 0 (DLSS not running; originals restored)
+[04:46:17.101] overlay: enabled -> 1
+[04:46:17.107] samplers: mip LOD bias -> -0.999 (optimal) | render 3440 / display 3440, optimal -0.999
+[04:46:17.726] overlay: enabled -> 0
+[04:46:17.733] samplers: mip LOD bias -> 0 (DLSS not running; originals restored)
+[04:46:18.235] overlay: enabled -> 1
+[04:46:18.240] samplers: mip LOD bias -> -0.999 (optimal) | render 3440 / display 3440, optimal -0.999
+[04:46:18.569] --- DLAA 3440x1440 preset K - DLSS 4.0 Transformer
+[04:46:18.569]   captured=59 evaluated=59 delivered=59 | motion dispatched=59 decoded=59 | dropped aged=0 full=0 | pending=0
+[04:46:18.569]   TAA via draw=120 indexed=0 indirect=0   <-- expect all of it in `draw`
+[04:46:18.569]   TAA draws=1.00/frame skipped=59 | composite draws=3.00/frame known=0 unknown=177 larger=0 redirected=0 | upscale delivered=0
+[04:46:18.569]   jitter own=0 fallback=59 unresolved=120 | TAA cbuffers=3/2048 reclaimed=0 | map writes=0 rejected=6606
+[04:46:18.569]   events/frame: draws=11916 maps=212 unmaps=212 | samplers bias=-0.999 substituted=37/frame known=23 clones=18 failures=0 devices=1
+[04:46:18.569]   frame time: mean 19.15 ms worst 62.08 ms over 120 frames | ngx eval: mean 10.14 ms worst 12.00 ms over 59 calls
+[04:46:18.569]   reflex off placement=2 | sleep calls 0.00/frame mean 0.00 ms worst 0.00 ms | events during it 0/frame
+[04:46:18.569]   present window: mean 2.20 ms worst 43.37 ms over 120 presents
+[04:46:18.569]   reflex latency: unavailable - the driver filled none of its 64 frame reports
+[04:46:18.922] overlay: enabled -> 0
+[04:46:18.928] samplers: mip LOD bias -> 0 (DLSS not running; originals restored)
+[04:46:19.651] overlay: enabled -> 1
+[04:46:19.656] samplers: mip LOD bias -> -0.999 (optimal) | render 3440 / display 3440, optimal -0.999
+[04:46:20.852] --- DLAA 3440x1440 preset K - DLSS 4.0 Transformer
+[04:46:20.852]   captured=79 evaluated=79 delivered=79 | motion dispatched=79 decoded=79 | dropped aged=0 full=0 | pending=0
+[04:46:20.852]   TAA via draw=120 indexed=0 indirect=0   <-- expect all of it in `draw`
+[04:46:20.852]   TAA draws=1.00/frame skipped=79 | composite draws=3.00/frame known=0 unknown=237 larger=0 redirected=0 | upscale delivered=0
+[04:46:20.852]   jitter own=0 fallback=79 unresolved=120 | TAA cbuffers=3/2048 reclaimed=0 | map writes=0 rejected=6572
+[04:46:20.852]   events/frame: draws=11915 maps=211 unmaps=211 | samplers bias=-0.999 substituted=49/frame known=23 clones=18 failures=0 devices=1
+[04:46:20.852]   frame time: mean 19.03 ms worst 61.28 ms over 120 frames | ngx eval: mean 10.02 ms worst 12.41 ms over 79 calls
+[04:46:20.852]   reflex off placement=2 | sleep calls 0.00/frame mean 0.00 ms worst 0.00 ms | events during it 0/frame
+[04:46:20.852]   present window: mean 1.35 ms worst 44.31 ms over 120 presents
+[04:46:20.852]   reflex latency: unavailable - the driver filled none of its 64 frame reports
+[04:46:21.469] dlss: RCAS sharpen shader ready
+[04:46:21.470] dlss: RCAS scratch ready 3440x1440 format=24
+[04:46:21.470] dlss: RCAS strength -> 12%
+[04:46:21.565] dlss: RCAS strength -> 13%
+[04:46:21.584] dlss: RCAS strength -> 16%
+[04:46:21.603] dlss: RCAS strength -> 21%
+[04:46:21.622] dlss: RCAS strength -> 26%
+[04:46:21.642] dlss: RCAS strength -> 31%
+[04:46:21.660] dlss: RCAS strength -> 35%
+[04:46:21.679] dlss: RCAS strength -> 39%
+[04:46:21.698] dlss: RCAS strength -> 44%
+[04:46:21.720] dlss: RCAS strength -> 50%
+[04:46:21.739] dlss: RCAS strength -> 54%
+[04:46:21.760] dlss: RCAS strength -> 57%
+[04:46:21.776] dlss: RCAS strength -> 59%
+[04:46:21.798] dlss: RCAS strength -> 63%
+[04:46:21.818] dlss: RCAS strength -> 67%
+[04:46:21.834] dlss: RCAS strength -> 71%
+[04:46:21.858] dlss: RCAS strength -> 75%
+[04:46:21.875] dlss: RCAS strength -> 78%
+[04:46:21.894] dlss: RCAS strength -> 81%
+[04:46:21.913] dlss: RCAS strength -> 84%
+[04:46:21.931] dlss: RCAS strength -> 87%
+[04:46:21.953] dlss: RCAS strength -> 88%
+[04:46:21.969] dlss: RCAS strength -> 90%
+[04:46:21.990] dlss: RCAS strength -> 91%
+[04:46:22.011] dlss: RCAS strength -> 92%
+[04:46:22.029] dlss: RCAS strength -> 95%
+[04:46:22.050] dlss: RCAS strength -> 97%
+[04:46:22.066] dlss: RCAS strength -> 99%
+[04:46:22.087] dlss: RCAS strength -> 100%
+[04:46:22.709] dlss: RCAS strength -> 99%
+[04:46:22.729] dlss: RCAS strength -> 90%
+[04:46:22.747] dlss: RCAS strength -> 79%
+[04:46:22.767] dlss: RCAS strength -> 67%
+[04:46:22.788] dlss: RCAS strength -> 55%
+[04:46:22.808] dlss: RCAS strength -> 43%
+[04:46:22.829] dlss: RCAS strength -> 35%
+[04:46:22.848] dlss: RCAS strength -> 28%
+[04:46:22.867] dlss: RCAS strength -> 19%
+[04:46:22.888] dlss: RCAS strength -> 11%
+[04:46:22.903] dlss: RCAS strength -> 3%
+[04:46:23.179] --- DLAA 3440x1440 preset K - DLSS 4.0 Transformer
+[04:46:23.179]   captured=120 evaluated=120 delivered=120 | motion dispatched=120 decoded=120 | dropped aged=0 full=0 | pending=0
+[04:46:23.179]   TAA via draw=120 indexed=0 indirect=0   <-- expect all of it in `draw`
+[04:46:23.179]   TAA draws=1.00/frame skipped=120 | composite draws=3.00/frame known=0 unknown=360 larger=0 redirected=0 | upscale delivered=0
+[04:46:23.179]   jitter own=0 fallback=120 unresolved=120 | TAA cbuffers=3/2048 reclaimed=0 | map writes=0 rejected=6500
+[04:46:23.179]   events/frame: draws=11953 maps=211 unmaps=211 | samplers bias=-0.999 substituted=75/frame known=23 clones=18 failures=0 devices=1
+[04:46:23.179]   frame time: mean 19.39 ms worst 23.98 ms over 120 frames | ngx eval: mean 10.05 ms worst 16.36 ms over 120 calls
+[04:46:23.179]   reflex off placement=2 | sleep calls 0.00/frame mean 0.00 ms worst 0.00 ms | events during it 0/frame
+[04:46:23.179]   present window: mean 0.36 ms worst 0.67 ms over 120 presents
+[04:46:23.179]   reflex latency: unavailable - the driver filled none of its 64 frame reports
+[04:46:23.273] dlss: RCAS strength -> 2%
+[04:46:23.291] dlss: RCAS strength -> 7%
+[04:46:23.312] dlss: RCAS strength -> 14%
+[04:46:23.333] dlss: RCAS strength -> 23%
+[04:46:23.351] dlss: RCAS strength -> 35%
+[04:46:23.370] dlss: RCAS strength -> 48%
+[04:46:23.389] dlss: RCAS strength -> 61%
+[04:46:23.411] dlss: RCAS strength -> 72%
+[04:46:23.429] dlss: RCAS strength -> 82%
+[04:46:23.447] dlss: RCAS strength -> 90%
+[04:46:23.469] dlss: RCAS strength -> 97%
+[04:46:23.486] dlss: RCAS strength -> 100%
+[04:46:24.826] dlss: RCAS strength -> 95%
+[04:46:24.845] dlss: RCAS strength -> 84%
+[04:46:24.865] dlss: RCAS strength -> 74%
+[04:46:24.885] dlss: RCAS strength -> 65%
+[04:46:24.904] dlss: RCAS strength -> 56%
+[04:46:24.925] dlss: RCAS strength -> 48%
+[04:46:24.942] dlss: RCAS strength -> 38%
+[04:46:24.963] dlss: RCAS strength -> 29%
+[04:46:24.983] dlss: RCAS strength -> 19%
+[04:46:25.000] dlss: RCAS strength -> 12%
+[04:46:25.021] dlss: RCAS strength -> 5%
+[04:46:25.457] overlay: sharpness -> 0%
+[04:46:25.542] --- DLAA 3440x1440 preset K - DLSS 4.0 Transformer
+[04:46:25.542]   captured=120 evaluated=120 delivered=120 | motion dispatched=120 decoded=120 | dropped aged=0 full=0 | pending=0
+[04:46:25.542]   TAA via draw=120 indexed=0 indirect=0   <-- expect all of it in `draw`
+[04:46:25.542]   TAA draws=1.00/frame skipped=120 | composite draws=3.00/frame known=0 unknown=360 larger=0 redirected=0 | upscale delivered=0
+[04:46:25.542]   jitter own=0 fallback=120 unresolved=120 | TAA cbuffers=3/2048 reclaimed=0 | map writes=0 rejected=6565
+[04:46:25.542]   events/frame: draws=11927 maps=211 unmaps=211 | samplers bias=-0.999 substituted=75/frame known=23 clones=18 failures=0 devices=1
+[04:46:25.542]   frame time: mean 19.69 ms worst 62.41 ms over 120 frames | ngx eval: mean 10.25 ms worst 12.93 ms over 120 calls
+[04:46:25.542]   reflex off placement=2 | sleep calls 0.00/frame mean 0.00 ms worst 0.00 ms | events during it 0/frame
+[04:46:25.542]   present window: mean 0.73 ms worst 43.47 ms over 120 presents
+[04:46:25.542]   reflex latency: unavailable - the driver filled none of its 64 frame reports
+[04:46:26.835] overlay: optimal LOD bias -> 0
+[04:46:26.842] samplers: mip LOD bias -> -1.000 (MANUAL) | render 3440 / display 3440, optimal -0.999
+[04:46:27.347] samplers: mip LOD bias -> -1.790 (MANUAL) | render 3440 / display 3440, optimal -0.999
+[04:46:27.366] samplers: mip LOD bias -> -1.810 (MANUAL) | render 3440 / display 3440, optimal -0.999
+[04:46:27.386] samplers: mip LOD bias -> -1.840 (MANUAL) | render 3440 / display 3440, optimal -0.999
+[04:46:27.405] samplers: mip LOD bias -> -1.870 (MANUAL) | render 3440 / display 3440, optimal -0.999
+[04:46:27.424] samplers: mip LOD bias -> -1.940 (MANUAL) | render 3440 / display 3440, optimal -0.999
+[04:46:27.444] samplers: mip LOD bias -> -2.040 (MANUAL) | render 3440 / display 3440, optimal -0.999
+[04:46:27.463] samplers: mip LOD bias -> -2.160 (MANUAL) | render 3440 / display 3440, optimal -0.999
+[04:46:27.484] samplers: mip LOD bias -> -2.310 (MANUAL) | render 3440 / display 3440, optimal -0.999
+[04:46:27.503] samplers: mip LOD bias -> -2.430 (MANUAL) | render 3440 / display 3440, optimal -0.999
+[04:46:27.524] samplers: mip LOD bias -> -2.550 (MANUAL) | render 3440 / display 3440, optimal -0.999
+[04:46:27.544] samplers: mip LOD bias -> -2.650 (MANUAL) | render 3440 / display 3440, optimal -0.999
+[04:46:27.564] samplers: mip LOD bias -> -2.770 (MANUAL) | render 3440 / display 3440, optimal -0.999
+[04:46:27.585] samplers: mip LOD bias -> -2.920 (MANUAL) | render 3440 / display 3440, optimal -0.999
+[04:46:27.604] samplers: mip LOD bias -> -3.120 (MANUAL) | render 3440 / display 3440, optimal -0.999
+[04:46:27.624] samplers: mip LOD bias -> -3.300 (MANUAL) | render 3440 / display 3440, optimal -0.999
+[04:46:27.645] samplers: mip LOD bias -> -3.470 (MANUAL) | render 3440 / display 3440, optimal -0.999
+[04:46:27.667] samplers: mip LOD bias -> -3.630 (MANUAL) | render 3440 / display 3440, optimal -0.999
+[04:46:27.688] samplers: mip LOD bias -> -3.810 (MANUAL) | render 3440 / display 3440, optimal -0.999
+[04:46:27.707] samplers: mip LOD bias -> -3.970 (MANUAL) | render 3440 / display 3440, optimal -0.999
+[04:46:27.729] samplers: mip LOD bias -> -4.000 (MANUAL) | render 3440 / display 3440, optimal -0.999
+[04:46:27.928] --- DLAA 3440x1440 preset K - DLSS 4.0 Transformer
+[04:46:27.928]   captured=120 evaluated=120 delivered=120 | motion dispatched=120 decoded=120 | dropped aged=0 full=0 | pending=0
+[04:46:27.928]   TAA via draw=120 indexed=0 indirect=0   <-- expect all of it in `draw`
+[04:46:27.928]   TAA draws=1.00/frame skipped=120 | composite draws=3.00/frame known=0 unknown=360 larger=0 redirected=0 | upscale delivered=0
+[04:46:27.928]   jitter own=0 fallback=120 unresolved=120 | TAA cbuffers=3/2048 reclaimed=0 | map writes=0 rejected=6548
+[04:46:27.928]   events/frame: draws=11928 maps=211 unmaps=211 | samplers bias=-4.000 substituted=75/frame known=23 clones=18 failures=0 devices=1
+[04:46:27.928]   frame time: mean 19.89 ms worst 61.42 ms over 120 frames | ngx eval: mean 9.91 ms worst 11.81 ms over 120 calls
+[04:46:27.928]   reflex off placement=2 | sleep calls 0.00/frame mean 0.00 ms worst 0.00 ms | events during it 0/frame
+[04:46:27.928]   present window: mean 0.78 ms worst 42.62 ms over 120 presents
+[04:46:27.928]   reflex latency: unavailable - the driver filled none of its 64 frame reports
+[04:46:28.502] samplers: mip LOD bias -> -3.920 (MANUAL) | render 3440 / display 3440, optimal -0.999
+[04:46:28.524] samplers: mip LOD bias -> -3.710 (MANUAL) | render 3440 / display 3440, optimal -0.999
+[04:46:28.547] samplers: mip LOD bias -> -3.420 (MANUAL) | render 3440 / display 3440, optimal -0.999
+[04:46:28.570] samplers: mip LOD bias -> -3.070 (MANUAL) | render 3440 / display 3440, optimal -0.999
+[04:46:28.590] samplers: mip LOD bias -> -2.740 (MANUAL) | render 3440 / display 3440, optimal -0.999
+[04:46:28.611] samplers: mip LOD bias -> -2.420 (MANUAL) | render 3440 / display 3440, optimal -0.999
+[04:46:28.632] samplers: mip LOD bias -> -2.160 (MANUAL) | render 3440 / display 3440, optimal -0.999
+[04:46:28.653] samplers: mip LOD bias -> -1.920 (MANUAL) | render 3440 / display 3440, optimal -0.999
+[04:46:28.671] samplers: mip LOD bias -> -1.760 (MANUAL) | render 3440 / display 3440, optimal -0.999
+[04:46:28.691] samplers: mip LOD bias -> -1.580 (MANUAL) | render 3440 / display 3440, optimal -0.999
+[04:46:28.711] samplers: mip LOD bias -> -1.440 (MANUAL) | render 3440 / display 3440, optimal -0.999
+[04:46:28.729] samplers: mip LOD bias -> -1.320 (MANUAL) | render 3440 / display 3440, optimal -0.999
+[04:46:28.749] samplers: mip LOD bias -> -1.190 (MANUAL) | render 3440 / display 3440, optimal -0.999
+[04:46:28.767] samplers: mip LOD bias -> -1.060 (MANUAL) | render 3440 / display 3440, optimal -0.999
+[04:46:28.786] samplers: mip LOD bias -> -0.890 (MANUAL) | render 3440 / display 3440, optimal -0.999
+[04:46:28.806] samplers: mip LOD bias -> -0.720 (MANUAL) | render 3440 / display 3440, optimal -0.999
+[04:46:28.825] samplers: mip LOD bias -> -0.580 (MANUAL) | render 3440 / display 3440, optimal -0.999
+[04:46:28.843] samplers: mip LOD bias -> -0.460 (MANUAL) | render 3440 / display 3440, optimal -0.999
+[04:46:28.862] samplers: mip LOD bias -> -0.350 (MANUAL) | render 3440 / display 3440, optimal -0.999
+[04:46:28.881] samplers: mip LOD bias -> -0.230 (MANUAL) | render 3440 / display 3440, optimal -0.999
+[04:46:28.901] samplers: mip LOD bias -> -0.070 (MANUAL) | render 3440 / display 3440, optimal -0.999
+[04:46:28.919] samplers: mip LOD bias -> +0.000 (MANUAL) | render 3440 / display 3440, optimal -0.999
+[04:46:30.318] --- DLAA 3440x1440 preset K - DLSS 4.0 Transformer
+[04:46:30.318]   captured=120 evaluated=120 delivered=120 | motion dispatched=120 decoded=120 | dropped aged=0 full=0 | pending=0
+[04:46:30.318]   TAA via draw=120 indexed=0 indirect=0   <-- expect all of it in `draw`
+[04:46:30.318]   TAA draws=1.00/frame skipped=120 | composite draws=3.00/frame known=0 unknown=360 larger=0 redirected=0 | upscale delivered=0
+[04:46:30.318]   jitter own=0 fallback=120 unresolved=120 | TAA cbuffers=3/2048 reclaimed=0 | map writes=0 rejected=6505
+[04:46:30.318]   events/frame: draws=11669 maps=211 unmaps=211 | samplers bias=+0.000 substituted=29/frame known=23 clones=18 failures=0 devices=1
+[04:46:30.318]   frame time: mean 19.92 ms worst 24.09 ms over 120 frames | ngx eval: mean 9.64 ms worst 12.38 ms over 120 calls
+[04:46:30.318]   reflex off placement=2 | sleep calls 0.00/frame mean 0.00 ms worst 0.00 ms | events during it 0/frame
+[04:46:30.318]   present window: mean 0.36 ms worst 0.65 ms over 120 presents
+[04:46:30.318]   reflex latency: unavailable - the driver filled none of its 64 frame reports
+[04:46:30.439] overlay: LOD bias -> +0.00
+[04:46:31.534] overlay: enabled -> 0
+[04:46:32.091] overlay: enabled -> 1
+[04:46:32.627] --- DLAA 3440x1440 preset K - DLSS 4.0 Transformer
+[04:46:32.627]   captured=89 evaluated=89 delivered=89 | motion dispatched=89 decoded=89 | dropped aged=0 full=0 | pending=0
+[04:46:32.627]   TAA via draw=120 indexed=0 indirect=0   <-- expect all of it in `draw`
+[04:46:32.627]   TAA draws=1.00/frame skipped=89 | composite draws=3.00/frame known=0 unknown=267 larger=0 redirected=0 | upscale delivered=0
+[04:46:32.627]   jitter own=0 fallback=89 unresolved=120 | TAA cbuffers=3/2048 reclaimed=0 | map writes=0 rejected=6542
+[04:46:32.627]   events/frame: draws=11683 maps=211 unmaps=211 | samplers bias=+0.000 substituted=0/frame known=23 clones=18 failures=0 devices=1
+[04:46:32.627]   frame time: mean 19.24 ms worst 62.53 ms over 120 frames | ngx eval: mean 9.65 ms worst 11.95 ms over 89 calls
+[04:46:32.627]   reflex off placement=2 | sleep calls 0.00/frame mean 0.00 ms worst 0.00 ms | events during it 0/frame
+[04:46:32.627]   present window: mean 1.67 ms worst 42.96 ms over 120 presents
+[04:46:32.627]   reflex latency: unavailable - the driver filled none of its 64 frame reports
+[04:46:32.747] overlay: enabled -> 0
+[04:46:33.590] overlay: enabled -> 1
+[04:46:34.341] overlay: enabled -> 0
+[04:46:34.835] --- DLAA 3440x1440 preset K - DLSS 4.0 Transformer
+[04:46:34.835]   captured=42 evaluated=42 delivered=42 | motion dispatched=42 decoded=42 | dropped aged=0 full=0 | pending=0
+[04:46:34.835]   TAA via draw=120 indexed=0 indirect=0   <-- expect all of it in `draw`
+[04:46:34.835]   TAA draws=1.00/frame skipped=42 | composite draws=3.00/frame known=0 unknown=126 larger=0 redirected=0 | upscale delivered=0
+[04:46:34.835]   jitter own=0 fallback=42 unresolved=120 | TAA cbuffers=3/2048 reclaimed=0 | map writes=0 rejected=6648
+[04:46:34.835]   events/frame: draws=11638 maps=211 unmaps=211 | samplers bias=+0.000 substituted=0/frame known=23 clones=18 failures=0 devices=1
+[04:46:34.835]   frame time: mean 18.40 ms worst 61.00 ms over 120 frames | ngx eval: mean 9.89 ms worst 12.44 ms over 42 calls
+[04:46:34.835]   reflex off placement=2 | sleep calls 0.00/frame mean 0.00 ms worst 0.00 ms | events during it 0/frame
+[04:46:34.835]   present window: mean 1.89 ms worst 43.93 ms over 120 presents
+[04:46:34.835]   reflex latency: unavailable - the driver filled none of its 64 frame reports
+[04:46:35.182] overlay: enabled -> 1
+[04:46:36.371] overlay: optimal LOD bias -> 1
+[04:46:36.378] samplers: mip LOD bias -> -0.999 (optimal) | render 3440 / display 3440, optimal -0.999
+[04:46:37.145] --- DLAA 3440x1440 preset K - DLSS 4.0 Transformer
+[04:46:37.145]   captured=102 evaluated=102 delivered=102 | motion dispatched=102 decoded=102 | dropped aged=0 full=0 | pending=0
+[04:46:37.145]   TAA via draw=120 indexed=0 indirect=0   <-- expect all of it in `draw`
+[04:46:37.145]   TAA draws=1.00/frame skipped=102 | composite draws=3.00/frame known=0 unknown=306 larger=0 redirected=0 | upscale delivered=0
+[04:46:37.145]   jitter own=0 fallback=102 unresolved=120 | TAA cbuffers=3/2048 reclaimed=0 | map writes=0 rejected=6454
+[04:46:37.145]   events/frame: draws=11735 maps=211 unmaps=211 | samplers bias=-0.999 substituted=25/frame known=23 clones=18 failures=0 devices=1
+[04:46:37.145]   frame time: mean 19.24 ms worst 63.03 ms over 120 frames | ngx eval: mean 9.71 ms worst 12.13 ms over 102 calls
+[04:46:37.145]   reflex off placement=2 | sleep calls 0.00/frame mean 0.00 ms worst 0.00 ms | events during it 0/frame
+[04:46:37.145]   present window: mean 1.12 ms worst 42.65 ms over 120 presents
+[04:46:37.145]   reflex latency: unavailable - the driver filled none of its 64 frame reports
+[04:46:39.029] overlay: reflex -> 2 (On + boost)
+[04:46:39.052] reflex: low latency on + boost
+[04:46:39.446] --- DLAA 3440x1440 preset K - DLSS 4.0 Transformer
+[04:46:39.446]   captured=120 evaluated=120 delivered=120 | motion dispatched=120 decoded=120 | dropped aged=0 full=0 | pending=0
+[04:46:39.446]   TAA via draw=120 indexed=0 indirect=0   <-- expect all of it in `draw`
+[04:46:39.446]   TAA draws=1.00/frame skipped=120 | composite draws=3.00/frame known=0 unknown=360 larger=0 redirected=0 | upscale delivered=0
+[04:46:39.446]   jitter own=0 fallback=120 unresolved=120 | TAA cbuffers=3/2048 reclaimed=0 | map writes=0 rejected=6530
+[04:46:39.446]   events/frame: draws=11668 maps=208 unmaps=208 | samplers bias=-0.999 substituted=74/frame known=23 clones=18 failures=0 devices=1
+[04:46:39.446]   frame time: mean 19.18 ms worst 66.09 ms over 120 frames | ngx eval: mean 9.46 ms worst 12.55 ms over 120 calls
+[04:46:39.446]   reflex on+boost placement=2  <== MODE CHANGED THIS INTERVAL, not comparable | sleep calls 0.20/frame mean 1.96 ms worst 4.17 ms | events during it 0/frame
+[04:46:39.446]   present window: mean 0.70 ms worst 43.23 ms over 120 presents
+[04:46:39.446]   reflex latency: unavailable - the driver filled none of its 64 frame reports
+[04:46:41.437] --- DLAA 3440x1440 preset K - DLSS 4.0 Transformer
+[04:46:41.437]   captured=120 evaluated=120 delivered=120 | motion dispatched=120 decoded=120 | dropped aged=0 full=0 | pending=0
+[04:46:41.437]   TAA via draw=120 indexed=0 indirect=0   <-- expect all of it in `draw`
+[04:46:41.437]   TAA draws=1.00/frame skipped=120 | composite draws=3.00/frame known=0 unknown=360 larger=0 redirected=0 | upscale delivered=0
+[04:46:41.437]   jitter own=0 fallback=120 unresolved=120 | TAA cbuffers=3/2048 reclaimed=0 | map writes=0 rejected=6532
+[04:46:41.437]   events/frame: draws=11736 maps=205 unmaps=205 | samplers bias=-0.999 substituted=74/frame known=23 clones=18 failures=0 devices=1
+[04:46:41.437]   frame time: mean 16.59 ms worst 19.31 ms over 120 frames | ngx eval: mean 7.11 ms worst 8.80 ms over 120 calls
+[04:46:41.437]   reflex on+boost placement=2 | sleep calls 1.00/frame mean 3.57 ms worst 5.98 ms | events during it 0/frame
+[04:46:41.437]   present window: mean 0.20 ms worst 0.26 ms over 120 presents
+[04:46:41.437]   reflex latency: unavailable - the driver filled none of its 64 frame reports
+[04:46:43.453] --- DLAA 3440x1440 preset K - DLSS 4.0 Transformer
+[04:46:43.453]   captured=120 evaluated=120 delivered=120 | motion dispatched=120 decoded=120 | dropped aged=0 full=0 | pending=0
+[04:46:43.453]   TAA via draw=120 indexed=0 indirect=0   <-- expect all of it in `draw`
+[04:46:43.453]   TAA draws=1.00/frame skipped=120 | composite draws=3.00/frame known=0 unknown=360 larger=0 redirected=0 | upscale delivered=0
+[04:46:43.453]   jitter own=0 fallback=120 unresolved=120 | TAA cbuffers=3/2048 reclaimed=0 | map writes=0 rejected=6454
+[04:46:43.453]   events/frame: draws=12006 maps=204 unmaps=204 | samplers bias=-0.999 substituted=75/frame known=23 clones=18 failures=0 devices=1
+[04:46:43.453]   frame time: mean 16.80 ms worst 18.67 ms over 120 frames | ngx eval: mean 6.89 ms worst 8.03 ms over 120 calls
+[04:46:43.453]   reflex on+boost placement=2 | sleep calls 1.00/frame mean 4.01 ms worst 5.42 ms | events during it 0/frame
+[04:46:43.453]   present window: mean 0.20 ms worst 0.26 ms over 120 presents
+[04:46:43.453]   reflex latency: unavailable - the driver filled none of its 64 frame reports
+[04:46:45.463] --- DLAA 3440x1440 preset K - DLSS 4.0 Transformer
+[04:46:45.463]   captured=120 evaluated=120 delivered=120 | motion dispatched=120 decoded=120 | dropped aged=0 full=0 | pending=0
+[04:46:45.464]   TAA via draw=120 indexed=0 indirect=0   <-- expect all of it in `draw`
+[04:46:45.464]   TAA draws=1.00/frame skipped=120 | composite draws=3.00/frame known=0 unknown=360 larger=0 redirected=0 | upscale delivered=0
+[04:46:45.464]   jitter own=0 fallback=120 unresolved=120 | TAA cbuffers=3/2048 reclaimed=0 | map writes=0 rejected=6477
+[04:46:45.464]   events/frame: draws=11924 maps=204 unmaps=204 | samplers bias=-0.999 substituted=74/frame known=23 clones=18 failures=0 devices=1
+[04:46:45.464]   frame time: mean 16.75 ms worst 19.81 ms over 120 frames | ngx eval: mean 6.82 ms worst 8.97 ms over 120 calls
+[04:46:45.464]   reflex on+boost placement=2 | sleep calls 1.00/frame mean 4.00 ms worst 5.83 ms | events during it 0/frame
+[04:46:45.464]   present window: mean 0.20 ms worst 0.32 ms over 120 presents
+[04:46:45.464]   reflex latency: unavailable - the driver filled none of its 64 frame reports
+[04:46:47.185] overlay: reflex -> 0 (Off)
+[04:46:47.198] reflex: low latency off
+[04:46:47.503] --- DLAA 3440x1440 preset K - DLSS 4.0 Transformer
+[04:46:47.503]   captured=120 evaluated=120 delivered=120 | motion dispatched=120 decoded=120 | dropped aged=0 full=0 | pending=0
+[04:46:47.503]   TAA via draw=120 indexed=0 indirect=0   <-- expect all of it in `draw`
+[04:46:47.503]   TAA draws=1.00/frame skipped=120 | composite draws=3.00/frame known=0 unknown=360 larger=0 redirected=0 | upscale delivered=0
+[04:46:47.503]   jitter own=0 fallback=120 unresolved=120 | TAA cbuffers=3/2048 reclaimed=0 | map writes=0 rejected=6509
+[04:46:47.503]   events/frame: draws=12007 maps=204 unmaps=204 | samplers bias=-0.999 substituted=75/frame known=23 clones=18 failures=0 devices=1
+[04:46:47.503]   frame time: mean 17.00 ms worst 55.74 ms over 120 frames | ngx eval: mean 6.76 ms worst 8.63 ms over 120 calls
+[04:46:47.503]   reflex off placement=2  <== MODE CHANGED THIS INTERVAL, not comparable | sleep calls 0.83/frame mean 4.06 ms worst 5.89 ms | events during it 0/frame
+[04:46:47.503]   present window: mean 0.66 ms worst 42.04 ms over 120 presents
+[04:46:47.503]   reflex latency: unavailable - the driver filled none of its 64 frame reports
+[04:46:49.613] --- DLAA 3440x1440 preset K - DLSS 4.0 Transformer
+[04:46:49.613]   captured=120 evaluated=120 delivered=120 | motion dispatched=120 decoded=120 | dropped aged=0 full=0 | pending=0
+[04:46:49.613]   TAA via draw=120 indexed=0 indirect=0   <-- expect all of it in `draw`
+[04:46:49.613]   TAA draws=1.00/frame skipped=120 | composite draws=3.00/frame known=0 unknown=360 larger=0 redirected=0 | upscale delivered=0
+[04:46:49.613]   jitter own=0 fallback=120 unresolved=120 | TAA cbuffers=3/2048 reclaimed=0 | map writes=0 rejected=6499
+[04:46:49.613]   events/frame: draws=11944 maps=204 unmaps=204 | samplers bias=-0.999 substituted=75/frame known=23 clones=18 failures=0 devices=1
+[04:46:49.613]   frame time: mean 17.58 ms worst 20.94 ms over 120 frames | ngx eval: mean 8.15 ms worst 11.27 ms over 120 calls
+[04:46:49.613]   reflex off placement=2 | sleep calls 0.00/frame mean 0.00 ms worst 0.00 ms | events during it 0/frame
+[04:46:49.613]   present window: mean 0.42 ms worst 1.06 ms over 120 presents
+[04:46:49.613]   reflex latency: unavailable - the driver filled none of its 64 frame reports
+[04:46:51.955] --- DLAA 3440x1440 preset K - DLSS 4.0 Transformer
+[04:46:51.955]   captured=120 evaluated=120 delivered=120 | motion dispatched=120 decoded=120 | dropped aged=0 full=0 | pending=0
+[04:46:51.955]   TAA via draw=120 indexed=0 indirect=0   <-- expect all of it in `draw`
+[04:46:51.955]   TAA draws=1.00/frame skipped=120 | composite draws=3.00/frame known=0 unknown=360 larger=0 redirected=0 | upscale delivered=0
+[04:46:51.955]   jitter own=0 fallback=120 unresolved=120 | TAA cbuffers=3/2048 reclaimed=0 | map writes=0 rejected=8485
+[04:46:51.955]   events/frame: draws=11691 maps=229 unmaps=229 | samplers bias=-0.999 substituted=75/frame known=23 clones=18 failures=0 devices=1
+[04:46:51.955]   frame time: mean 19.51 ms worst 22.79 ms over 120 frames | ngx eval: mean 9.37 ms worst 12.22 ms over 120 calls
+[04:46:51.955]   reflex off placement=2 | sleep calls 0.00/frame mean 0.00 ms worst 0.00 ms | events during it 0/frame
+[04:46:51.955]   present window: mean 0.36 ms worst 0.55 ms over 120 presents
+[04:46:51.955]   reflex latency: unavailable - the driver filled none of its 64 frame reports
+[04:46:54.267] --- DLAA 3440x1440 preset K - DLSS 4.0 Transformer
+[04:46:54.267]   captured=120 evaluated=120 delivered=120 | motion dispatched=120 decoded=120 | dropped aged=0 full=0 | pending=0
+[04:46:54.267]   TAA via draw=120 indexed=0 indirect=0   <-- expect all of it in `draw`
+[04:46:54.267]   TAA draws=1.00/frame skipped=120 | composite draws=3.00/frame known=0 unknown=360 larger=0 redirected=0 | upscale delivered=0
+[04:46:54.267]   jitter own=0 fallback=120 unresolved=120 | TAA cbuffers=3/2048 reclaimed=0 | map writes=0 rejected=12240
+[04:46:54.267]   events/frame: draws=9577 maps=273 unmaps=273 | samplers bias=-0.999 substituted=75/frame known=23 clones=18 failures=0 devices=1
+[04:46:54.267]   frame time: mean 19.27 ms worst 21.66 ms over 120 frames | ngx eval: mean 7.19 ms worst 8.91 ms over 120 calls
+[04:46:54.267]   reflex off placement=2 | sleep calls 0.00/frame mean 0.00 ms worst 0.00 ms | events during it 0/frame
+[04:46:54.267]   present window: mean 0.36 ms worst 0.58 ms over 120 presents
+[04:46:54.267]   reflex latency: unavailable - the driver filled none of its 64 frame reports
+[04:46:56.316] --- DLAA 3440x1440 preset K - DLSS 4.0 Transformer
+[04:46:56.316]   captured=24 evaluated=24 delivered=24 | motion dispatched=24 decoded=24 | dropped aged=0 full=0 | pending=0
+[04:46:56.316]   TAA via draw=24 indexed=0 indirect=0   <-- expect all of it in `draw`
+[04:46:56.316]   TAA draws=0.20/frame skipped=24 | composite draws=2.20/frame known=0 unknown=264 larger=0 redirected=0 | upscale delivered=0
+[04:46:56.316]   jitter own=0 fallback=24 unresolved=24 | TAA cbuffers=3/2048 reclaimed=0 | map writes=0 rejected=3233
+[04:46:56.316]   events/frame: draws=2170 maps=104 unmaps=104 | samplers bias=-0.999 substituted=40/frame known=23 clones=18 failures=0 devices=1
+[04:46:56.317]   frame time: mean 17.08 ms worst 19.52 ms over 120 frames | ngx eval: mean 6.87 ms worst 7.93 ms over 24 calls
+[04:46:56.317]   reflex off placement=2 | sleep calls 0.00/frame mean 0.00 ms worst 0.00 ms | events during it 0/frame
+[04:46:56.317]   present window: mean 0.18 ms worst 0.95 ms over 120 presents
+[04:46:56.317]   reflex latency: unavailable - the driver filled none of its 64 frame reports
+[04:46:58.316] --- DLAA 3440x1440 preset K - DLSS 4.0 Transformer
+[04:46:58.316]   captured=0 evaluated=0 delivered=0 | motion dispatched=0 decoded=0 | dropped aged=0 full=0 | pending=0
+[04:46:58.316]   TAA via draw=0 indexed=0 indirect=0   <-- expect all of it in `draw`
+[04:46:58.316]   TAA draws=0.00/frame skipped=0 | composite draws=2.00/frame known=0 unknown=240 larger=0 redirected=0 | upscale delivered=0
+[04:46:58.316]   jitter own=0 fallback=0 unresolved=0 | TAA cbuffers=3/2048 reclaimed=0 | map writes=0 rejected=1117
+[04:46:58.316]   events/frame: draws=172 maps=65 unmaps=65 | samplers bias=-0.999 substituted=31/frame known=23 clones=18 failures=0 devices=1
+[04:46:58.316]   frame time: mean 16.67 ms worst 16.68 ms over 120 frames | ngx eval: mean 0.00 ms worst 0.00 ms over 0 calls
+[04:46:58.316]   reflex off placement=2 | sleep calls 0.00/frame mean 0.00 ms worst 0.00 ms | events during it 0/frame
+[04:46:58.316]   present window: mean 0.12 ms worst 0.17 ms over 120 presents
+[04:46:58.316]   reflex latency: unavailable - the driver filled none of its 64 frame reports
+[04:47:00.322] --- DLAA 3440x1440 preset K - DLSS 4.0 Transformer
+[04:47:00.322]   captured=0 evaluated=0 delivered=0 | motion dispatched=0 decoded=0 | dropped aged=0 full=0 | pending=0
+[04:47:00.322]   TAA via draw=0 indexed=0 indirect=0   <-- expect all of it in `draw`
+[04:47:00.322]   TAA draws=0.00/frame skipped=0 | composite draws=2.00/frame known=0 unknown=240 larger=0 redirected=0 | upscale delivered=0
+[04:47:00.322]   jitter own=0 fallback=0 unresolved=0 | TAA cbuffers=3/2048 reclaimed=0 | map writes=0 rejected=1115
+[04:47:00.322]   events/frame: draws=179 maps=65 unmaps=65 | samplers bias=-0.999 substituted=31/frame known=23 clones=18 failures=0 devices=1
+[04:47:00.322]   frame time: mean 16.72 ms worst 23.21 ms over 120 frames | ngx eval: mean 0.00 ms worst 0.00 ms over 0 calls
+[04:47:00.322]   reflex off placement=2 | sleep calls 0.00/frame mean 0.00 ms worst 0.00 ms | events during it 0/frame
+[04:47:00.322]   present window: mean 0.11 ms worst 0.17 ms over 120 presents
+[04:47:00.322]   reflex latency: unavailable - the driver filled none of its 64 frame reports
+[04:47:02.323] --- DLAA 3440x1440 preset K - DLSS 4.0 Transformer
+[04:47:02.323]   captured=0 evaluated=0 delivered=0 | motion dispatched=0 decoded=0 | dropped aged=0 full=0 | pending=0
+[04:47:02.323]   TAA via draw=0 indexed=0 indirect=0   <-- expect all of it in `draw`
+[04:47:02.323]   TAA draws=0.00/frame skipped=0 | composite draws=2.00/frame known=0 unknown=240 larger=0 redirected=0 | upscale delivered=0
+[04:47:02.323]   jitter own=0 fallback=0 unresolved=0 | TAA cbuffers=3/2048 reclaimed=0 | map writes=0 rejected=1053
+[04:47:02.323]   events/frame: draws=214 maps=65 unmaps=65 | samplers bias=-0.999 substituted=31/frame known=23 clones=18 failures=0 devices=1
+[04:47:02.323]   frame time: mean 16.67 ms worst 16.67 ms over 120 frames | ngx eval: mean 0.00 ms worst 0.00 ms over 0 calls
+[04:47:02.323]   reflex off placement=2 | sleep calls 0.00/frame mean 0.00 ms worst 0.00 ms | events during it 0/frame
+[04:47:02.323]   present window: mean 0.12 ms worst 0.20 ms over 120 presents
+[04:47:02.323]   reflex latency: unavailable - the driver filled none of its 64 frame reports
+[04:47:04.323] --- DLAA 3440x1440 preset K - DLSS 4.0 Transformer
+[04:47:04.323]   captured=0 evaluated=0 delivered=0 | motion dispatched=0 decoded=0 | dropped aged=0 full=0 | pending=0
+[04:47:04.323]   TAA via draw=0 indexed=0 indirect=0   <-- expect all of it in `draw`
+[04:47:04.323]   TAA draws=0.00/frame skipped=0 | composite draws=2.00/frame known=0 unknown=240 larger=0 redirected=0 | upscale delivered=0
+[04:47:04.323]   jitter own=0 fallback=0 unresolved=0 | TAA cbuffers=3/2048 reclaimed=0 | map writes=0 rejected=1011
+[04:47:04.323]   events/frame: draws=213 maps=64 unmaps=64 | samplers bias=-0.999 substituted=31/frame known=23 clones=18 failures=0 devices=1
+[04:47:04.323]   frame time: mean 16.67 ms worst 16.67 ms over 120 frames | ngx eval: mean 0.00 ms worst 0.00 ms over 0 calls
+[04:47:04.323]   reflex off placement=2 | sleep calls 0.00/frame mean 0.00 ms worst 0.00 ms | events during it 0/frame
+[04:47:04.323]   present window: mean 0.11 ms worst 0.13 ms over 120 presents
+[04:47:04.323]   reflex latency: unavailable - the driver filled none of its 64 frame reports
+[04:47:06.323] --- DLAA 3440x1440 preset K - DLSS 4.0 Transformer
+[04:47:06.323]   captured=0 evaluated=0 delivered=0 | motion dispatched=0 decoded=0 | dropped aged=0 full=0 | pending=0
+[04:47:06.323]   TAA via draw=0 indexed=0 indirect=0   <-- expect all of it in `draw`
+[04:47:06.323]   TAA draws=0.00/frame skipped=0 | composite draws=2.00/frame known=0 unknown=240 larger=0 redirected=0 | upscale delivered=0
+[04:47:06.323]   jitter own=0 fallback=0 unresolved=0 | TAA cbuffers=3/2048 reclaimed=0 | map writes=0 rejected=1252
+[04:47:06.323]   events/frame: draws=215 maps=64 unmaps=64 | samplers bias=-0.999 substituted=31/frame known=23 clones=18 failures=0 devices=1
+[04:47:06.323]   frame time: mean 16.67 ms worst 16.67 ms over 120 frames | ngx eval: mean 0.00 ms worst 0.00 ms over 0 calls
+[04:47:06.323]   reflex off placement=2 | sleep calls 0.00/frame mean 0.00 ms worst 0.00 ms | events during it 0/frame
+[04:47:06.323]   present window: mean 0.11 ms worst 0.24 ms over 120 presents
+[04:47:06.323]   reflex latency: unavailable - the driver filled none of its 64 frame reports
+[04:47:08.323] --- DLAA 3440x1440 preset K - DLSS 4.0 Transformer
+[04:47:08.323]   captured=0 evaluated=0 delivered=0 | motion dispatched=0 decoded=0 | dropped aged=0 full=0 | pending=0
+[04:47:08.323]   TAA via draw=0 indexed=0 indirect=0   <-- expect all of it in `draw`
+[04:47:08.323]   TAA draws=0.00/frame skipped=0 | composite draws=2.00/frame known=0 unknown=240 larger=0 redirected=0 | upscale delivered=0
+[04:47:08.323]   jitter own=0 fallback=0 unresolved=0 | TAA cbuffers=3/2048 reclaimed=0 | map writes=0 rejected=1323
+[04:47:08.323]   events/frame: draws=215 maps=64 unmaps=64 | samplers bias=-0.999 substituted=31/frame known=23 clones=18 failures=0 devices=1
+[04:47:08.323]   frame time: mean 16.67 ms worst 16.67 ms over 120 frames | ngx eval: mean 0.00 ms worst 0.00 ms over 0 calls
+[04:47:08.323]   reflex off placement=2 | sleep calls 0.00/frame mean 0.00 ms worst 0.00 ms | events during it 0/frame
+[04:47:08.323]   present window: mean 0.11 ms worst 0.14 ms over 120 presents
+[04:47:08.323]   reflex latency: unavailable - the driver filled none of its 64 frame reports
+[04:47:10.322] --- DLAA 3440x1440 preset K - DLSS 4.0 Transformer
+[04:47:10.322]   captured=0 evaluated=0 delivered=0 | motion dispatched=0 decoded=0 | dropped aged=0 full=0 | pending=0
+[04:47:10.322]   TAA via draw=0 indexed=0 indirect=0   <-- expect all of it in `draw`
+[04:47:10.322]   TAA draws=0.00/frame skipped=0 | composite draws=2.00/frame known=0 unknown=240 larger=0 redirected=0 | upscale delivered=0
+[04:47:10.322]   jitter own=0 fallback=0 unresolved=0 | TAA cbuffers=3/2048 reclaimed=0 | map writes=0 rejected=1549
+[04:47:10.322]   events/frame: draws=216 maps=65 unmaps=65 | samplers bias=-0.999 substituted=31/frame known=23 clones=18 failures=0 devices=1
+[04:47:10.322]   frame time: mean 16.67 ms worst 16.67 ms over 120 frames | ngx eval: mean 0.00 ms worst 0.00 ms over 0 calls
+[04:47:10.322]   reflex off placement=2 | sleep calls 0.00/frame mean 0.00 ms worst 0.00 ms | events during it 0/frame
+[04:47:10.322]   present window: mean 0.11 ms worst 0.24 ms over 120 presents
+[04:47:10.322]   reflex latency: unavailable - the driver filled none of its 64 frame reports
+[04:47:12.323] --- DLAA 3440x1440 preset K - DLSS 4.0 Transformer
+[04:47:12.323]   captured=0 evaluated=0 delivered=0 | motion dispatched=0 decoded=0 | dropped aged=0 full=0 | pending=0
+[04:47:12.323]   TAA via draw=0 indexed=0 indirect=0   <-- expect all of it in `draw`
+[04:47:12.323]   TAA draws=0.00/frame skipped=0 | composite draws=2.00/frame known=0 unknown=240 larger=0 redirected=0 | upscale delivered=0
+[04:47:12.323]   jitter own=0 fallback=0 unresolved=0 | TAA cbuffers=3/2048 reclaimed=0 | map writes=0 rejected=1809
+[04:47:12.323]   events/frame: draws=216 maps=66 unmaps=66 | samplers bias=-0.999 substituted=31/frame known=23 clones=18 failures=0 devices=1
+[04:47:12.323]   frame time: mean 16.67 ms worst 16.67 ms over 120 frames | ngx eval: mean 0.00 ms worst 0.00 ms over 0 calls
+[04:47:12.323]   reflex off placement=2 | sleep calls 0.00/frame mean 0.00 ms worst 0.00 ms | events during it 0/frame
+[04:47:12.323]   present window: mean 0.11 ms worst 0.22 ms over 120 presents
+[04:47:12.323]   reflex latency: unavailable - the driver filled none of its 64 frame reports
+[04:47:14.323] --- DLAA 3440x1440 preset K - DLSS 4.0 Transformer
+[04:47:14.323]   captured=0 evaluated=0 delivered=0 | motion dispatched=0 decoded=0 | dropped aged=0 full=0 | pending=0
+[04:47:14.323]   TAA via draw=0 indexed=0 indirect=0   <-- expect all of it in `draw`
+[04:47:14.323]   TAA draws=0.00/frame skipped=0 | composite draws=2.00/frame known=0 unknown=240 larger=0 redirected=0 | upscale delivered=0
+[04:47:14.323]   jitter own=0 fallback=0 unresolved=0 | TAA cbuffers=3/2048 reclaimed=0 | map writes=0 rejected=1456
+[04:47:14.323]   events/frame: draws=216 maps=65 unmaps=65 | samplers bias=-0.999 substituted=31/frame known=23 clones=18 failures=0 devices=1
+[04:47:14.323]   frame time: mean 16.67 ms worst 16.67 ms over 120 frames | ngx eval: mean 0.00 ms worst 0.00 ms over 0 calls
+[04:47:14.323]   reflex off placement=2 | sleep calls 0.00/frame mean 0.00 ms worst 0.00 ms | events during it 0/frame
+[04:47:14.323]   present window: mean 0.11 ms worst 0.13 ms over 120 presents
+[04:47:14.323]   reflex latency: unavailable - the driver filled none of its 64 frame reports
+[04:47:16.322] --- DLAA 3440x1440 preset K - DLSS 4.0 Transformer
+[04:47:16.322]   captured=0 evaluated=0 delivered=0 | motion dispatched=0 decoded=0 | dropped aged=0 full=0 | pending=0
+[04:47:16.322]   TAA via draw=0 indexed=0 indirect=0   <-- expect all of it in `draw`
+[04:47:16.322]   TAA draws=0.00/frame skipped=0 | composite draws=2.00/frame known=0 unknown=240 larger=0 redirected=0 | upscale delivered=0
+[04:47:16.322]   jitter own=0 fallback=0 unresolved=0 | TAA cbuffers=3/2048 reclaimed=0 | map writes=0 rejected=1379
+[04:47:16.322]   events/frame: draws=216 maps=64 unmaps=64 | samplers bias=-0.999 substituted=31/frame known=23 clones=18 failures=0 devices=1
+[04:47:16.322]   frame time: mean 16.67 ms worst 16.67 ms over 120 frames | ngx eval: mean 0.00 ms worst 0.00 ms over 0 calls
+[04:47:16.322]   reflex off placement=2 | sleep calls 0.00/frame mean 0.00 ms worst 0.00 ms | events during it 0/frame
+[04:47:16.322]   present window: mean 0.11 ms worst 0.17 ms over 120 presents
+[04:47:16.322]   reflex latency: unavailable - the driver filled none of its 64 frame reports
+[04:47:18.323] --- DLAA 3440x1440 preset K - DLSS 4.0 Transformer
+[04:47:18.323]   captured=0 evaluated=0 delivered=0 | motion dispatched=0 decoded=0 | dropped aged=0 full=0 | pending=0
+[04:47:18.323]   TAA via draw=0 indexed=0 indirect=0   <-- expect all of it in `draw`
+[04:47:18.323]   TAA draws=0.00/frame skipped=0 | composite draws=2.00/frame known=0 unknown=240 larger=0 redirected=0 | upscale delivered=0
+[04:47:18.323]   jitter own=0 fallback=0 unresolved=0 | TAA cbuffers=3/2048 reclaimed=0 | map writes=0 rejected=1376
+[04:47:18.323]   events/frame: draws=214 maps=64 unmaps=64 | samplers bias=-0.999 substituted=31/frame known=23 clones=18 failures=0 devices=1
+[04:47:18.323]   frame time: mean 16.67 ms worst 16.68 ms over 120 frames | ngx eval: mean 0.00 ms worst 0.00 ms over 0 calls
+[04:47:18.323]   reflex off placement=2 | sleep calls 0.00/frame mean 0.00 ms worst 0.00 ms | events during it 0/frame
+[04:47:18.323]   present window: mean 0.11 ms worst 0.13 ms over 120 presents
+[04:47:18.323]   reflex latency: unavailable - the driver filled none of its 64 frame reports
+[04:47:19.230] copy: source is NOT a TAA output, 1720x720 -> target 1720x720 | no scaling - not redirected
+[04:47:20.330] --- DLAA 3440x1440 preset K - DLSS 4.0 Transformer
+[04:47:20.330]   captured=0 evaluated=0 delivered=0 | motion dispatched=0 decoded=0 | dropped aged=0 full=0 | pending=0
+[04:47:20.330]   TAA via draw=0 indexed=0 indirect=0   <-- expect all of it in `draw`
+[04:47:20.330]   TAA draws=0.00/frame skipped=0 | composite draws=2.00/frame known=0 unknown=240 larger=0 redirected=0 | upscale delivered=0
+[04:47:20.330]   jitter own=0 fallback=0 unresolved=0 | TAA cbuffers=3/2048 reclaimed=0 | map writes=0 rejected=1543
+[04:47:20.330]   events/frame: draws=218 maps=66 unmaps=66 | samplers bias=-0.999 substituted=32/frame known=23 clones=18 failures=0 devices=1
+[04:47:20.330]   frame time: mean 16.72 ms worst 23.60 ms over 120 frames | ngx eval: mean 0.00 ms worst 0.00 ms over 0 calls
+[04:47:20.330]   reflex off placement=2 | sleep calls 0.00/frame mean 0.00 ms worst 0.00 ms | events during it 0/frame
+[04:47:20.330]   present window: mean 0.11 ms worst 0.16 ms over 120 presents
+[04:47:20.330]   reflex latency: unavailable - the driver filled none of its 64 frame reports
+[04:47:22.379] --- DLAA 3440x1440 preset K - DLSS 4.0 Transformer
+[04:47:22.379]   captured=0 evaluated=0 delivered=0 | motion dispatched=0 decoded=0 | dropped aged=0 full=0 | pending=0
+[04:47:22.379]   TAA via draw=0 indexed=0 indirect=0   <-- expect all of it in `draw`
+[04:47:22.379]   TAA draws=0.00/frame skipped=0 | composite draws=2.00/frame known=0 unknown=240 larger=0 redirected=0 | upscale delivered=0
+[04:47:22.379]   jitter own=0 fallback=0 unresolved=0 | TAA cbuffers=3/2048 reclaimed=0 | map writes=0 rejected=1762
+[04:47:22.379]   events/frame: draws=218 maps=68 unmaps=68 | samplers bias=-0.999 substituted=32/frame known=23 clones=18 failures=0 devices=1
+[04:47:22.379]   frame time: mean 17.08 ms worst 41.84 ms over 120 frames | ngx eval: mean 0.00 ms worst 0.00 ms over 0 calls
+[04:47:22.379]   reflex off placement=2 | sleep calls 0.00/frame mean 0.00 ms worst 0.00 ms | events during it 0/frame
+[04:47:22.379]   present window: mean 0.11 ms worst 0.19 ms over 120 presents
+[04:47:22.379]   reflex latency: unavailable - the driver filled none of its 64 frame reports
+[04:47:24.379] --- DLAA 3440x1440 preset K - DLSS 4.0 Transformer
+[04:47:24.379]   captured=0 evaluated=0 delivered=0 | motion dispatched=0 decoded=0 | dropped aged=0 full=0 | pending=0
+[04:47:24.379]   TAA via draw=0 indexed=0 indirect=0   <-- expect all of it in `draw`
+[04:47:24.379]   TAA draws=0.00/frame skipped=0 | composite draws=2.00/frame known=0 unknown=240 larger=0 redirected=0 | upscale delivered=0
+[04:47:24.379]   jitter own=0 fallback=0 unresolved=0 | TAA cbuffers=3/2048 reclaimed=0 | map writes=0 rejected=1301
+[04:47:24.379]   events/frame: draws=215 maps=66 unmaps=66 | samplers bias=-0.999 substituted=32/frame known=23 clones=18 failures=0 devices=1
+[04:47:24.379]   frame time: mean 16.67 ms worst 16.68 ms over 120 frames | ngx eval: mean 0.00 ms worst 0.00 ms over 0 calls
+[04:47:24.379]   reflex off placement=2 | sleep calls 0.00/frame mean 0.00 ms worst 0.00 ms | events during it 0/frame
+[04:47:24.380]   present window: mean 0.11 ms worst 0.17 ms over 120 presents
+[04:47:24.380]   reflex latency: unavailable - the driver filled none of its 64 frame reports
+[04:47:26.076] capture: zero motion texture ready 1720x720 (Phase 3 step 1: no motion vectors)
+[04:47:26.076] capture: snapshot slot ready 1720x720 colour=24 depth=R32_FLOAT (written by the compose pass)
+[04:47:26.076] capture: motion slot ready 1720x720 packed=34 -> R16G16_FLOAT
+[04:47:26.076] capture: TAA output #1 is a new target (1720x720) - 1 distinct known
+[04:47:26.125] dlss: feature created - DLAA 1720x720 preset K - DLSS 4.0 Transformer (flags 0xA)
+[04:47:26.125] dlss: subrect 1720x720 @0,0 | colour 1720x720/24 depth 1720x720/41 motion 1720x720/34
+[04:47:26.153] capture: snapshot slot ready 1720x720 colour=24 depth=R32_FLOAT (written by the compose pass)
+[04:47:26.153] capture: motion slot ready 1720x720 packed=34 -> R16G16_FLOAT
+[04:47:26.182] capture: snapshot slot ready 1720x720 colour=24 depth=R32_FLOAT (written by the compose pass)
+[04:47:26.183] capture: motion slot ready 1720x720 packed=34 -> R16G16_FLOAT
+[04:47:26.418] --- DLAA 1720x720 preset K - DLSS 4.0 Transformer
+[04:47:26.418]   captured=18 evaluated=18 delivered=18 | motion dispatched=18 decoded=18 | dropped aged=0 full=0 | pending=0
+[04:47:26.418]   TAA via draw=18 indexed=0 indirect=0   <-- expect all of it in `draw`
+[04:47:26.418]   TAA draws=0.15/frame skipped=18 | composite draws=2.16/frame known=0 unknown=259 larger=0 redirected=0 | upscale delivered=0
+[04:47:26.418]   jitter own=0 fallback=18 unresolved=18 | TAA cbuffers=3/2048 reclaimed=0 | map writes=0 rejected=2511
+[04:47:26.418]   events/frame: draws=1713 maps=92 unmaps=92 | samplers bias=-0.999 substituted=38/frame known=23 clones=18 failures=0 devices=1
+[04:47:26.418]   frame time: mean 16.99 ms worst 60.20 ms over 120 frames | ngx eval: mean 3.25 ms worst 5.85 ms over 18 calls
+[04:47:26.418]   reflex off placement=2 | sleep calls 0.00/frame mean 0.00 ms worst 0.00 ms | events during it 0/frame
+[04:47:26.418]   present window: mean 0.24 ms worst 3.34 ms over 120 presents
+[04:47:26.418]   reflex latency: unavailable - the driver filled none of its 64 frame reports
+[04:47:28.039] --- DLAA 1720x720 preset K - DLSS 4.0 Transformer
+[04:47:28.039]   captured=120 evaluated=120 delivered=120 | motion dispatched=120 decoded=120 | dropped aged=0 full=0 | pending=0
+[04:47:28.039]   TAA via draw=120 indexed=0 indirect=0   <-- expect all of it in `draw`
+[04:47:28.039]   TAA draws=1.00/frame skipped=120 | composite draws=3.00/frame known=0 unknown=360 larger=0 redirected=0 | upscale delivered=0
+[04:47:28.039]   jitter own=0 fallback=120 unresolved=120 | TAA cbuffers=3/2048 reclaimed=0 | map writes=0 rejected=11621
+[04:47:28.039]   events/frame: draws=10760 maps=260 unmaps=260 | samplers bias=-0.999 substituted=76/frame known=23 clones=18 failures=0 devices=1
+[04:47:28.039]   frame time: mean 13.51 ms worst 23.69 ms over 120 frames | ngx eval: mean 3.97 ms worst 9.24 ms over 120 calls
+[04:47:28.039]   reflex off placement=2 | sleep calls 0.00/frame mean 0.00 ms worst 0.00 ms | events during it 0/frame
+[04:47:28.039]   present window: mean 0.29 ms worst 0.94 ms over 120 presents
+[04:47:28.039]   reflex latency: unavailable - the driver filled none of its 64 frame reports
+[04:47:29.548] --- DLAA 1720x720 preset K - DLSS 4.0 Transformer
+[04:47:29.548]   captured=120 evaluated=120 delivered=120 | motion dispatched=120 decoded=120 | dropped aged=0 full=0 | pending=0
+[04:47:29.548]   TAA via draw=120 indexed=0 indirect=0   <-- expect all of it in `draw`
+[04:47:29.548]   TAA draws=1.00/frame skipped=120 | composite draws=3.00/frame known=0 unknown=360 larger=0 redirected=0 | upscale delivered=0
+[04:47:29.548]   jitter own=0 fallback=120 unresolved=120 | TAA cbuffers=3/2048 reclaimed=0 | map writes=0 rejected=9684
+[04:47:29.548]   events/frame: draws=9655 maps=245 unmaps=245 | samplers bias=-0.999 substituted=76/frame known=23 clones=18 failures=0 devices=1
+[04:47:29.548]   frame time: mean 12.58 ms worst 16.51 ms over 120 frames | ngx eval: mean 3.98 ms worst 8.70 ms over 120 calls
+[04:47:29.548]   reflex off placement=2 | sleep calls 0.00/frame mean 0.00 ms worst 0.00 ms | events during it 0/frame
+[04:47:29.548]   present window: mean 0.25 ms worst 0.72 ms over 120 presents
+[04:47:29.548]   reflex latency: unavailable - the driver filled none of its 64 frame reports
+[04:47:31.061] --- DLAA 1720x720 preset K - DLSS 4.0 Transformer
+[04:47:31.061]   captured=120 evaluated=120 delivered=120 | motion dispatched=120 decoded=120 | dropped aged=0 full=0 | pending=0
+[04:47:31.061]   TAA via draw=120 indexed=0 indirect=0   <-- expect all of it in `draw`
+[04:47:31.061]   TAA draws=1.00/frame skipped=120 | composite draws=3.00/frame known=0 unknown=360 larger=0 redirected=0 | upscale delivered=0
+[04:47:31.061]   jitter own=0 fallback=120 unresolved=120 | TAA cbuffers=3/2048 reclaimed=0 | map writes=0 rejected=7987
+[04:47:31.061]   events/frame: draws=9725 maps=233 unmaps=233 | samplers bias=-0.999 substituted=76/frame known=23 clones=18 failures=0 devices=1
+[04:47:31.061]   frame time: mean 12.61 ms worst 15.61 ms over 120 frames | ngx eval: mean 4.77 ms worst 7.93 ms over 120 calls
+[04:47:31.061]   reflex off placement=2 | sleep calls 0.00/frame mean 0.00 ms worst 0.00 ms | events during it 0/frame
+[04:47:31.061]   present window: mean 0.23 ms worst 0.71 ms over 120 presents
+[04:47:31.061]   reflex latency: unavailable - the driver filled none of its 64 frame reports
+[04:47:32.563] --- DLAA 1720x720 preset K - DLSS 4.0 Transformer
+[04:47:32.563]   captured=120 evaluated=120 delivered=120 | motion dispatched=120 decoded=120 | dropped aged=0 full=0 | pending=0
+[04:47:32.563]   TAA via draw=120 indexed=0 indirect=0   <-- expect all of it in `draw`
+[04:47:32.563]   TAA draws=1.00/frame skipped=120 | composite draws=3.00/frame known=0 unknown=360 larger=0 redirected=0 | upscale delivered=0
+[04:47:32.563]   jitter own=0 fallback=120 unresolved=120 | TAA cbuffers=3/2048 reclaimed=0 | map writes=0 rejected=9649
+[04:47:32.563]   events/frame: draws=9634 maps=242 unmaps=242 | samplers bias=-0.999 substituted=75/frame known=23 clones=18 failures=0 devices=1
+[04:47:32.563]   frame time: mean 12.52 ms worst 15.81 ms over 120 frames | ngx eval: mean 4.46 ms worst 7.78 ms over 120 calls
+[04:47:32.563]   reflex off placement=2 | sleep calls 0.00/frame mean 0.00 ms worst 0.00 ms | events during it 0/frame
+[04:47:32.563]   present window: mean 0.23 ms worst 0.68 ms over 120 presents
+[04:47:32.563]   reflex latency: unavailable - the driver filled none of its 64 frame reports
+[04:47:34.120] --- DLAA 1720x720 preset K - DLSS 4.0 Transformer
+[04:47:34.120]   captured=120 evaluated=120 delivered=120 | motion dispatched=120 decoded=120 | dropped aged=0 full=0 | pending=0
+[04:47:34.120]   TAA via draw=120 indexed=0 indirect=0   <-- expect all of it in `draw`
+[04:47:34.120]   TAA draws=1.00/frame skipped=120 | composite draws=3.00/frame known=0 unknown=360 larger=0 redirected=0 | upscale delivered=0
+[04:47:34.120]   jitter own=0 fallback=120 unresolved=120 | TAA cbuffers=3/2048 reclaimed=0 | map writes=0 rejected=11370
+[04:47:34.120]   events/frame: draws=9375 maps=262 unmaps=262 | samplers bias=-0.999 substituted=77/frame known=23 clones=18 failures=0 devices=1
+[04:47:34.120]   frame time: mean 12.97 ms worst 16.68 ms over 120 frames | ngx eval: mean 3.96 ms worst 7.23 ms over 120 calls
+[04:47:34.120]   reflex off placement=2 | sleep calls 0.00/frame mean 0.00 ms worst 0.00 ms | events during it 0/frame
+[04:47:34.120]   present window: mean 0.25 ms worst 1.09 ms over 120 presents
+[04:47:34.120]   reflex latency: unavailable - the driver filled none of its 64 frame reports
+[04:47:35.594] --- DLAA 1720x720 preset K - DLSS 4.0 Transformer
+[04:47:35.594]   captured=120 evaluated=120 delivered=120 | motion dispatched=120 decoded=120 | dropped aged=0 full=0 | pending=0
+[04:47:35.594]   TAA via draw=120 indexed=0 indirect=0   <-- expect all of it in `draw`
+[04:47:35.594]   TAA draws=1.00/frame skipped=120 | composite draws=3.00/frame known=0 unknown=360 larger=0 redirected=0 | upscale delivered=0
+[04:47:35.594]   jitter own=0 fallback=120 unresolved=120 | TAA cbuffers=3/2048 reclaimed=0 | map writes=0 rejected=11266
+[04:47:35.594]   events/frame: draws=8820 maps=254 unmaps=254 | samplers bias=-0.999 substituted=76/frame known=23 clones=18 failures=0 devices=1
+[04:47:35.594]   frame time: mean 12.28 ms worst 15.79 ms over 120 frames | ngx eval: mean 4.14 ms worst 7.38 ms over 120 calls
+[04:47:35.594]   reflex off placement=2 | sleep calls 0.00/frame mean 0.00 ms worst 0.00 ms | events during it 0/frame
+[04:47:35.594]   present window: mean 0.21 ms worst 1.03 ms over 120 presents
+[04:47:35.594]   reflex latency: unavailable - the driver filled none of its 64 frame reports
+[04:47:37.138] --- DLAA 1720x720 preset K - DLSS 4.0 Transformer
+[04:47:37.138]   captured=120 evaluated=120 delivered=120 | motion dispatched=120 decoded=120 | dropped aged=0 full=0 | pending=0
+[04:47:37.138]   TAA via draw=120 indexed=0 indirect=0   <-- expect all of it in `draw`
+[04:47:37.138]   TAA draws=1.00/frame skipped=120 | composite draws=3.00/frame known=0 unknown=360 larger=0 redirected=0 | upscale delivered=0
+[04:47:37.138]   jitter own=0 fallback=120 unresolved=120 | TAA cbuffers=3/2048 reclaimed=0 | map writes=0 rejected=12220
+[04:47:37.138]   events/frame: draws=9109 maps=284 unmaps=284 | samplers bias=-0.999 substituted=77/frame known=23 clones=18 failures=0 devices=1
+[04:47:37.138]   frame time: mean 12.87 ms worst 17.94 ms over 120 frames | ngx eval: mean 4.25 ms worst 6.72 ms over 120 calls
+[04:47:37.138]   reflex off placement=2 | sleep calls 0.00/frame mean 0.00 ms worst 0.00 ms | events during it 0/frame
+[04:47:37.138]   present window: mean 0.23 ms worst 1.48 ms over 120 presents
+[04:47:37.138]   reflex latency: unavailable - the driver filled none of its 64 frame reports
+[04:47:38.702] --- DLAA 1720x720 preset K - DLSS 4.0 Transformer
+[04:47:38.702]   captured=120 evaluated=120 delivered=120 | motion dispatched=120 decoded=120 | dropped aged=0 full=0 | pending=0
+[04:47:38.702]   TAA via draw=120 indexed=0 indirect=0   <-- expect all of it in `draw`
+[04:47:38.702]   TAA draws=1.00/frame skipped=120 | composite draws=3.00/frame known=0 unknown=360 larger=0 redirected=0 | upscale delivered=0
+[04:47:38.702]   jitter own=0 fallback=120 unresolved=120 | TAA cbuffers=3/2048 reclaimed=0 | map writes=0 rejected=12277
+[04:47:38.702]   events/frame: draws=9889 maps=276 unmaps=276 | samplers bias=-0.999 substituted=75/frame known=23 clones=18 failures=0 devices=1
+[04:47:38.702]   frame time: mean 13.04 ms worst 17.95 ms over 120 frames | ngx eval: mean 4.07 ms worst 8.62 ms over 120 calls
+[04:47:38.702]   reflex off placement=2 | sleep calls 0.00/frame mean 0.00 ms worst 0.00 ms | events during it 0/frame
+[04:47:38.702]   present window: mean 0.24 ms worst 1.02 ms over 120 presents
+[04:47:38.702]   reflex latency: unavailable - the driver filled none of its 64 frame reports
+[04:47:40.426] --- DLAA 1720x720 preset K - DLSS 4.0 Transformer
+[04:47:40.426]   captured=67 evaluated=67 delivered=67 | motion dispatched=67 decoded=67 | dropped aged=0 full=0 | pending=0
+[04:47:40.426]   TAA via draw=67 indexed=0 indirect=0   <-- expect all of it in `draw`
+[04:47:40.426]   TAA draws=0.56/frame skipped=67 | composite draws=2.56/frame known=0 unknown=307 larger=0 redirected=0 | upscale delivered=0
+[04:47:40.426]   jitter own=0 fallback=67 unresolved=67 | TAA cbuffers=3/2048 reclaimed=0 | map writes=0 rejected=6325
+[04:47:40.426]   events/frame: draws=5569 maps=169 unmaps=169 | samplers bias=-0.999 substituted=56/frame known=23 clones=18 failures=0 devices=1
+[04:47:40.426]   frame time: mean 14.37 ms worst 16.68 ms over 120 frames | ngx eval: mean 4.51 ms worst 6.81 ms over 67 calls
+[04:47:40.426]   reflex off placement=2 | sleep calls 0.00/frame mean 0.00 ms worst 0.00 ms | events during it 0/frame
+[04:47:40.426]   present window: mean 0.18 ms worst 1.02 ms over 120 presents
+[04:47:40.426]   reflex latency: unavailable - the driver filled none of its 64 frame reports
+[04:47:42.425] --- DLAA 1720x720 preset K - DLSS 4.0 Transformer
+[04:47:42.425]   captured=0 evaluated=0 delivered=0 | motion dispatched=0 decoded=0 | dropped aged=0 full=0 | pending=0
+[04:47:42.425]   TAA via draw=0 indexed=0 indirect=0   <-- expect all of it in `draw`
+[04:47:42.425]   TAA draws=0.00/frame skipped=0 | composite draws=2.00/frame known=0 unknown=240 larger=0 redirected=0 | upscale delivered=0
+[04:47:42.425]   jitter own=0 fallback=0 unresolved=0 | TAA cbuffers=3/2048 reclaimed=0 | map writes=0 rejected=1238
+[04:47:42.425]   events/frame: draws=154 maps=67 unmaps=67 | samplers bias=-0.999 substituted=32/frame known=23 clones=18 failures=0 devices=1
+[04:47:42.425]   frame time: mean 16.67 ms worst 16.67 ms over 120 frames | ngx eval: mean 0.00 ms worst 0.00 ms over 0 calls
+[04:47:42.425]   reflex off placement=2 | sleep calls 0.00/frame mean 0.00 ms worst 0.00 ms | events during it 0/frame
+[04:47:42.425]   present window: mean 0.11 ms worst 0.18 ms over 120 presents
+[04:47:42.425]   reflex latency: unavailable - the driver filled none of its 64 frame reports
