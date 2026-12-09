@@ -4,25 +4,25 @@
 native Direct3D 11. It replaces the game's temporal anti-aliasing resolve with DLSS, and adds RCAS
 sharpening, an automatic texture LOD bias and NVIDIA Reflex.
 
-**Status: working, and confirmed in game.** DLAA at your native resolution and true DLSS upscaling
-below it, plus RCAS sharpening, an automatic texture LOD bias and Reflex.
+**Status: 1.2.0.** DLAA at your native resolution and true DLSS upscaling below it, plus RCAS
+sharpening, a texture LOD bias (automatic or set by hand) and Reflex. 1.2.0's image fixes are listed
+[below](#what-120-fixed).
 
 Measured on an RTX 3090 at 3440x1440, preset K, in one session: **60 fps at 100% and 79 fps at 50%**,
 with DLSS reconstructing the 50% frame to full resolution. The 50% figure was recorded in a *busier*
 spot than the 100% one, so it understates the gap rather than flattering it.
 
-One thing about this game is worth knowing up front: **its anti-aliasing moves the camera by a
-quarter of a pixel diagonally, alternating between just two positions.** DLSS is designed around
-a much longer sequence of positions - that is how it recovers detail - so on Wildlands it has
-very little extra information to work with and behaves as a very good temporal anti-aliaser
-rather than as a reconstructor. That is a property of the game, not of the mod, and it is why
-`[Debug] JitterTransform` exists while the best setting is being established.
+One thing about this game is worth knowing up front: **its anti-aliasing moves the camera between
+just two sub-pixel positions on one diagonal.** DLSS is designed around a much longer sequence of
+positions - that is how it recovers detail - so on Wildlands it has very little extra information to
+work with and behaves as a very good temporal anti-aliaser rather than as a reconstructor. That is a
+property of the game, not of the mod.
 
 **True upscaling works.** Lower the game's own **Resolution Scale** and the mod reconstructs the
 frame at your screen resolution instead of letting the game stretch it. It works by taking over the one three-instruction draw that does that stretch,
 which was identified from the game's own bytecode rather than guessed at. The HUD is drawn after
-that pass and is never touched. If anything looks wrong, untick **Upscaling** in the Home panel and
-the game does its own scaling again. See `docs/ROADMAP.md` Phase 4 and `docs/ARCHITECTURE.md` §2m.
+that pass and is never touched. If anything looks wrong, `[Debug] Upscaling=0` in the ini gives the
+game its own scaling back. See `docs/ROADMAP.md` Phase 4 and `docs/ARCHITECTURE.md` §2m.
 
 It depends on no other framework. A single `.addon64` that loads into any ReShade 6.8.0+ install
 and coexists with other add-ons.
@@ -37,10 +37,11 @@ it, but no graphics mod belongs in a multiplayer session.
 
 ## Download
 
-**→ Get the complete build on Nexus Mods**
+**→ [Get the complete build on Nexus Mods](https://www.nexusmods.com/ghostreconwildlands/mods/119)**, or the
+same archive from this repository's [Releases](https://github.com/Thrayant/Wildlands-DLSS/releases).
 
-That archive has everything you need and an install guide. **This repository is the source code** —
-you only need it if you want to read, modify or build the add-on yourself.
+That archive has everything you need and an install guide (`README.txt` inside it). **This repository is
+the source code** — you only need it if you want to read, modify or build the add-on yourself.
 
 Requires an NVIDIA RTX graphics card.
 
@@ -139,6 +140,25 @@ one run rather than several is that the diagnostic distinguishes *"read it, and 
   say — the mod quietly does nothing and the game renders its own frame. It never fails toward
   broken.
 
+## What 1.2.0 fixed
+
+Found by capturing exactly what DLSS receives in the game (colour, depth, motion vectors, jitter, and
+every constant-buffer write of the frame) and replaying it through NGX offline - D3D11 and Vulkan gave
+byte-identical output, which separates "DLSS does this with these inputs" from "something on the path
+does". Each fix has a `[Debug]` switch in the ini.
+
+| what | cause | fix |
+|---|---|---|
+| daylight skies settle into streak rows with preset K after the camera stops | the exposure below lifted bright skies above 1.0; K builds the rows into its history once motion stops | the exposure is capped so the brightest 2% of the frame stay at or below 1.0 (`ExposureCap`) |
+| a vehicle's lights and shadow smear behind it at night (K) | display-referred input at night is too dark for K to reject stale light | IsHDR plus an exposure measured from each frame (`AdaptiveExposure`) |
+| screen edges smear while panning on J and K | the game's vignette was in DLSS's input | the tonemap draws without it; it goes back on after DLSS |
+| below 100% Resolution Scale, DLSS was told twice the real sample spacing | **the TAA constant says +-0.25 render px; the projection actually moves the frame by +-0.25 *display* px around a half-pixel alignment** - read out of the view constant buffer, confirmed by the measured shift between two still frames | NGX gets the projection's displacement (`JitterScaleFix`) |
+| vehicles, characters and wind-blown grass carried a quarter-pixel wobble | the TAA adds its current jitter to mover vectors (`prevUV = uv + mv + cb5[12].zw`), but the velocity buffer is already jitter-free | dropped for DLSS (`MoverMotionFix`) |
+| the LOD bias reset to automatic at every launch | it had been hardcoded | `[DLSS] OptimalLodBias` / `LodBiasHundredths` |
+
+The jitter and mover-vector rows belong with the eight silent errors above: neither shows up in any
+shader, and neither is visible in whole-frame statistics.
+
 ## Requirements
 
 | | |
@@ -176,7 +196,8 @@ src/
   interception.cpp    shader-hash matching, the draw handlers, the jitter shadow
   capture.cpp         input snapshots, the inline evaluate, delivery
   dlss.cpp            NGX init, feature lifecycle, evaluate, RCAS dispatch
-  samplers.cpp        texture mip LOD bias (NVIDIA's formula) via sampler substitution
+  samplers.cpp        texture mip LOD bias (NVIDIA's formula, or the player's) via sampler substitution
+  vignette.cpp        draws the tonemap without its vignette and re-applies it after DLSS
   reflex.cpp          NVIDIA Reflex, resolved from the driver's nvapi64.dll
   overlay.cpp         the in-game panel
   config.cpp          ini, presets
@@ -185,6 +206,8 @@ src/
   shaders.h           every game-specific constant — hashes, slots, cbuffer offsets
   shaders/
     mv_compose.hlsl   the game's own two motion sources, combined into one MV image
+    exposure.hlsl     the per-frame exposure DLSS is given (mean luma, capped at the highlights)
+    vignette.hlsl     the game's vignette, re-applied after DLSS
     rcas.hlsl         AMD's RCAS
 build/                the vcxproj
 tools/
@@ -209,9 +232,11 @@ Stated plainly, because they are structural rather than bugs:
   the mod sets it to zero, which overwrites whatever RivaTuner's Reflex limiter mode or the NVIDIA
   App put there. Inventing a cap nobody asked for would be worse, and there is no way to read back
   what another tool installed.
-- **Edge smearing while panning on presets J and K.** Pixels entering from off-screen have no
-  history to reconstruct from. The structural fix is a guard band and the game owns the viewport.
-  Presets F, L and M do not do it.
+- **Preset K can leave a faint ghost behind a moving vehicle in daylight** (a copy of its underside on
+  the road just behind it). The inputs are correct there - depth, motion and the game's own frame were
+  checked from a capture; it is how K weighs history. F, L and M do not do it.
+- **Some edge softening while panning on J and K remains** for pixels entering from off-screen, which
+  have no history. 1.2.0 removed the main cause (the vignette); F, L and M are the least prone.
 - **Transparent effects trail.** The game produces no motion vectors for them, so no upscaler can
   track them.
 - **No HDR**, because the game has none.
@@ -220,6 +245,12 @@ Stated plainly, because they are structural rather than bugs:
   along with everything else - because the pass the mod takes over sits after them, which is also
   the only place the finished frame exists. If you upscale from a low resolution, turn the game's
   own Sharpen down; it is sharpening an image half the size of the one you end up looking at.
+
+## Authors
+
+- **Thrayant** - direction, every in-game test, and the decisions about what was good enough.
+- **Claude** (Anthropic) - the code, the investigations and the documentation, across many sessions
+  (see *Written by AI* above).
 
 ## Licence
 
