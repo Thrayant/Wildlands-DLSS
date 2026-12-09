@@ -1,7 +1,7 @@
 # Third-party notices
 
 The MIT licence in [LICENSE](LICENSE) covers the code in this repository that is mine — everything
-under `src/` and `build/`. It does not cover, and cannot grant rights to, the components below.
+under `src/` and `build/` — and the guide under `llm-guide/`. It does not cover, and cannot grant rights to, the components below.
 
 | component | where | licence |
 |---|---|---|

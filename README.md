@@ -159,6 +159,13 @@ does". Each fix has a `[Debug]` switch in the ini.
 The jitter and mover-vector rows belong with the eight silent errors above: neither shows up in any
 shader, and neither is visible in whole-frame statistics.
 
+## A guide for building DLSS mods with an AI agent
+
+[`llm-guide/`](llm-guide/) holds the knowledge behind this mod as a skill for an AI coding agent (Claude Code
+or any other): the input contract DLSS needs, the phases of an integration, a triage table, and 55 bugs
+root-caused on four games - for anyone who wants to put DLSS into another game. See
+[`llm-guide/README.md`](llm-guide/README.md).
+
 ## Requirements
 
 | | |
@@ -254,7 +261,7 @@ Stated plainly, because they are structural rather than bugs:
 
 ## Licence
 
-[MIT](LICENSE), covering everything under `src/` and `build/`.
+[MIT](LICENSE), covering everything under `src/`, `build/` and `llm-guide/`.
 
 Third-party components and their terms are in [THIRD-PARTY-NOTICES.md](THIRD-PARTY-NOTICES.md).
 The short version: the ReShade add-on SDK and Dear ImGui headers are vendored under `external/`

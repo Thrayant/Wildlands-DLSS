@@ -1,5 +1,10 @@
 # Roadmap
 
+> **2026-12-09: PUBLISHED - https://github.com/Thrayant/Wildlands-DLSS** (public; `main` = `8be8479` source by
+> Thrayant + `6c3431e` README by Claude, built from master `e7e94cb` minus `bugs/`; Release v1.2.0 carries
+> Wildlands-DLSS-1.2.0.zip, downloaded back and hash-checked e910ace6...8283; contributors: Thrayant, claude). Sent from
+> Claude Code after Thrayant removed the push block. How it was prepared:
+>
 > **2026-12-09: GitHub publication prepared** (Thrayant's request; he goes by "Thrayant" only - no other name or
 > address in anything published). Branch `github-main` = two commits built with git plumbing from `master`, never
 > checked out: the 1.2.0 source authored by Thrayant (GitHub no-reply address) with Claude as co-author, then the README
